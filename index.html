@@ -103,6 +103,25 @@ pre,.scroll{overflow-x:auto}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 ul.clean{padding-left:20px;margin:6px 0}ul.clean li{margin:4px 0}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;font-size:15px}
+.strip{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:6px}
+.strip:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
+.cells i.on{outline:2px solid var(--ink);outline-offset:-1px;opacity:1}
+.cells.staff i.on{opacity:1;background:var(--yel)}
+.cvx{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px}
+.cvx-h{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:6px}
+.cvx-h b{font:700 22px/1 'Barlow Condensed',sans-serif}
+.cvx-h .note{flex:1 1 auto}
+.cvx-nav{display:flex;gap:6px}.cvx-nav button{min-height:36px;min-width:44px;padding:2px 10px;font-size:18px}
+.cvx-p{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 8px;padding:6px 0;border-top:1px solid var(--line)}
+.cvx-p .sw{width:18px;height:18px;border-radius:4px;margin-top:2px;background:var(--line)}
+.sw[data-n="1"]{background:var(--h1)}.sw[data-n="2"]{background:var(--h2)}.sw[data-n="3"]{background:var(--h3)}.sw[data-n="4"]{background:var(--h4)}
+.sw.cl{background:repeating-linear-gradient(45deg,var(--mute) 0 2px,transparent 2px 5px)!important}
+.cvx-s{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;grid-column:2}
+.cvx-s button{min-height:30px;padding:2px 8px;font-size:13px;font-weight:400}
+.cvx-s button.drv{font-weight:700;border-color:var(--pool)}
+.cvx-s span{font-size:13px;color:var(--mute);padding:4px 0}
+.cvx-t{display:flex;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+.cvx-t .short{color:var(--red);font-weight:700}
 @media(max-width:900px){.week{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.strip{grid-template-columns:62px minmax(0,1fr)}.bars .row{grid-template-columns:76px minmax(0,1fr) 76px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -617,13 +636,43 @@ function actualFor(wc,W){const a=ST.actuals.weeks[wc];if(!a)return null;if(a.spe
 function stripHTML(prog,d){
   const W=C.wk[prog];const dc=W.days[d];const i0=dc.i0,i1=dc.i1;const n=i1-i0;
   const row=(lab,arr,cls)=>`<div>${lab}</div><div class="cells" style="grid-template-columns:repeat(${n},1fr)">${arr.join('')}</div>`;
-  const pools=POOLS.map(([p,name])=>{const a=[];for(let i=i0;i<i1;i++){const c=dc.cv.closed[p][i];const v=dc.cv.pos[p][i];a.push(`<i ${c?'class="cl"':''} data-n="${Math.min(4,v)}" title="${m2t(G0+i*BL)} ${esc(name)}: ${c?'closed':v+' lifeguard'+(v==1?'':'s')}"></i>`)}return row(name.replace(' pool',''),a)}).join('');
+  const pools=POOLS.map(([p,name])=>{const a=[];for(let i=i0;i<i1;i++){const c=dc.cv.closed[p][i];const v=dc.cv.pos[p][i];a.push(`<i data-i="${i}" ${c?'class="cl"':''} data-n="${Math.min(4,v)}" title="${m2t(G0+i*BL)} ${esc(name)}: ${c?'closed':v+' lifeguard'+(v==1?'':'s')}"></i>`)}return row(name.replace(' pool',''),a)}).join('');
   const mx=Math.max(1,...dc.shifts.net.slice(i0,i1));
-  const st=[];for(let i=i0;i<i1;i++){const v=dc.shifts.net[i];st.push(`<i style="--o:${(v/mx).toFixed(2)}" title="${m2t(G0+i*BL)}: ${v} staff on shift (not on break)"></i>`)}
+  const st=[];for(let i=i0;i<i1;i++){const v=dc.shifts.net[i];st.push(`<i data-i="${i}" style="--o:${(v/mx).toFixed(2)}" title="${m2t(G0+i*BL)}: ${v} staff on shift (not on break)"></i>`)}
   const ticks=[];for(let t=G0+i0*BL;t<=G0+i1*BL;t+=120*1)ticks.push(`<span>${m2t(t).slice(0,2)}</span>`);
-  return `<div class="strip">${pools}<div>Staff on shift</div><div class="cells staff" style="grid-template-columns:repeat(${n},1fr)">${st.join('')}</div><div></div><div class="ticks">${ticks.join('')}</div></div>
-  <div class="legend"><span><i style="background:var(--h1)"></i>1 lifeguard</span><span><i style="background:var(--h2)"></i>2</span><span><i style="background:var(--h3)"></i>3</span><span><i style="background:var(--h4)"></i>4+</span><span><i style="background:var(--yel)"></i>Staff on shift (darker = more)</span></div>`;
+  return `<div class="cvw" data-prog="${esc(prog)}" data-day="${d}" data-i0="${i0}" data-n="${n}"><div class="strip" tabindex="0" role="slider" aria-label="Time of day on ${DAYS_LONG[d]}: tap, drag or use the arrow keys" aria-valuemin="${i0}" aria-valuemax="${i1-1}">${pools}<div>Staff on shift</div><div class="cells staff" style="grid-template-columns:repeat(${n},1fr)">${st.join('')}</div><div></div><div class="ticks">${ticks.join('')}</div></div>
+  <div class="legend"><span><i style="background:var(--h1)"></i>1 lifeguard</span><span><i style="background:var(--h2)"></i>2</span><span><i style="background:var(--h3)"></i>3</span><span><i style="background:var(--h4)"></i>4+</span><span><i style="background:var(--yel)"></i>Staff on shift (darker = more)</span></div><p class="note" style="margin:0">Tap or drag across the strip to see any 15 minutes.</p><div class="cvx" aria-live="polite"></div></div>`;
 }
+function cvxHTML(prog,d,i){
+  const W=C.wk[prog],dc=W.days[d],cv=dc.cv,S=W.S,t=G0+i*BL;
+  const pools=POOLS.map(([p,name])=>{const cl=cv.closed[p][i],v=cv.pos[p][i];const drv=new Set((cv.drv[p][i]||[]).map(x=>x.key));
+    const ss=W.sessions.filter(s=>s.day===d&&s.pool===p&&s.s<t+BL&&s.e>t&&s.type!=='closed').sort((a,b)=>a.s-b.s);
+    const items=ss.map(s=>`<button class="${drv.has(s.id)?'drv':''}" data-act="cv-edit" data-v="${esc(s.id)}" data-p="${esc(prog)}" title="Edit this session">${esc(TYPES[s.pool][s.type]||s.type)} ${m2t(s.s)}–${m2t(s.e)}${s.lanes&&p==='main'&&(s.type==='general'||s.type==='lane')?' · '+s.lanes+' lanes':''}</button>`);
+    if(p==='main'){for(const k of ['early','lanewin'])if((cv.drv[p][i]||[]).some(x=>x.key===k)||(k==='lanewin'&&S.laneWin&&((ST.progs[prog].laneWins||[])[d]||[]).some(w=>w.s<t+BL&&w.e>t)))items.push(`<span>+ ${esc(EXTRA_TYPES[k])}</span>`)}
+    const lanes=p==='main'&&cv.pubLanes.main[i]?` · ${cv.pubLanes.main[i]} public lanes`:'';
+    return `<div class="cvx-p"><span class="sw ${cl?'cl':''}" data-n="${Math.min(4,v)}"></span><div><b>${esc(name)}</b> · ${cl?'closed':v?v+' lifeguard'+(v==1?'':'s'):'no lifeguard'}${lanes}</div><div class="cvx-s">${items.join('')||(cl?'<span>Deep clean / training</span>':'<span>Nothing on</span>')}</div></div>`}).join('');
+  const H=S.hours[d];const why=t<t2m(H.open)?'opening':t>=t2m(H.close)?'closing':cv.site[i]?'deep clean / training':'';
+  const need=dc.need[i],on=dc.shifts.net[i];
+  return `<div class="cvx-h"><b>${m2t(t)}–${m2t(t+BL)}</b><span class="note">${DAYS_LONG[d]} · ${esc(progName(prog))}</span><span class="cvx-nav"><button data-act="cv-step" data-v="-1" aria-label="Previous 15 minutes">‹</button><button data-act="cv-step" data-v="1" aria-label="Next 15 minutes">›</button></span></div>${pools}
+  <div class="cvx-t"><span>Positions <b>${cv.P[i]}</b></span><span>Staff to rotate <b>${dc.Rp[i]}</b></span><span>Staff needed <b>${need}</b>${why?' <span class="note">('+why+')</span>':''}</span><span class="${on<need?'short':''}">On shift <b>${on}</b>${on<need?' · short':''}</span></div>`;
+}
+function cvDefault(prog,d){const dc=C.wk[prog].days[d];const now=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour12:false}).slice(0,5);
+  if(d===tdow){const k=Math.floor((t2m(now)-G0)/BL);if(k>=dc.i0&&k<dc.i1)return k}
+  for(let i=dc.i0;i<dc.i1;i++)if(dc.cv.P[i]>0)return i;return dc.i0}
+function cvSel(w,i){const i0=+w.dataset.i0,n=+w.dataset.n;i=Math.max(i0,Math.min(i0+n-1,i));UI.cvi=i;
+  w.querySelectorAll('.cells i.on').forEach(x=>x.classList.remove('on'));w.querySelectorAll(`.cells i[data-i="${i}"]`).forEach(x=>x.classList.add('on'));
+  const st=w.querySelector('.strip');st.setAttribute('aria-valuenow',i);st.setAttribute('aria-valuetext',m2t(G0+i*BL));
+  w.querySelector('.cvx').innerHTML=cvxHTML(w.dataset.prog,+w.dataset.day,i)}
+function initStrips(){document.querySelectorAll('.cvw').forEach(w=>{const i0=+w.dataset.i0,n=+w.dataset.n;let i=UI.cvi;if(i==null||i<i0||i>=i0+n)i=cvDefault(w.dataset.prog,+w.dataset.day);cvSel(w,i)})}
+let cvDrag=false;
+function cvPick(e){const w=e.target.closest&&e.target.closest('.cvw');if(!w)return;const r=w.querySelector('.cells').getBoundingClientRect();const n=+w.dataset.n;
+  cvSel(w,+w.dataset.i0+Math.floor(Math.max(0,Math.min(.9999,(e.clientX-r.left)/r.width))*n))}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.strip .cells')){cvDrag=true;cvPick(e)}});
+document.addEventListener('pointermove',e=>{if(!(e.target.closest&&e.target.closest('.strip')))return;if(cvDrag||(e.pointerType==='mouse'&&e.target.closest('.cells')))cvPick(e)});
+['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>{cvDrag=false}));
+document.addEventListener('keydown',e=>{const st=e.target.closest&&e.target.closest('.strip');if(!st)return;const w=st.closest('.cvw');
+  const step={ArrowLeft:-1,ArrowRight:1,PageUp:-4,PageDown:4}[e.key];if(step){e.preventDefault();cvSel(w,UI.cvi+(e.shiftKey?step*4:step))}
+  else if(e.key==='Home'){e.preventDefault();cvSel(w,+w.dataset.i0)}else if(e.key==='End'){e.preventDefault();cvSel(w,+w.dataset.i0+ +w.dataset.n-1)}});
 function dayBars(W){
   const mx=Math.max(1,...W.days.map(d=>d.L.total));
   return `<div class="bars">${W.days.map(d=>`<div class="row"><span>${DAYS_LONG[d.d]}</span><div class="bar" style="background:transparent">${SEG.map(s=>`<i style="width:${(d.L[s[0]]/mx*100).toFixed(2)}%;background:${s[2]}" title="${s[1]}: ${gbp(d.L[s[0]])}"></i>`).join('')}</div><span class="v">${gbp0(d.L.total)}</span></div>`).join('')}</div>${legend()}`;
@@ -761,6 +810,7 @@ function vCover(){
     <div class="tile"><span>Staff needed (rotation ${esc(rotLabel(S.rot.mode,S))})</span><b>${hrs(dc.needH)}</b></div>
     <div class="tile"><span>Paid hours on shift pattern</span><b>${hrs(dc.shifts.paid)}</b></div>
     <div class="tile"><span>Day cost</span><b>${gbp(dc.L.total)}</b></div></div>
+   <div class="card"><h3 style="margin-top:0">Day at a glance</h3>${stripHTML(UI.cprog,UI.cday)}</div>
    ${dc.warn.length||dc.short?`<div class="warnbox">${dc.warn.map(esc).join('<br>')}${dc.short?'<br>Shift pattern leaves '+dc.short+' staff-blocks uncovered.':''}</div>`:''}
    <div class="grid2"><div class="card"><h3 style="margin-top:0">15-minute blocks</h3>
    <p class="note">Positions = lifeguards on poolside (highest requirement of any session in each pool). Ideal / Minimum = staff to rotate those positions. Staff needed adds opening, closing and deep-clean staff. On shift = staff working after unpaid breaks. Highlighted rows: opening/closing/deep-clean staff set the number.</p>
@@ -979,6 +1029,7 @@ function render(){
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+UI.tab?'page':'false'));
   try{$('#main').innerHTML=VIEWS[UI.tab]()}catch(e){$('#main').innerHTML='<section class="band"><div class="wrap warnbox">Something went wrong drawing this page: '+esc(e.message)+'</div></section>';console.error(e)}
   if($('#trend'))drawTrend();
+  initStrips();
   $('#modal').innerHTML=editorHTML();
 }
 function route(){const h=(location.hash||'').slice(1);UI.tab=VIEWS[h]?h:'overview';render();window.scrollTo(0,0)}
@@ -1068,6 +1119,8 @@ document.addEventListener('click',async e=>{
   if(a==='goto-prog'){UI.prog=v;if(location.hash!=='#timetable'){e.preventDefault();location.hash='timetable'}else render();return}
   if(a==='add'){UI.edit={prog:UI.prog,isNew:true,s:{id:newId('s'),pool:UI.pool,day:+v,s:t2m('12:00'),e:t2m('13:00'),type:Object.keys(TYPES[UI.pool])[0],...(UI.pool==='main'?{lanes:5}:{})}};$('#modal').innerHTML=editorHTML();return}
   if(a==='edit'){const s=ST.progs[UI.prog].sessions.find(x=>x.id===v);if(s){UI.edit={prog:UI.prog,isNew:false,s:{...s}};$('#modal').innerHTML=editorHTML()}return}
+  if(a==='cv-step'){const w=b.closest('.cvw');if(w)cvSel(w,UI.cvi+(+v));return}
+  if(a==='cv-edit'){const P=ST.progs[b.dataset.p];const s=P&&P.sessions.find(x=>x.id===v);if(s){UI.prog=b.dataset.p;UI.edit={prog:b.dataset.p,isNew:false,s:{...s}};$('#modal').innerHTML=editorHTML()}return}
   if(a==='scroll-lw'){const el=$('#lanewins');if(el)el.scrollIntoView({behavior:'smooth'});return}
   if(a==='ed-close'){UI.edit=null;$('#modal').innerHTML='';return}
   if(a==='ed-save'){const E=UI.edit;const s=E.s;if(!(s.e>s.s)){E.err='The end time must be after the start time.';$('#modal').innerHTML=editorHTML();return}
