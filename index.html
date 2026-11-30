@@ -103,8 +103,8 @@ pre,.scroll{overflow-x:auto}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 ul.clean{padding-left:20px;margin:6px 0}ul.clean li{margin:4px 0}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;font-size:15px}
-.strip{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:6px}
-.strip:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
+.cvw .strip{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:6px}
+.cvw .strip:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
 .cells i.on{outline:2px solid var(--ink);outline-offset:-1px;opacity:1}
 .cells.staff i.on{opacity:1;background:var(--yel)}
 .cvx{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px}
@@ -127,11 +127,55 @@ ul.clean{padding-left:20px;margin:6px 0}ul.clean li{margin:4px 0}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media print{header nav,.noprint{display:none}}
 @media(prefers-reduced-motion:no-preference){.cells i{transition:opacity .3s}}
+/* ---- presenting upgrades ---- */
+.hdr-r{display:flex;gap:10px;align-items:center}
+.presbtn{background:var(--yel);border-color:var(--yel);color:#111;min-height:36px;padding:4px 14px}
+body.mgr nav,body.mgr .presbtn{display:none}
+.headline{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:10px;padding:12px 16px;margin-bottom:16px}
+.headline p{margin:0;font-size:18px;font-weight:600;line-height:1.35}
+.lead{font-size:18px;line-height:1.4;max-width:70ch}
+[data-x]{cursor:pointer}.big[data-x],.xl{text-decoration:underline dotted 2px;text-underline-offset:5px}
+.tile[data-x]:hover{border-color:var(--pool)}
+.conf{min-height:28px;padding:2px 10px;font-size:13px;background:var(--yel);border-color:var(--yel);color:#111;border-radius:99px;margin:6px 0}
+.savings{display:grid;gap:12px}.sv .sv-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline}
+.sv-v{font:700 22px 'Barlow Condensed',sans-serif;color:var(--grn);white-space:nowrap}.sv-v small{font:400 13px Barlow;color:var(--mute)}
+.sv .bar,.ragstrip{margin:4px 0}.sv .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.sv .bar i{display:block;height:100%;background:var(--grn)}
+.ragstrip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.rs{background:var(--line);border-radius:6px;padding:6px 2px;text-align:center;font-size:12px;font-weight:600}
+.rs.g,.rag.g{background:#cdeedb;color:#0b4f27}.rs.a,.rag.a{background:#ffe9a6;color:#5c4300}.rs.r,.rag.r{background:#f9cccc;color:#7d0d0d}
+.rag{padding:2px 8px;border-radius:5px;font-size:12px;font-weight:700;white-space:nowrap}
+.strip.heat .cells{height:22px}
+.lanes{display:grid;grid-template-columns:44px minmax(760px,1fr);gap:4px 8px;align-items:stretch}
+.lticks{position:relative;height:18px;font-size:12px;color:var(--mute)}.lticks span{position:absolute;transform:translateX(-50%)}
+.ld{font-weight:700;align-self:center}
+.lrow{position:relative;height:88px;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lb{position:absolute;border:1px solid var(--bg);border-radius:4px;overflow:hidden;font-size:11px;line-height:1.15;padding:2px 4px;background:var(--card);color:var(--ink)}
+.lb[data-n="1"]{background:var(--h1)}.lb[data-n="2"]{background:var(--h2)}.lb[data-n="3"]{background:var(--h3);color:#fff}.lb[data-n="4"]{background:var(--h4);color:#fff}
+.lb.win{box-shadow:inset 0 0 0 2px #8a6fc0}.lb.cl{background:repeating-linear-gradient(45deg,var(--line) 0 4px,var(--card) 4px 8px)}
+.lb span{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lb small{display:block;font-weight:400}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.rrow{display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr auto;gap:4px;margin-bottom:6px}.rrow input,.rrow select{min-height:38px;font-size:14px;padding:4px}
+.bagrid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}.ba .big{font-size:clamp(32px,5vw,48px)}.ba.mid{text-align:center}
+@media(max-width:700px){.bagrid{grid-template-columns:1fr}.ba.mid{text-align:left}.headline{flex-direction:column;align-items:flex-start}}
+.pres{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+.ptrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,4vw,56px) max(5vw,18px)}
+.sin{max-width:1180px;margin:0 auto}
+.slide h1.st{font-size:clamp(34px,5vw,56px);color:var(--pool);margin:6px 0 14px}.slide h2.st{font-size:clamp(28px,3.6vw,42px);margin-bottom:20px}
+.huge{font:700 clamp(56px,10vw,112px)/1 'Barlow Condensed',sans-serif;color:var(--pool);margin:10px 0 16px}.huge small{font-size:.3em;color:var(--mute);font-weight:600}
+.kpis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}.kpis3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.kpis3 span{color:var(--mute)}.kpis3 b{display:block;font:700 clamp(28px,4vw,44px)/1.1 'Barlow Condensed',sans-serif}
+.mbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:260px;align-items:end}
+.mb{display:flex;flex-direction:column;height:100%;align-items:stretch}.mb span{text-align:center;font-size:13px;color:var(--mute)}
+.mbc{flex:1;position:relative}.mbc i{position:absolute;bottom:0;left:12%;right:12%;background:var(--pool);border-radius:4px 4px 0 0}.mbc i.bud{background:none;border-top:3px solid var(--c3);left:0;right:0;border-radius:0}
+.bars.big .row{grid-template-columns:minmax(120px,260px) minmax(0,1fr) 110px;font-size:17px}.bars.big .bar{height:30px}
+.ask{font-size:clamp(18px,2.2vw,24px);line-height:1.5}.ask li{margin:6px 0}.ask span{font-weight:700;color:var(--grn);margin-left:8px;white-space:nowrap}
+.pbar{display:flex;gap:10px;justify-content:center;align-items:center;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+@media print{.presbtn,.headline button{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
-<header><div class="top"><div><h1>Pool lifeguard staffing</h1><div class="sub">Harrogate Leisure and Wellbeing Hub · Active North Yorkshire</div></div><span id="status" class="status" role="status">Loading…</span></div><nav aria-label="Sections"></nav></header>
-<main id="main"></main><div id="modal"></div>
+<header><div class="top"><div><h1>Pool lifeguard staffing</h1><div class="sub">Harrogate Leisure and Wellbeing Hub · Active North Yorkshire</div></div><div class="hdr-r"><span id="status" class="status" role="status">Loading…</span><button class="presbtn" data-act="present">Present</button></div></div><nav aria-label="Sections"></nav></header>
+<main id="main"></main><div id="modal"></div><div id="present"></div>
 <script>
 (()=>{
 // ===================== ENGINE (pure calculations) =====================
@@ -531,7 +575,7 @@ function deepMerge(a,b){if(b===undefined)return a;if(a===null||typeof a!=='objec
 const todayISO=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
 const TABS=[['overview','Overview'],['timetable','Timetable'],['cover','Cover'],['costs','Costs'],['budget','Budget & actuals'],['scenarios','Scenarios'],['calendar','Programmes & dates'],['settings','Settings'],['export','Export & print'],['notes','Notes']];
 
-const ST={settings:defaultSettings(),progs:defaultProgrammes(),cal:defaultCalendar(),actuals:{weeks:{}}};
+const ST={settings:defaultSettings(),progs:defaultProgrammes(),cal:defaultCalendar(),actuals:{weeks:{}},rota:{days:[[],[],[],[],[],[],[]]},snaps:{list:[]}};
 const tISO=todayISO();const tdow=dow(pdate(tISO));
 const UI={tab:'overview',prog:'term',pool:'main',day:tdow,cday:tdow,cprog:'term',sday:tdow,sprog:inHoliday(ST.cal,tISO)?'holiday':'term',edit:null,needsRender:false};
 let C=null;
@@ -552,8 +596,8 @@ function recalc(){
 const store={db:null,mode:'loading',dirty:{},ver:{},timers:{},chain:{},got:{},ro:false,dl:null};
 const LS='hlwh-lifeguard-staffing-v1';
 function setStatus(t,warn){const el=$('#status');if(el){el.textContent=t;el.className='status'+(warn?' warn':'')}}
-function docFor(key){const d=store.db;if(key==='settings')return d.doc('app/settings');if(key==='cal')return d.doc('app/calendar');if(key==='actuals')return d.doc('app/actuals');return d.doc('programmes/'+key.slice(5))}
-function payload(key){if(key==='settings')return {v:ST.settings};if(key==='cal')return ST.cal;if(key==='actuals')return ST.actuals;return ST.progs[key.slice(5)]}
+function docFor(key){const d=store.db;if(key==='settings')return d.doc('app/settings');if(key==='cal')return d.doc('app/calendar');if(key==='actuals')return d.doc('app/actuals');if(key==='rota')return d.doc('app/rota');if(key==='snaps')return d.doc('app/snapshots');return d.doc('programmes/'+key.slice(5))}
+function payload(key){if(key==='settings')return {v:ST.settings};if(key==='cal')return ST.cal;if(key==='actuals')return ST.actuals;if(key==='rota')return ST.rota;if(key==='snaps')return ST.snaps;return ST.progs[key.slice(5)]}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
 function save(key){
   if(store.ro){toast('This view is read-only, so changes are not saved.');return}
@@ -579,7 +623,7 @@ function flush(key){
 }
 function applyRemote(){recalc();const a=document.activeElement;if(a&&a.closest&&a.closest('#main')&&/INPUT|SELECT/.test(a.tagName)){UI.needsRender=true}else render()}
 function subscribe(){
-  const db=store.db;let first=0;const need=4;
+  const db=store.db;let first=0;const need=6;
   const timer=setTimeout(()=>{if(first<need)setStatus('Saved data not reachable yet',true)},10000);
   const done=k=>{if(!store.got[k]){store.got[k]=1;first++;if(first>=need){clearTimeout(timer);setStatus('Saved · shared')}}};
   const err=k=>e=>{done(k);setStatus('Live updates stopped – reload',true)};
@@ -592,6 +636,12 @@ function subscribe(){
   db.doc('app/actuals').onSnapshot(s=>{if(!s.metadata.fromCache)done('a');if(store.dirty.actuals)return;
     const v=s.exists?{weeks:{},...s.data()}:{weeks:{}};
     if(JSON.stringify(v)!==JSON.stringify(ST.actuals)){ST.actuals=v;applyRemote()}},err('a'));
+  db.doc('app/rota').onSnapshot(s=>{if(!s.metadata.fromCache)done('r');if(store.dirty.rota)return;
+    const v=s.exists?{days:[[],[],[],[],[],[],[]],...s.data()}:{days:[[],[],[],[],[],[],[]]};
+    if(JSON.stringify(v)!==JSON.stringify(ST.rota)){ST.rota=v;applyRemote()}},err('r'));
+  db.doc('app/snapshots').onSnapshot(s=>{if(!s.metadata.fromCache)done('n');if(store.dirty.snaps)return;
+    const v=s.exists?{list:[],...s.data()}:{list:[]};
+    if(JSON.stringify(v)!==JSON.stringify(ST.snaps)){ST.snaps=v;applyRemote()}},err('n'));
   db.collection('programmes').onSnapshot(q=>{if(!q.metadata.fromCache)done('p');
     const m={};q.docs.forEach(d=>{m[d.id]=d.data()});const base=defaultProgrammes();const next={};
     const ids=new Set(['term','holiday',...Object.keys(m),...Object.keys(ST.progs)]);
@@ -604,7 +654,7 @@ function subscribe(){
 function migrate(v){if(!(v.ver>=2)){v.rules.main.general={k:'public'};v.rules.main.lane={k:'public'};v.ver=2}return v}
 function localMode(){
   store.mode='local';
-  try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){ST.settings=migrate(deepMerge(defaultSettings(),v.settings||{}));ST.progs={...defaultProgrammes(),...(v.progs||{})};ST.cal=v.cal||defaultCalendar();ST.actuals=v.actuals||{weeks:{}}}}catch(e){}
+  try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){ST.settings=migrate(deepMerge(defaultSettings(),v.settings||{}));ST.progs={...defaultProgrammes(),...(v.progs||{})};ST.cal=v.cal||defaultCalendar();ST.actuals=v.actuals||{weeks:{}};if(v.rota)ST.rota=v.rota;if(v.snaps)ST.snaps=v.snaps}}catch(e){}
   setStatus('Saved in this browser');recalc();render();
 }
 async function initStore(){
@@ -690,14 +740,15 @@ function vOverview(){
   const warns=[...Y.W.term.days,...Y.W.holiday.days].flatMap(d=>d.warn);
   const shortDays=Y.W.term.days.filter(d=>d.short>0).length;
   return `<section class="band"><div class="wrap">
+  <div class="headline"><p>${esc(headline())}</p></div>
   ${ST.progs.holiday.isCopy?`<div class="warnbox">The school-holiday timetable is still a copy of term-time. <a href="#timetable" data-act="goto-prog" data-v="holiday">Edit the holiday timetable</a> so holiday weeks forecast correctly.</div>`:''}
   ${S.dmRate===null||S.dmRate===''?`<div class="warnbox">Duty manager rate not entered, so that line is £0. <a href="#settings">Enter it in Settings</a>.</div>`:''}
   <div class="hero"><div>
     <p class="kick">Forecast lifeguard staffing spend · FY ${fyLabel()} (April–March) · ${esc(rotLabel(S.rot.mode))} rotation</p>
-    <div class="big">${gbp0(Y.total)}</div>${bl}
+    <div class="big" data-x="fy" title="How this is worked out">${gbp0(Y.total)}</div>${confBadge()}${bl}
     <div class="tiles" style="margin-top:12px">
-      <div class="tile"><span>Typical term week</span><b>${gbp0(T.total)}</b><span>${hrs(T.paid)} paid</span></div>
-      <div class="tile"><span>Typical holiday week</span><b>${gbp0(H.total)}</b><span>${hrs(H.paid)} paid</span></div>
+      <div class="tile" data-x="wk:term"><span>Typical term week</span><b>${gbp0(T.total)}</b><span>${hrs(T.paid)} paid</span></div>
+      <div class="tile" data-x="wk:holiday"><span>Typical holiday week</span><b>${gbp0(H.total)}</b><span>${hrs(H.paid)} paid</span></div>
       <div class="tile"><span>Poolside positions / term week</span><b>${hrs(T.poolH)}</b><span>Lifeguard-hours on poolside</span></div>
       <div class="tile"><span>${esc(rotLabel(altM))}</span><b>${gbp0(C.Yalt.total)}</b><span>FY, ${gbp0(Math.abs(C.Yalt.total-Y.total))} ${C.Yalt.total<Y.total?'less':'more'}</span></div>
     </div></div>
@@ -720,7 +771,8 @@ function vOverview(){
     <div class="card"><h3 style="margin-top:0">Spend by pool · term week</h3>${hbars(aggBy(Y.W.term,r=>POOL_NAME[r.pool]),siteExtra(Y.W.term))}<p class="note">Pool figures include their share of rotation and break cover.</p></div>
     <div class="card"><h3 style="margin-top:0">Spend by session type · term week</h3>${hbars(aggBy(Y.W.term,r=>r.label))}</div>
   </div>
-  <div class="wrap card"><h3 style="margin-top:0">Weekly trend · forecast, actual and budget</h3>${trendBlock()}</div></section>`;
+  <div class="wrap card"><h3 style="margin-top:0">Savings opportunities</h3>${savingsCard(6)}</div>
+  <div class="wrap card"><h3 style="margin-top:0">Weekly trend · forecast, actual and budget</h3>${trendBlock()}<h3>Monthly status</h3>${ragStrip()}<p class="note">Green = actual on or under ${C.ann?'budget':'forecast'}, amber = up to 5% over, red = more than 5% over, grey = no actuals yet.</p></div></section>`;
 }
 function trendBlock(){return `<div class="fig" id="trend"><svg role="img" aria-label="Weekly forecast, actual and budget"></svg></div><div class="legend"><span><i style="background:var(--pool)"></i>Forecast</span><span><i style="background:var(--red)"></i>Actual</span><span><i style="background:var(--c3)"></i>Budget</span></div>`}
 function drawTrend(){
@@ -759,7 +811,8 @@ function vTimetable(){
   return `<section class="band"><div class="wrap"><h2>Timetable</h2>
    <div class="ctl">${progSelect('prog')}<div>${chips('pool',UI.pool,POOLS.map(([k,n])=>[k,n]))}</div></div>
    <p class="note">Tap a session to edit it. The number is the lifeguards required by the NOP rules (* = final part of the session only). For general and lane swim it is the main-pool cover while that session runs, counting all public lanes together (6 or fewer lanes = ${ST.settings.pub.small}, more = ${ST.settings.pub.large}). ${isMain?`Full pool for every general swim would cost <b>${gbp(C.full8.tot.total-C.wk.term.tot.total)}</b> more per term week.`:''}</p>
-   <div class="week">${cols}</div>${lw}
+   ${isMain?chips('ttView',UI.ttView,[['grid','Session list'],['poster','Lane view']]):''}
+   ${isMain&&UI.ttView==='poster'?`<div class="card">${laneView(UI.prog)}<p class="note">Drawn like the printed timetable: block height is lanes in use. Switch to Session list to edit.</p></div>`:`<div class="week">${cols}</div>`}${lw}
    <div class="actions"><button class="danger" data-act="reset-prog">Reset this timetable to the default term-time timetable</button></div></div></section>`;
 }
 function editorHTML(){
@@ -812,6 +865,7 @@ function vCover(){
     <div class="tile"><span>Day cost</span><b>${gbp(dc.L.total)}</b></div></div>
    <div class="card"><h3 style="margin-top:0">Day at a glance</h3>${stripHTML(UI.cprog,UI.cday)}</div>
    ${dc.warn.length||dc.short?`<div class="warnbox">${dc.warn.map(esc).join('<br>')}${dc.short?'<br>Shift pattern leaves '+dc.short+' staff-blocks uncovered.':''}</div>`:''}
+   <div class="card"><h3 style="margin-top:0">Week at a glance · lifeguards needed across all pools</h3>${heatmap(UI.cprog)}</div>
    <div class="grid2"><div class="card"><h3 style="margin-top:0">15-minute blocks</h3>
    <p class="note">Positions = lifeguards on poolside (highest requirement of any session in each pool). Ideal / Minimum = staff to rotate those positions. Staff needed adds opening, closing and deep-clean staff. On shift = staff working after unpaid breaks. Highlighted rows: opening/closing/deep-clean staff set the number.</p>
    ${tbl([['Time'],['Main','n'],['Activity','n'],['Learner','n'],['Positions','n'],['Ideal','n'],['Minimum','n'],['Staff needed','n'],['On shift','n']],rows,'','stack')}</div>
@@ -836,7 +890,7 @@ function rateTable(R,S){
 }
 function vCosts(){
   const id=UI.cprog;const W=C.wk[id];const S=W.S,R=W.R,T=W.tot;const rows=sessionCosts(W);
-  const dayRows=W.days.map(d=>`<tr><td data-l="Day">${DAYS_LONG[d.d]}</td><td class="n" data-l="Positions">${hrs(d.poolH)}</td><td class="n" data-l="Paid">${hrs(d.L.paid)}</td><td class="n" data-l="Poolside">${gbp(d.L.pool)}</td><td class="n" data-l="Rotation & breaks">${gbp(d.L.rost)}</td><td class="n" data-l="Open/close">${gbp(d.L.oc)}</td><td class="n" data-l="Bonuses">${gbp(d.L.bonus)}</td><td class="n" data-l="Duty manager">${gbp(d.L.dm)}</td><td class="n" data-l="Total"><b>${gbp(d.L.total)}</b></td></tr>`);
+  const dayRows=W.days.map(d=>`<tr><td data-l="Day">${DAYS_LONG[d.d]}</td><td class="n" data-l="Positions">${hrs(d.poolH)}</td><td class="n" data-l="Paid">${hrs(d.L.paid)}</td><td class="n" data-l="Poolside">${gbp(d.L.pool)}</td><td class="n" data-l="Rotation & breaks">${gbp(d.L.rost)}</td><td class="n" data-l="Open/close">${gbp(d.L.oc)}</td><td class="n" data-l="Bonuses">${gbp(d.L.bonus)}</td><td class="n" data-l="Duty manager">${gbp(d.L.dm)}</td><td class="n" data-l="Total"><b class="xl" data-x="day:${esc(id)}:${d.d}">${gbp(d.L.total)}</b></td></tr>`);
   const pools={};rows.forEach(r=>{const p=pools[r.pool]=pools[r.pool]||{h:0,c:0};p.h+=r.h;p.c+=r.cost});
   const types={};rows.forEach(r=>{const k=POOL_NAME[r.pool]+' · '+r.label;const p=types[k]=types[k]||{h:0,c:0,n:0};p.h+=r.h;p.c+=r.cost;p.n++});
   const la=ST.settings.lowAtt;
@@ -845,7 +899,7 @@ function vCosts(){
   const ide=S.rot.mode;const alt=id==='term'||id==='holiday'?C.Yalt.W[id].tot.total:weekCalc(ST.progs[id],ST.settings,{rotMode:ide==='min'?'ideal':'min'}).tot.total;
   return `<section class="band"><div class="wrap"><h2>Costs</h2>
    <div class="ctl">${progSelect('cprog','Week to cost')}</div>
-   <div class="tiles" style="margin:12px 0">${SEG.map(s=>`<div class="tile"><span>${s[1]}</span><b>${gbp(T[s[0]])}</b></div>`).join('')}<div class="tile" style="border-color:var(--pool)"><span>Total per week</span><b>${gbp(T.total)}</b><span>${hrs(T.paid)} paid · ${hrs(T.poolH)} on poolside</span></div></div>
+   <div class="tiles" style="margin:12px 0">${SEG.map(s=>`<div class="tile" data-x="seg:${esc(id)}:${s[0]}"><span>${s[1]}</span><b>${gbp(T[s[0]])}</b></div>`).join('')}<div class="tile" style="border-color:var(--pool)" data-x="wk:${esc(id)}"><span>Total per week</span><b>${gbp(T.total)}</b><span>${hrs(T.paid)} paid · ${hrs(T.poolH)} on poolside</span></div></div>
    <div class="card"><h3 style="margin-top:0">Check the maths (this week)</h3>
     <ul class="clean"><li>Paid staff hours ${hrs(T.paid)} × blended rate ${r4(R.blended)} = <b>${gbp(T.paid*R.blended)}</b> (poolside ${gbp(T.pool)} + rotation, breaks & rounding ${gbp(T.rost)} + opening/closing & deep clean ${gbp(T.oc)})</li>
     <li>Weekend bonuses (with on-costs${S.holOnBonus?' and 12.07% holiday pay for casual staff':''}) = <b>${gbp(T.bonus)}</b></li>
@@ -883,7 +937,8 @@ function vBudget(){
    <div class="tile"><span>Actuals entered (${n} week${n==1?'':'s'})</span><b class="${n?(aT>fT?'over':'under'):''}">${n?gbp0(aT-fT)+' vs forecast':'–'}</b><span>${n?gbp0(aT)+' actual · '+gbp0(fT)+' forecast':''}</span></div></div>
    <p class="note" style="margin-top:8px">Budget per week or month is pro rata by days. Over/under = forecast minus budget (red = overspend).</p></div>
    <div class="card"><h3 style="margin-top:0">Weekly trend</h3>${trendBlock()}</div>
-   <div class="card"><h3 style="margin-top:0">Months</h3>${monthTable()}</div>
+   <div class="card"><h3 style="margin-top:0">Months</h3>${ragStrip()}${monthTable()}</div>
+   ${snapCard()}
    <div class="card"><h3 style="margin-top:0">Weeks · enter actuals from timesheets</h3><p class="note">Enter actual spend, or just hours (converted at the blended rate ${r4(C.Y.W.term.R.blended)} and marked est.). ${store.mode==='db'?'Saved for everyone using this dashboard.':'Saved in this browser.'}</p>
    ${tbl([['Week commencing'],['Programme'],['Forecast h','n'],['Forecast','n'],['Budget','n'],['Actual hours'],['Actual spend £'],['Actual vs forecast','n']],wkRows,'','stack')}</div></div></section>`;
 }
@@ -916,6 +971,7 @@ function vScenarios(){
     <div class="actions"><button class="sm" data-act="goto-prog" data-v="${esc(id)}">Edit this scenario's timetable</button><button class="sm danger" data-act="scen-del" data-v="${esc(id)}">Delete scenario</button></div></div>`}).join('');
   return `<section class="band"><div class="wrap"><h2>Scenarios</h2>
    <p class="note">Copy a timetable into a what-if version, change its timetable or settings, and compare the weekly cost side by side. Scenarios don't change the main forecast.</p>
+   ${wiCard()}${baCard()}
    <div class="card"><div class="ctl"><label class="f">New scenario name<input id="scName" placeholder="e.g. Full pool weekends"></label>
     <label class="f">Copy from<select id="scFrom">${ids.map(id=>`<option value="${esc(id)}">${esc(progName(id))}</option>`).join('')}</select></label>
     <button class="pri" data-act="scen-new">Create scenario</button></div></div>
@@ -976,12 +1032,12 @@ function vSettings(){
 function vExport(){
   return `<section class="band"><div class="wrap"><h2>Export and print</h2>
   <div class="card"><p>Files include the current forecast (${esc(rotLabel(ST.settings.rot.mode))} rotation, FY ${fyLabel()}). The summary is a one-page report for managers: open it in a browser and print or save as PDF.</p>
-  <div class="actions"><button class="pri" data-act="exp-print">Printable summary (.html)</button><button class="pri" data-act="exp-xlsx">Excel workbook (.xlsx)</button></div>
+  <div class="actions"><button class="pri" data-act="present">Start presentation</button><button class="pri" data-act="exp-print">Print pack (.html)</button><button class="pri" data-act="exp-xlsx">Excel workbook (.xlsx)</button></div>
   <h3>CSV files</h3><div class="actions">
   <button data-act="exp-csv" data-v="timetable">Timetables</button><button data-act="exp-csv" data-v="days">Weekly cost by day</button><button data-act="exp-csv" data-v="sessions">Cost by session</button><button data-act="exp-csv" data-v="months">FY by month</button><button data-act="exp-csv" data-v="weeks">FY by week with actuals</button><button data-act="exp-csv" data-v="cover">15-minute cover (term week)</button></div>
-  </div>
-  <div class="card"><h3 style="margin-top:0">Back up and move your data</h3>
-  <p>${store.mode==='db'?'Your data is saved online with this dashboard.':'On this website your timetables, settings, dates, scenarios and actuals are saved in this browser only. Download a backup to keep them safe, or to load the same figures on another computer or phone.'}</p>
+  <h3>Manager view</h3><p>Add <code>#manager</code> to the end of this dashboard's link for a read-only page of figures, savings and the lane view, with no editing tools. ${store.mode==='db'?'To stop a manager changing anything at all, share the dashboard with them as a Viewer: viewers can\'t save changes.':'On this website each person\'s changes stay in their own browser, so a manager can\'t change your figures. Send them a backup file if you want them to see your numbers.'}</p><div class="actions"><a class="chip" href="#manager" style="text-decoration:none;display:inline-flex;align-items:center">Open manager view</a></div>
+  <h3>Back up and move your data</h3>
+  <p>${store.mode==='db'?'Your data is saved online with this dashboard.':'On this website your timetables, settings, dates, scenarios, rota, snapshots and actuals are saved in this browser only. Download a backup to keep them safe, or to load the same figures on another computer or phone.'}</p>
   <div class="actions"><button class="pri" data-act="bk-save">Download backup (.json)</button><button data-act="bk-load">Load a backup…</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
   <p class="note">Loading a backup replaces everything currently shown here.</p></div></div></section>`;
 }
@@ -1021,16 +1077,16 @@ function vNotes(){
    <div class="card"><h3 style="margin-top:0">To confirm <span class="tc">TO CONFIRM</span></h3><ul class="clean">${tc.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
    <div class="card"><h3 style="margin-top:0">Cover warnings</h3>${w.length||sh.length?`<ul class="clean">${w.map(x=>`<li>${esc(x)}</li>`).join('')}${sh.map(d=>`<li>${DAYS_LONG[d.d]}: shift pattern leaves gaps</li>`).join('')}</ul>`:'<p>None. Every block on the term-time and holiday timetables is covered within staff hours.</p>'}</div>
    <div class="card"><h3 style="margin-top:0">Assumptions</h3><ul class="clean">${as.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
-   <div class="card"><h3 style="margin-top:0">Saving</h3><p>${store.mode==='db'?'Timetables, settings, dates, scenarios and actuals are saved online with this dashboard, so the reception PC and your phone show the same figures. Anyone you share it with as an editor can change them.':'Timetables, settings, dates, scenarios and actuals are saved in this browser on this device. Other people opening the website see the default figures until they load a backup. Use <a href="#export">Export &amp; print</a> to download a backup or load one.'}</p></div></div></section>`;
+   <div class="card"><h3 style="margin-top:0">Saving</h3><p>${store.mode==='db'?'Timetables, settings, dates, scenarios and actuals are saved online with this dashboard, so the reception PC and your phone show the same figures. Anyone you share it with as an editor can change them.':'Timetables, settings, dates, scenarios, rota and actuals are saved in this browser on this device. Other people opening the website see the default figures until they load a backup. Use <a href="#export">Export &amp; print</a> to download a backup or load one.'}</p></div></div></section>`;
 }
 const VIEWS={overview:vOverview,timetable:vTimetable,cover:vCover,costs:vCosts,budget:vBudget,scenarios:vScenarios,calendar:vCalendar,settings:vSettings,export:vExport,notes:vNotes};
 function render(){
   UI.needsRender=false;if(!C)recalc();
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+UI.tab?'page':'false'));
   try{$('#main').innerHTML=VIEWS[UI.tab]()}catch(e){$('#main').innerHTML='<section class="band"><div class="wrap warnbox">Something went wrong drawing this page: '+esc(e.message)+'</div></section>';console.error(e)}
-  if($('#trend'))drawTrend();
+  if($('#trend'))drawTrend();if($('#rotafig'))drawRota();
   initStrips();
-  $('#modal').innerHTML=editorHTML();
+  $('#modal').innerHTML=modalHTML();document.body.classList.toggle('mgr',UI.tab==='manager');
 }
 function route(){const h=(location.hash||'').slice(1);UI.tab=VIEWS[h]?h:'overview';render();window.scrollTo(0,0)}
 
@@ -1094,10 +1150,12 @@ document.addEventListener('change',async e=>{
     setP(el.dataset.bind,v);
     if(el.dataset.bind==='settings.shift.opts.0'||/settings\.shift\.opts/.test(el.dataset.bind)){}
     touched(el.dataset.bind);return}
+  if(el.dataset.bindt){setP(el.dataset.bindt,t2m(el.value));touched(el.dataset.bindt);return}
+  if(el.dataset.wi)return;
   if(el.dataset.ui){UI[el.dataset.ui]=el.value;render();return}
   if(el.id==='bkFile'&&el.files&&el.files[0]){try{const j=JSON.parse(await el.files[0].text());const v=j&&j.data?j.data:j;if(!v||!v.settings||!v.progs)throw 0;
-    ST.settings=migrate(deepMerge(defaultSettings(),v.settings));ST.progs={...defaultProgrammes(),...v.progs};ST.cal=v.cal||defaultCalendar();ST.actuals=v.actuals||{weeks:{}};
-    ['settings','cal','actuals',...Object.keys(ST.progs).map(k=>'prog:'+k)].forEach(save);recalc();render();toast('Backup loaded')}catch(err){toast('That file is not a lifeguard staffing backup.')}el.value='';return}
+    ST.settings=migrate(deepMerge(defaultSettings(),v.settings));ST.progs={...defaultProgrammes(),...v.progs};ST.cal=v.cal||defaultCalendar();ST.actuals=v.actuals||{weeks:{}};ST.rota=v.rota||{days:[[],[],[],[],[],[],[]]};ST.snaps=v.snaps||{list:[]};
+    ['settings','cal','actuals','rota','snaps',...Object.keys(ST.progs).map(k=>'prog:'+k)].forEach(save);recalc();render();toast('Backup loaded')}catch(err){toast('That file is not a lifeguard staffing backup.')}el.value='';return}
   if(el.dataset.lw!=null){const P=ST.progs[UI.prog];const d=+el.dataset.lw;const out=[];let bad=false;
     el.value.split(',').map(x=>x.trim()).filter(Boolean).forEach(w=>{const m=w.match(/^(\d{1,2}):(\d\d)\s*[-–]\s*(\d{1,2}):(\d\d)(?:\s*\((\d)\))?$/);if(!m){bad=true;return}const s=+m[1]*60+ +m[2],en=+m[3]*60+ +m[4];const l=m[5]?Math.min(8,Math.max(1,+m[5])):+ST.settings.winLanes;if(en>s)out.push({s,e:en,l});else bad=true});
     if(bad){toast('Use times like 06:30-14:00 (3), 16:00-21:00 (3)');return}
@@ -1113,16 +1171,17 @@ document.addEventListener('focusout',()=>{setTimeout(()=>{if(UI.needsRender&&!(d
 const armed={};
 function confirm2(btn,key,fn){if(armed[key]){armed[key]=0;fn();return}armed[key]=1;const t=btn.textContent;btn.textContent='Tap again to confirm';setTimeout(()=>{armed[key]=0;if(btn.isConnected)btn.textContent=t},4000)}
 document.addEventListener('click',async e=>{
+  const x=e.target.closest('[data-x]');if(x&&!e.target.closest('#modal')){UI.explain=x.dataset.x;$('#modal').innerHTML=modalHTML();return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
-  if(a==='ed-close-bg'){if(e.target===b){UI.edit=null;$('#modal').innerHTML=''}return}
+  if(a==='ed-close-bg'){if(e.target===b){UI.edit=null;UI.explain=null;$('#modal').innerHTML=''}return}
   if(a==='ui'){UI[b.dataset.k]=isNaN(+v)?v:+v;render();return}
   if(a==='goto-prog'){UI.prog=v;if(location.hash!=='#timetable'){e.preventDefault();location.hash='timetable'}else render();return}
   if(a==='add'){UI.edit={prog:UI.prog,isNew:true,s:{id:newId('s'),pool:UI.pool,day:+v,s:t2m('12:00'),e:t2m('13:00'),type:Object.keys(TYPES[UI.pool])[0],...(UI.pool==='main'?{lanes:5}:{})}};$('#modal').innerHTML=editorHTML();return}
   if(a==='edit'){const s=ST.progs[UI.prog].sessions.find(x=>x.id===v);if(s){UI.edit={prog:UI.prog,isNew:false,s:{...s}};$('#modal').innerHTML=editorHTML()}return}
   if(a==='cv-step'){const w=b.closest('.cvw');if(w)cvSel(w,UI.cvi+(+v));return}
-  if(a==='cv-edit'){const P=ST.progs[b.dataset.p];const s=P&&P.sessions.find(x=>x.id===v);if(s){UI.prog=b.dataset.p;UI.edit={prog:b.dataset.p,isNew:false,s:{...s}};$('#modal').innerHTML=editorHTML()}return}
+  if(a==='cv-edit'){const P=ST.progs[b.dataset.p];const s=P&&P.sessions.find(x=>x.id===v);if(s){UI.prog=b.dataset.p;UI.edit={prog:b.dataset.p,isNew:false,s:{...s}};$('#modal').innerHTML=modalHTML()}return}
   if(a==='scroll-lw'){const el=$('#lanewins');if(el)el.scrollIntoView({behavior:'smooth'});return}
-  if(a==='ed-close'){UI.edit=null;$('#modal').innerHTML='';return}
+  if(a==='ed-close'){UI.edit=null;UI.explain=null;$('#modal').innerHTML='';return}
   if(a==='ed-save'){const E=UI.edit;const s=E.s;if(!(s.e>s.s)){E.err='The end time must be after the start time.';$('#modal').innerHTML=editorHTML();return}
     const P=ST.progs[E.prog];const i=P.sessions.findIndex(x=>x.id===s.id);if(i>=0)P.sessions[i]=s;else P.sessions.push(s);
     if(E.prog==='holiday')P.isCopy=false;UI.edit=null;$('#modal').innerHTML='';touched('progs.'+E.prog);return}
@@ -1139,12 +1198,289 @@ document.addEventListener('click',async e=>{
   if(a==='exp-csv'){const D=dataSets();await deliver('lifeguard-'+v+'.csv',toCSV(D[v]));return}
   if(a==='exp-xlsx'){await exportXLSX();return}
   if(a==='exp-print'){await deliver('lifeguard-staffing-summary.html',summaryHTML());return}
+  if(a==='present'){openPresent();return}
+  if(a==='p-next'){goSlide(UI.slide+1);return}
+  if(a==='p-prev'){goSlide(UI.slide-1);return}
+  if(a==='p-exit'){closePresent();return}
+  if(a==='lever-sc'){const l=levers()[+v];if(l)leverScenario(l);return}
+  if(a==='rota-add'){const d=+v;(ST.rota.days[d]=ST.rota.days[d]||[]).push({s:t2m('06:00'),e:t2m('14:00'),role:'la',emp:''});touched('rota');return}
+  if(a==='rota-del'){const [d,i]=v.split('.').map(Number);ST.rota.days[d].splice(i,1);touched('rota');return}
+  if(a==='rota-clear'){confirm2(b,'rc',()=>{ST.rota.days=[[],[],[],[],[],[],[]];touched('rota')});return}
+  if(a==='rota-paste'){const {out,bad}=parseRota(($('#rotaPaste').value||''));if(!out.length){toast('No shifts found. Use lines like: Mon 06:00-14:00 casual');return}
+    if(v==='replace')ST.rota.days=[[],[],[],[],[],[],[]];out.forEach(({d,x})=>ST.rota.days[d].push(x));ST.rota.days.forEach(a=>a.sort((p,q)=>p.s-q.s));touched('rota');toast(out.length+' shift'+(out.length>1?'s':'')+' added'+(bad.length?' · '+bad.length+' line'+(bad.length>1?'s':'')+' not understood':''));return}
+  if(a==='wi-reset'){UI.wi=wiDefaults();render();return}
+  if(a==='wi-save'){const w=UI.wi;const src=ST.progs.term;const id=newId('sc');ST.progs[id]={id,name:'What-if '+new Date().toLocaleDateString('en-GB'),kind:'scenario',base:'term',sessions:clone(src.sessions),laneWins:clone(src.laneWins),ov:{casualShare:w.casualShare,payAward:w.payAward,rotMode:w.rotMode,wkndOpt:w.wkndOpt,wkMax:w.wkMax}};touched('progs.'+id);toast('Scenario saved');return}
+  if(a==='snap-save'){const Y=C.Y;const lab=($('#snapName').value||'').trim()||'Snapshot';(ST.snaps.list=ST.snaps.list||[]).push({id:newId('n'),label:lab,at:new Date().toISOString(),total:r2(Y.total),term:r2(Y.W.term.tot.total),hol:r2(Y.W.holiday.tot.total),ann:C.ann,paid:r2(Y.paid),rot:ST.settings.rot.mode,months:Y.months.map(m=>r2(m.cost))});if(ST.snaps.list.length>60)ST.snaps.list.shift();touched('snaps');toast('Snapshot saved');return}
+  if(a==='snap-del'){ST.snaps.list=ST.snaps.list.filter(x=>x.id!==v);touched('snaps');return}
   if(a==='bk-save'){await deliver('lifeguard-staffing-backup-'+todayISO()+'.json',JSON.stringify({app:'pool-lifeguard-staffing',saved:new Date().toISOString(),data:ST},null,1));return}
   if(a==='bk-load'){const f=$('#bkFile');if(f)f.click();return}
   if(a==='copy-text'){try{await navigator.clipboard.writeText(UI.copy.data);toast('Copied')}catch(err){toast('Select the text and copy it manually')}return}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML){UI.edit=null;$('#modal').innerHTML=''}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML){UI.edit=null;UI.explain=null;$('#modal').innerHTML=''}});
 window.addEventListener('hashchange',route);
+
+// ===================== EXTRAS: presenting, savings, rota, snapshots =====================
+TABS.splice(4,0,['rota','Current rota']);
+const DEF=defaultSettings();
+Object.assign(UI,{rday:tdow,rprog:'term',ttView:'grid',ba1:'term',ba2:'holiday',wi:null,explain:null,present:false,slide:0});
+
+// ---- confidence flags ----
+function confFlags(){const S=ST.settings,f=[];const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  if(same(S.onc,DEF.onc)||same(S.onk,DEF.onk))f.push('Employer on-costs (NI, pension, holiday accrual) are estimates, not payroll figures.');
+  if(ST.progs.holiday&&ST.progs.holiday.isCopy)f.push('School-holiday weeks use a copy of the term-time timetable.');
+  if(S.dmRate===null||S.dmRate==='')f.push('Duty manager rate not entered, so that cost is £0.');
+  if(S.bonus.basis==='length')f.push('Weekend bonus thresholds are measured on shift length including the unpaid break (to confirm with payroll).');
+  return f}
+const confBadge=()=>{const n=confFlags().length;return n?`<button class="conf" data-x="conf" title="What is estimated">≈ ${n} estimate${n>1?'s':''}</button>`:''};
+
+// ---- savings levers ----
+function yearWith(mod){const S=clone(ST.settings),P=clone(ST.progs);mod(S,P);return yearCalc(P,S,ST.cal)}
+function capLanes(S,P){for(const id of ['term','holiday']){const p=P[id];if(!p)continue;p.sessions.forEach(s=>{const r=(S.rules.main||{})[s.type];if(s.pool!=='main'||!r||r.k!=='public'||(s.ovr!=null&&s.ovr!==''))return;let wl=0;if(S.laneWin)(p.laneWins[s.day]||[]).forEach(w=>{if(w.s<s.e&&w.e>s.s)wl=Math.max(wl,+(w.l??S.winLanes))});const cap=Math.max(1,(+S.pub.upTo)-wl);if(+s.lanes>cap)s.lanes=cap})}}
+function levers(){
+  if(C.lev)return C.lev;const S=ST.settings,base=C.Y.total;const L=[];
+  const add=o=>{o.save=base-o.Y.total;if(o.save>1)L.push(o)};
+  if(S.rot.mode!=='min')add({id:'rot',title:'Use the minimum rotation',desc:`Rotate lifeguards up to ${S.rot.minOn} minutes on and ${S.rot.minOff} off, instead of 30 on / 30 off.`,mod:s=>{s.rot.mode='min'},ov:{rotMode:'min'},Y:C.Yalt});
+  if(S.shift.wkndOpt!=='auto'){const m=s=>{s.shift.wkndOpt='auto'};add({id:'wk',title:'Use the cheapest weekend shift length',desc:'Choose 4-hour or longer weekend shifts by whichever costs least after bonuses.',mod:m,ov:{wkndOpt:'auto'},Y:yearWith(m)})}
+  if(+S.casualShare<=90){const v=+S.casualShare+10;const m=s=>{s.casualShare=v};add({id:'cas',title:`Move 10% of hours to casual staff (${v}% casual)`,desc:'Casual hours carry 12.07% holiday pay but no holiday accrual and lower estimated on-costs, so they cost less per hour.',mod:m,ov:{casualShare:v},Y:yearWith(m)})}
+  {const m=(s,p)=>capLanes(s,p);add({id:'lanes',title:`Keep public lanes to ${S.pub.upTo} or fewer`,desc:`When lane swim runs alongside, open no more than ${S.pub.upTo} public lanes in total (for example 3 general + 3 lane swim), so the main pool needs ${S.pub.small} lifeguard instead of ${S.pub.large}.`,mod:m,sess:true,Y:yearWith(m)})}
+  const wl=[];
+  if(S.laneWin)(ST.progs.term.laneWins||[]).forEach((ws,d)=>(ws||[]).forEach((w,k)=>{const m=(s,p)=>{for(const id of ['term','holiday']){const pp=p[id];if(!pp||!pp.laneWins)continue;pp.laneWins[d]=(pp.laneWins[d]||[]).filter(x=>!(x.s===w.s&&x.e===w.e))}};const Y=yearWith(m);
+    wl.push({id:'win'+d+'-'+k,title:`Stop lane swim alongside on ${DAYS_LONG[d]} ${m2t(w.s)}–${m2t(w.e)}`,desc:`These ${w.l??S.winLanes} lanes take the main pool over ${S.pub.upTo} public lanes, so it needs ${S.pub.large} lifeguards instead of ${S.pub.small} at those times.`,mod:m,sess:true,Y,save:base-Y.total})}));
+  wl.filter(x=>x.save>1).sort((a,b)=>b.save-a.save).slice(0,3).forEach(x=>L.push(x));
+  const la=S.lowAtt;sessionCosts(C.wk.term).filter(r=>r.att!=null&&r.sess&&(r.att<+la.minAtt||r.cost/Math.max(1,r.att)>+la.perSwimmer)).sort((a,b)=>b.cost/Math.max(1,b.att)-a.cost/Math.max(1,a.att)).slice(0,3).forEach(r=>{
+    const id=r.sess.id;const m=(s,p)=>{p.term.sessions=p.term.sessions.filter(x=>x.id!==id)};
+    add({id:'att'+id,title:`Review ${r.label} (${POOL_NAME[r.pool]}) ${DAYS[r.day]} ${m2t(r.s)}–${m2t(r.e)}`,desc:`${r.att} swimmers, ${gbp(r.cost/Math.max(1,r.att))} per swimmer. Saving shown is for removing the session in term time.`,mod:m,sess:true,Y:yearWith(m)})});
+  L.sort((a,b)=>b.save-a.save);C.lev=L;return L}
+function combo(n){if(C.combo)return C.combo;const top=levers().slice(0,n||3);const Y=top.length?yearWith((s,p)=>top.forEach(l=>l.mod(s,p))):C.Y;C.combo={top,save:C.Y.total-Y.total,Y};return C.combo}
+function headline(){const Y=C.Y,ann=C.ann,cb=combo();
+  let a=`We're forecast to spend ${gbp0(Y.total)} on pool lifeguard staffing in FY ${fyLabel()}`;
+  if(ann){const d=Y.total-ann;a+=d>0?`, ${gbp0(d)} (${Math.abs(d/ann*100).toFixed(1)}%) over budget.`:`, ${gbp0(-d)} under budget.`}else a+='.';
+  if(cb.save>1){a+=` ${cb.top.length===1?'One change':['','','Two','Three'][cb.top.length]+' changes'} below would save about ${gbp0(cb.save)} a year`;if(ann&&Y.total>ann)a+=`, ${Math.min(100,Math.round(cb.save/(Y.total-ann)*100))}% of the gap`;a+='.'}
+  return a}
+function leverScenario(l){const src=ST.progs.term;const S=clone(ST.settings),P=clone(ST.progs);if(l.sess)l.mod(S,P);const id=newId('sc');
+  ST.progs[id]={id,name:l.title,kind:'scenario',base:'term',sessions:P.term.sessions,laneWins:P.term.laneWins,ov:l.ov?{...l.ov}:{}};
+  if(l.id==='cas'||l.id==='rot'||l.id==='wk'){ST.progs[id].sessions=clone(src.sessions);ST.progs[id].laneWins=clone(src.laneWins)}
+  touched('progs.'+id);toast('Scenario created – see Scenarios')}
+function savingsCard(n){const L=levers().slice(0,n||6);const cb=combo();
+  if(!L.length)return `<p class="note">No savings found with the current settings.</p>`;const mx=L[0].save;
+  return `<div class="savings">${L.map((l,i)=>`<div class="sv"><div class="sv-h"><b>${esc(l.title)}</b><span class="sv-v">${gbp0(l.save)}<small> a year</small></span></div><div class="bar"><i style="width:${(l.save/mx*100).toFixed(1)}%"></i></div><p class="note">${esc(l.desc)}</p><button class="sm noprint" data-act="lever-sc" data-v="${i}">Make this a scenario</button></div>`).join('')}</div>
+  <p class="note">Savings are against the full-year forecast and overlap, so they don't simply add up. The top ${cb.top.length} together save about <b>${gbp0(cb.save)}</b> a year.</p>`}
+
+// ---- heatmap + lane (poster) view ----
+function heatmap(id){const W=C.wk[id];let i0=NB,i1=0;W.days.forEach(d=>{i0=Math.min(i0,d.i0);i1=Math.max(i1,d.i1)});const n=i1-i0;
+  const lv=p=>p<=0?0:p<=2?1:p<=4?2:p<=6?3:4;
+  const rows=W.days.map(d=>{const c=[];for(let i=i0;i<i1;i++){const p=d.cv.P[i];const out=i<d.i0||i>=d.i1;c.push(`<i ${out?'class="cl"':''} data-n="${lv(p)}" title="${DAYS[d.d]} ${m2t(G0+i*BL)}: ${p} lifeguard${p==1?'':'s'} across all pools"></i>`)}return `<div>${DAYS[d.d]}</div><div class="cells" style="grid-template-columns:repeat(${n},1fr)">${c.join('')}</div>`}).join('');
+  const ticks=[];for(let t=G0+i0*BL;t<=G0+i1*BL;t+=120)ticks.push(`<span>${m2t(t).slice(0,2)}</span>`);
+  return `<div class="strip heat">${rows}<div></div><div class="ticks">${ticks.join('')}</div></div><div class="legend"><span><i style="background:var(--h1)"></i>1–2 lifeguards</span><span><i style="background:var(--h2)"></i>3–4</span><span><i style="background:var(--h3)"></i>5–6</span><span><i style="background:var(--h4)"></i>7+</span><span><i style="background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)"></i>Outside staff hours</span></div>`}
+function laneView(id){
+  const P=ST.progs[id];const W=C.wk[id];const S=W.S;const ss=W.sessions;
+  let t0=1440,t1=0;for(let d=0;d<7;d++){t0=Math.min(t0,t2m(S.hours[d].open));t1=Math.max(t1,t2m(S.hours[d].close))}ss.filter(s=>s.pool==='main').forEach(s=>{t0=Math.min(t0,s.s);t1=Math.max(t1,s.e)});
+  const span=t1-t0;const X=t=>((t-t0)/span*100).toFixed(3);
+  const pubR=s=>{const r=(S.rules.main||{})[s.type];return r&&r.k==='public'&&(s.ovr==null||s.ovr==='')};
+  const rows=DAYS.map((dn,d)=>{
+    const dc=W.days[d];const it=[];
+    if(S.laneWin)(P.laneWins[d]||[]).forEach(w=>it.push({s:w.s,e:w.e,h:+(w.l??S.winLanes),lab:'Lane swim',win:1}));
+    ss.filter(s=>s.pool==='main'&&s.day===d).forEach(s=>{let h;if(s.type==='closed'||s.type==='party'||s.type==='inflatable')h=8;else if(pubR(s))h=+s.lanes||1;else h=0;it.push({s:s.s,e:s.e,h,lab:TYPES.main[s.type],type:s.type,id:s.id})});
+    const placed=[];const fits=(x,o,h)=>placed.every(p=>!(p.s<x.e&&p.e>x.s)||o+h<=p.o||o>=p.o+p.h);
+    const order=[...it.filter(x=>x.win),...it.filter(x=>!x.win&&x.h>0).sort((a,b)=>a.s-b.s),...it.filter(x=>x.h===0).sort((a,b)=>a.s-b.s)];
+    for(const x of order){
+      if(x.win){x.o=8-x.h;placed.push(x);continue}
+      if(x.h===0){let free=0;for(let o=0;o<8;o++){if(fits(x,o,1))free++}x.h=Math.max(1,free)}
+      let ok=false;for(let h=x.h;h>=1&&!ok;h--)for(let o=0;o+h<=8;o++)if(fits(x,o,h)){x.o=o;x.h=h;ok=true;break}
+      if(!ok){x.o=0;x.clash=1}placed.push(x)}
+    const blocks=placed.map(x=>{let m=0;for(let i=0;i<NB;i++){const t=G0+i*BL;if(x.s<t+BL&&x.e>t)m=Math.max(m,dc.cv.pos.main[i])}
+      const cl=x.type==='closed';return `<div class="lb ${cl?'cl':''} ${x.win?'win':''}" data-n="${cl?0:Math.min(4,m)}" style="left:${X(x.s)}%;width:${(+X(x.e)-+X(x.s)).toFixed(3)}%;top:${(x.o/8*100).toFixed(2)}%;height:${(x.h/8*100).toFixed(2)}%" title="${esc(x.lab)} ${m2t(x.s)}–${m2t(x.e)} · ${x.win||!cl&&x.h<8?x.h+' lanes · ':''}${cl?'closed':m+' main-pool lifeguard'+(m==1?'':'s')}"><span>${esc(x.lab)}${x.h>=2&&x.e-x.s>=60?`<small>${m2t(x.s)}–${m2t(x.e)}</small>`:''}</span></div>`}).join('');
+    return `<div class="ld">${DAYS[d]}</div><div class="lrow">${blocks}</div>`}).join('');
+  const ticks=[];for(let t=Math.ceil(t0/60)*60;t<=t1;t+=60)ticks.push(`<span style="left:${X(t)}%">${m2t(t).slice(0,2)}</span>`);
+  return `<div class="scroll"><div class="lanes"><div></div><div class="lticks">${ticks.join('')}</div>${rows}</div></div>
+  <div class="legend"><span><i style="background:var(--h1)"></i>1 main-pool lifeguard</span><span><i style="background:var(--h2)"></i>2</span><span><i style="background:var(--h3)"></i>3</span><span><i style="background:var(--h4)"></i>4</span><span><i style="background:var(--card);border:1px solid var(--line)"></i>None needed</span><span>Block height = lanes used (8 = whole pool)</span></div>`}
+
+// ---- current rota ----
+if(!ST.rota)ST.rota={days:[[],[],[],[],[],[],[]]};
+if(!ST.snaps)ST.snaps={list:[]};
+function rotaCalc(id){
+  const S=ST.settings,R=rates(S);const W=C.wk[id]||C.wk.term;const blen=Math.max(1,Math.round(+S.brk.len/BL)),after=Math.round(+S.brk.after*4);
+  const days=DAYS.map((_,d)=>{const sh=(ST.rota.days[d]||[]).filter(x=>x.e>x.s);const cov=new Array(NB).fill(0);let paid=0,cost=0,dmCost=0,dmH=0,bonus=0;
+    sh.forEach(x=>{const L=(x.e-x.s)/BL;const nb=L>after?Math.floor(L/after):0;const p=(x.e-x.s)/60-nb*blen/4;
+      if(x.role==='dm'){dmH+=p;dmCost+=R.dm!==null?p*R.dm:0;return}
+      paid+=p;cost+=p*(x.emp==='con'?R.con.total:x.emp==='cas'?R.cas.total:R.blended);
+      if(d>=5){const b=bonusFor(S,L,p);if(b)bonus+=x.emp==='con'?R.bonusCon(b):x.emp==='cas'?R.bonusCas(b):R.bonus(b)}
+      for(let i=0;i<NB;i++){const t=G0+i*BL;if(x.s<t+BL&&x.e>t)cov[i]++}});
+    const dc=W.days[d];let over=0,under=0;for(let i=0;i<NB;i++){over+=Math.max(0,cov[i]-dc.need[i])/4;under+=Math.max(0,dc.need[i]-cov[i])/4}
+    const on=sh.length>0;if(!on){over=0;under=0}
+    return {d,on,sh,cov,need:dc.need,paid,cost:cost+bonus,bonus,dmH,dmCost:S.dmInclude?dmCost:0,over,under,fc:on?dc.L.staff:0,fdm:on?dc.L.dm:0,fpaid:on?dc.L.paid:0}});
+  const tot=k=>days.reduce((a,x)=>a+x[k],0);
+  return {days,paid:tot('paid'),cost:tot('cost'),dmCost:tot('dmCost'),dmH:tot('dmH'),over:tot('over'),under:tot('under'),fc:tot('fc'),fdm:tot('fdm'),fpaid:tot('fpaid'),n:days.reduce((a,x)=>a+x.sh.length,0),nd:days.filter(x=>x.on).length}}
+function parseRota(txt){const out=[],bad=[];const dn=['mon','tue','wed','thu','fri','sat','sun'];
+  txt.split(/\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{const low=l.toLowerCase();const d=dn.findIndex(x=>low.startsWith(x));
+    const m=low.match(/(\d{1,2})[:.]?(\d{2})\s*[-–to]+\s*(\d{1,2})[:.]?(\d{2})/);
+    if(d<0||!m){bad.push(l);return}const s=+m[1]*60+ +m[2],e=+m[3]*60+ +m[4];if(e<=s){bad.push(l);return}
+    out.push({d,x:{s,e,role:/\b(dm|duty|team leader|manager)\b/.test(low)?'dm':'la',emp:/\b(cas|casual|relief|bank)\b/.test(low)?'cas':/\b(con|contract|contracted|perm)\b/.test(low)?'con':''}})});
+  return {out,bad}}
+function vRota(){
+  const id=UI.rprog;const RC=rotaCalc(id);const kindDays=(ST.progs[id]&&ST.progs[id].kind==='holiday')||(ST.progs[id]&&ST.progs[id].base==='holiday')?C.Y.holDays:C.Y.termDays;
+  const diff=RC.cost+RC.dmCost-(RC.fc+RC.fdm);
+  const editor=DAYS.map((dn,d)=>`<div class="card rd"><h3 style="margin-top:0">${DAYS_LONG[d]}</h3>${(ST.rota.days[d]||[]).map((x,i)=>`<div class="rrow">
+    <input type="time" step="900" data-bindt="rota.days.${d}.${i}.s" value="${m2t(x.s)}" aria-label="Start"><input type="time" step="900" data-bindt="rota.days.${d}.${i}.e" value="${m2t(x.e)}" aria-label="Finish">
+    <select data-bind="rota.days.${d}.${i}.role" aria-label="Role"><option value="la" ${x.role!=='dm'?'selected':''}>Lifeguard</option><option value="dm" ${x.role==='dm'?'selected':''}>Duty manager</option></select>
+    <select data-bind="rota.days.${d}.${i}.emp" aria-label="Contract"><option value="" ${!x.emp?'selected':''}>Mix</option><option value="con" ${x.emp==='con'?'selected':''}>Contracted</option><option value="cas" ${x.emp==='cas'?'selected':''}>Casual</option></select>
+    <button class="sm danger" data-act="rota-del" data-v="${d}.${i}" aria-label="Delete shift">✕</button></div>`).join('')||'<p class="note">No shifts</p>'}
+    <button class="sm" data-act="rota-add" data-v="${d}">+ Add shift</button></div>`).join('');
+  const has=RC.n>0;
+  return `<section class="band"><div class="wrap"><h2>Current rota vs what the cover needs</h2>
+  <p class="note">Enter your current rota by role and hours (no names). It is costed with the same rates, breaks and weekend bonuses as the forecast, then compared with the staff the timetable needs in every 15-minute block.</p>
+  <div class="ctl">${progSelect('rprog','Compare with timetable')}</div>
+  ${has&&RC.nd<7?`<div class="warnbox">The rota has shifts on ${RC.nd} of 7 days, so only those days are compared.</div>`:''}
+  ${has?`<div class="tiles" style="margin:12px 0">
+   <div class="tile"><span>Current rota per week</span><b>${gbp(RC.cost+RC.dmCost)}</b><span>${hrs(RC.paid)} lifeguard paid${RC.dmH?' + '+hrs(RC.dmH)+' duty manager':''}</span></div>
+   <div class="tile"><span>Could pay (forecast)</span><b>${gbp(RC.fc+RC.fdm)}</b><span>${hrs(RC.fpaid)} paid</span></div>
+   <div class="tile"><span>Difference per week</span><b class="${diff>0?'over':'under'}">${diff>0?'+':''}${gbp(diff)}</b><span>${diff>0?'+':''}${gbp0(diff*kindDays/7)} a year (${kindDays} days on this timetable)</span></div>
+   <div class="tile"><span>Hours above / below need</span><b>${hrs(RC.over)} / ${hrs(RC.under)}</b><span>Staff-hours a week</span></div></div>
+   <div class="card"><h3 style="margin-top:0">${DAYS_LONG[UI.rday]}: rota against need</h3>${chips('rday',UI.rday,DAYS.map((d,i)=>[i,d]))}
+   <div class="fig" id="rotafig" style="min-height:260px"><svg role="img" aria-label="Staff rostered against staff needed"></svg></div>
+   <div class="legend"><span><i style="background:color-mix(in srgb,var(--pool) 25%,transparent)"></i>Staff needed (cover, rotation, opening/closing)</span><span><i style="background:var(--red)"></i>Lifeguard shifts on the current rota</span></div>
+   <p class="note">Unpaid breaks are not taken out of the rota line, so short dips during breaks are hidden.</p></div>
+   <div class="card"><h3 style="margin-top:0">By day</h3>${tbl([['Day'],['Rota paid h','n'],['Forecast paid h','n'],['Rota £','n'],['Forecast £','n'],['Difference','n'],['Above need','n'],['Below need','n']],RC.days.map(x=>{const df=x.cost+x.dmCost-x.fc-x.fdm;return `<tr><td data-l="Day">${DAYS_LONG[x.d]}</td><td class="n" data-l="Rota paid">${hrs(x.paid)}</td><td class="n" data-l="Forecast paid">${hrs(x.fpaid)}</td><td class="n" data-l="Rota £">${gbp(x.cost+x.dmCost)}</td><td class="n" data-l="Forecast £">${gbp(x.fc+x.fdm)}</td><td class="n ${df>0?'over':'under'}" data-l="Difference">${gbp(df)}</td><td class="n" data-l="Above need">${hrs(x.over)}</td><td class="n" data-l="Below need">${hrs(x.under)}</td></tr>`}),'','stack')}</div>`
+  :`<div class="warnbox">No rota entered yet. Paste it below (or add shifts day by day), ${store.mode==='db'?'or upload it in the chat and ask Claude to fill this in.':'or load a backup that has a rota in it (Export &amp; print).'}</div>`}
+  <div class="card"><h3 style="margin-top:0">Paste shifts</h3><p class="note">One shift per line: day, start–finish, then optionally "casual", "contracted" or "duty manager". For example: <code>Mon 06:00-14:00 casual</code>, <code>Sat 13:00-19:00</code>, <code>Tue 14:00-22:00 duty manager</code>.</p>
+   <textarea id="rotaPaste" rows="6" style="width:100%;font:15px/1.4 Barlow,sans-serif;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)"></textarea>
+   <div class="actions"><button class="pri" data-act="rota-paste" data-v="add">Add these shifts</button><button data-act="rota-paste" data-v="replace">Replace the whole rota</button>${has?'<button class="danger" data-act="rota-clear">Clear rota</button>':''}</div></div>
+  <div class="rgrid">${editor}</div></div></section>`}
+function drawRota(){const s=$('#rotafig svg');if(!s)return;const fig=s.parentNode;
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const RC=rotaCalc(UI.rprog);const x=RC.days[UI.rday];const dc=C.wk[UI.rprog].days[UI.rday];
+    const i0=dc.i0,i1=dc.i1;const mx=Math.max(2,...x.need.slice(i0,i1),...x.cov.slice(i0,i1))+1;const L=34,R=8,T=8,B=24;
+    const X=i=>L+(W-L-R)*(i-i0)/(i1-i0),Y=v=>T+(H-T-B)*(1-v/mx);
+    const step=arr=>{let d='';for(let i=i0;i<i1;i++){d+=(i===i0?'M':'L')+X(i).toFixed(1)+' '+Y(arr[i]).toFixed(1)+'L'+X(i+1).toFixed(1)+' '+Y(arr[i]).toFixed(1)}return d};
+    let g='';for(let v=0;v<=mx;v+=mx>12?4:2)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`;
+    for(let i=i0;i<=i1;i+=W<520?16:8)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)">${m2t(G0+i*BL)}</text>`;
+    g+=`<path d="${step(x.need)}L${X(i1)} ${Y(0)}L${X(i0)} ${Y(0)}Z" fill="color-mix(in srgb,var(--pool) 25%,transparent)" stroke="var(--pool)"/>`;
+    g+=`<path d="${step(x.cov)}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`;s.innerHTML=g};
+  if(window._ro2)window._ro2.disconnect();window._ro2=new ResizeObserver(draw);window._ro2.observe(fig);draw()}
+
+// ---- what-if sliders and before/after ----
+function wiDefaults(){const S=ST.settings;return {casualShare:+S.casualShare,payAward:+S.payAward,rotMode:S.rot.mode,wkndOpt:String(S.shift.wkndOpt),wkMax:+S.shift.wkMax}}
+function wiCalc(){const w=UI.wi;const S=clone(ST.settings);S.casualShare=w.casualShare;S.payAward=w.payAward;S.rot.mode=w.rotMode;S.shift.wkndOpt=w.wkndOpt;S.shift.wkMax=w.wkMax;return yearCalc(ST.progs,S,ST.cal)}
+function wiCard(){if(!UI.wi)UI.wi=wiDefaults();const w=UI.wi;const Y=wiCalc();const d=Y.total-C.Y.total;
+  const rng=(k,l,min,max,st,suf)=>`<label class="f">${l} <b id="wiv-${k}">${w[k]}${suf}</b><input type="range" min="${min}" max="${max}" step="${st}" value="${w[k]}" data-wi="${k}" style="min-height:30px;padding:0"></label>`;
+  return `<div class="card"><h3 style="margin-top:0">What if… (drag to try)</h3><div class="grid2"><div class="form">
+   ${rng('casualShare','Casual share of hours',0,100,5,'%')}${rng('payAward','Pay award',0,10,0.5,'%')}${rng('wkMax','Longest weekday shift',4,10,0.5,' h')}
+   <label class="f">Rotation<select data-wi="rotMode"><option value="ideal" ${w.rotMode==='ideal'?'selected':''}>${esc(rotLabel('ideal'))}</option><option value="min" ${w.rotMode==='min'?'selected':''}>${esc(rotLabel('min'))}</option></select></label>
+   <label class="f">Weekend shifts<select data-wi="wkndOpt"><option value="auto" ${w.wkndOpt==='auto'?'selected':''}>Cheapest automatically</option>${ST.settings.shift.opts.map((h,i)=>`<option value="${i}" ${w.wkndOpt===String(i)?'selected':''}>Up to ${h} h</option>`).join('')}</select></label></div>
+   <div><p class="kick">FY ${fyLabel()} forecast with these settings</p><div class="big" id="wiTot">${gbp0(Y.total)}</div><p id="wiD" class="${d>0?'over':d<0?'under':''}">${d===0?'Same as the current forecast':(d>0?'+':'−')+gbp0(Math.abs(d)).replace('−','')+' vs current forecast'}</p><p class="note" id="wiW">Term week ${gbp(Y.W.term.tot.total)} · holiday week ${gbp(Y.W.holiday.tot.total)}</p>
+   <div class="actions"><button class="pri" data-act="wi-save">Save as scenario</button><button data-act="wi-reset">Reset</button></div></div></div></div>`}
+function wiUpdate(){const Y=wiCalc();const d=Y.total-C.Y.total;const w=UI.wi;
+  for(const k of ['casualShare','payAward','wkMax']){const e=$('#wiv-'+k);if(e)e.textContent=w[k]+(k==='wkMax'?' h':'%')}
+  const t=$('#wiTot');if(t)t.textContent=gbp0(Y.total);const dd=$('#wiD');if(dd){dd.textContent=d===0?'Same as the current forecast':(d>0?'+':'−')+gbp0(Math.abs(d)).replace('−','')+' vs current forecast';dd.className=d>0?'over':d<0?'under':''}
+  const ww=$('#wiW');if(ww)ww.textContent=`Term week ${gbp(Y.W.term.tot.total)} · holiday week ${gbp(Y.W.holiday.tot.total)}`}
+let wiRaf=0;
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.wi||!UI.wi)return;const k=el.dataset.wi;UI.wi[k]=el.type==='range'?+el.value:el.value;cancelAnimationFrame(wiRaf);wiRaf=requestAnimationFrame(wiUpdate)});
+function annualFor(id){const p=ST.progs[id];const hol=p.kind==='holiday'||(p.kind==='scenario'&&p.base==='holiday');return C.wk[id].tot.total*(hol?C.Y.holDays:C.Y.termDays)/7}
+function baCard(){const ids=progList();if(!ST.progs[UI.ba1])UI.ba1='term';if(!ST.progs[UI.ba2])UI.ba2=ids.find(x=>x!==UI.ba1)||'holiday';
+  const A=C.wk[UI.ba1].tot,B=C.wk[UI.ba2].tot;const d=B.total-A.total;const sel=k=>`<select data-ui="${k}" aria-label="Compare">${ids.map(id=>`<option value="${esc(id)}" ${UI[k]===id?'selected':''}>${esc(progName(id))}</option>`).join('')}</select>`;
+  const card=(k,T,lab)=>`<div class="ba"><p class="kick">${lab}</p>${sel(k)}<div class="big">${gbp0(T.total)}</div><p class="note">per week · ${hrs(T.paid)} paid · ${gbp0(annualFor(UI[k]))} a year</p></div>`;
+  return `<div class="card"><h3 style="margin-top:0">Before and after</h3><div class="bagrid">${card('ba1',A,'Before')}<div class="ba mid"><p class="kick">Difference per week</p><div class="big ${d>0?'over':d<0?'under':''}">${d>0?'+':d<0?'−':''}${gbp0(Math.abs(d))}</div><p class="note">${A.total?pc(d/A.total*100):''}</p></div>${card('ba2',B,'After')}</div></div>`}
+
+// ---- explain ----
+function explainHTML(k){const Y=C.Y;let t='',b='';const li=a=>'<ul class="clean">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  if(k==='conf'){t='What is estimated';b=li(confFlags().map(esc))+'<p class="note">Change these in Settings or on the Timetable page; this badge disappears when they are replaced with real figures.</p>'}
+  else if(k==='fy'){t=`FY ${fyLabel()} forecast`;const g={};Y.days.forEach(x=>{const key=x.note?'One-off dates ('+x.note.toLowerCase()+')':x.kind==='term'?'Term-time days':'School-holiday days';g[key]=g[key]||{n:0,c:0};g[key].n++;g[key].c+=x.cost});
+    b=li(Object.entries(g).map(([k,v])=>`${esc(k)}: ${v.n} days = <b>${gbp(v.c)}</b>`))+`<p>Total ${Y.nDays} days = <b>${gbp(Y.total)}</b>.</p><p class="note">Each day uses its weekday's cost from the matching timetable, e.g. a term-time Monday costs ${gbp(C.wk.term.days[0].L.total)} and a holiday Saturday ${gbp(C.wk.holiday.days[5].L.total)}. Rotation: ${esc(rotLabel(ST.settings.rot.mode))}.</p>`}
+  else if(k.startsWith('wk:')||k.startsWith('seg:')||k.startsWith('day:')){const p=k.split(':');const id=p[1];const W=C.wk[id];const R=W.R;
+    const days=k.startsWith('day:')?[W.days[+p[2]]]:W.days;const sum=f=>days.reduce((a,d)=>a+f(d),0);
+    const poolH=sum(d=>d.poolH),rel=sum(d=>d.relief),rnd=sum(d=>d.rounding),oc=sum(d=>d.oc.open+d.oc.close+d.oc.clean),paid=sum(d=>d.shifts.paid),dmH=sum(d=>d.dmH);
+    const b15=sum(d=>d.shifts.sh.filter(x=>x.bonus===+ST.settings.bonus.over4).length),b30=sum(d=>d.shifts.sh.filter(x=>x.bonus===+ST.settings.bonus.over6).length);
+    const L={pool:sum(d=>d.L.pool),rost:sum(d=>d.L.rost),oc:sum(d=>d.L.oc),bonus:sum(d=>d.L.bonus),dm:sum(d=>d.L.dm),total:sum(d=>d.L.total)};
+    const lines={pool:`Poolside positions ${hrs(poolH)} × ${r4(R.blended)} = <b>${gbp(L.pool)}</b>`,
+      rost:`Rotation relief ${hrs(rel)} + shift rounding and break cover ${hrs(rnd)} = ${hrs(rel+rnd)} × ${r4(R.blended)} = <b>${gbp(L.rost)}</b>`,
+      oc:`Opening, closing and deep-clean staff ${hrs(oc)} × ${r4(R.blended)} = <b>${gbp(L.oc)}</b>`,
+      bonus:`${b15} shift${b15==1?'':'s'} × ${gbp(+ST.settings.bonus.over4)} (${r4(R.bonus(+ST.settings.bonus.over4))} with on-costs) + ${b30} × ${gbp(+ST.settings.bonus.over6)} (${r4(R.bonus(+ST.settings.bonus.over6))}) = <b>${gbp(L.bonus)}</b>`,
+      dm:R.dm===null?'Duty manager rate not entered = <b>£0.00</b>':`Duty manager ${hrs(dmH)} × ${r4(R.dm)}${ST.settings.dmInclude?'':' (excluded)'} = <b>${gbp(L.dm)}</b>`};
+    const lab=progName(id)+(k.startsWith('day:')?' · '+DAYS_LONG[+p[2]]:' · week');
+    if(k.startsWith('seg:')){t=SEG.find(x=>x[0]===p[2])[1]+' · '+progName(id);b=li([lines[p[2]]])}
+    else{t=lab;b=li([lines.pool,lines.rost,lines.oc,lines.bonus,lines.dm])+`<p>Total <b>${gbp(L.total)}</b> (${hrs(paid)} paid staff hours; rates in pounds per paid hour, blended ${100-ST.settings.casualShare}% contracted / ${ST.settings.casualShare}% casual).</p>`}}
+  return `<div class="ov" data-act="ed-close-bg"><div class="dlg" role="dialog" aria-modal="true"><h2>${esc(t)}</h2>${b}<div class="actions"><button class="pri" data-act="ed-close">Close</button></div></div></div>`}
+function modalHTML(){return UI.edit?editorHTML():UI.explain?explainHTML(UI.explain):''}
+
+// ---- RAG months ----
+function monthActuals(){const act={};C.Y.weeks.forEach(w=>{const a=actualFor(w.wc);if(a){const k=w.wc.slice(0,7);act[k]=(act[k]||0)+a.v}});return act}
+function rag(a,ref){if(a==null||!ref)return null;const r=(a-ref)/ref*100;return r<=0?['g','On track',r]:r<=5?['a','Watch',r]:['r','Over',r]}
+const ragChip=(x)=>x?`<span class="rag ${x[0]}">${x[1]} ${pc(x[2])}</span>`:'<span class="note">–</span>';
+monthTable=function(){
+  const ann=C.ann;const M=C.Y.months;const act=monthActuals();
+  const rows=M.map(m=>{const b=ann?ann*m.days/C.Y.nDays:null;const a=act[m.key];const st=rag(a,b??m.cost);
+    return `<tr><td data-l="Month">${new Date(Date.UTC(m.y,m.m,1)).toLocaleString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}</td><td class="n" data-l="Paid h">${hrs(m.paid)}</td><td class="n" data-l="Forecast">${gbp(m.cost)}</td><td class="n" data-l="Budget">${b==null?'–':gbp(b)}</td>${varCell(m.cost,b)}<td class="n" data-l="Actual">${a!=null?gbp(a):'–'}</td><td data-l="Status">${ragChip(st)}</td></tr>`});
+  const at=Object.values(act).reduce((a,b)=>a+b,0);
+  return tbl([['Month'],['Paid hours','n'],['Forecast','n'],['Budget','n'],['Forecast vs budget','n'],['%','n'],['Actual (by week start)','n'],['Status']],rows,`<tr><td>Year</td><td class="n">${hrs(C.Y.paid)}</td><td class="n">${gbp(C.Y.total)}</td><td class="n">${ann?gbp(ann):'–'}</td>${varCell(C.Y.total,ann)}<td class="n">${gbp(at)}</td><td></td></tr>`,'stack')+`<p class="note">Status compares actual spend with ${ann?'the budget':'the forecast (no budget entered)'} for that month: green on or under, amber up to 5% over, red more than 5% over.</p>`};
+function ragStrip(){const act=monthActuals();const ann=C.ann;
+  return `<div class="ragstrip">${C.Y.months.map(m=>{const b=ann?ann*m.days/C.Y.nDays:null;const st=rag(act[m.key],b??m.cost);return `<div class="rs ${st?st[0]:''}" title="${st?st[1]+' '+pc(st[2]):'No actuals yet'}"><span>${new Date(Date.UTC(m.y,m.m,1)).toLocaleString('en-GB',{month:'short',timeZone:'UTC'})}</span></div>`}).join('')}</div>`}
+
+// ---- snapshots ----
+function snapCard(){const L=ST.snaps.list||[];
+  return `<div class="card"><h3 style="margin-top:0">Snapshots</h3><p class="note">Save a dated copy of the headline figures (for example at budget setting) to show how the forecast moves.</p>
+  <div class="ctl"><label class="f">Snapshot name<input id="snapName" placeholder="e.g. Budget setting Jan 2027"></label><button class="pri" data-act="snap-save">Save snapshot</button></div>
+  ${L.length?tbl([['Snapshot'],['Saved'],['FY forecast','n'],['Term week','n'],['Budget','n'],['Change to now','n'],['']],L.slice().reverse().map(s=>{const d=C.Y.total-s.total;return `<tr><td data-l="Snapshot">${esc(s.label)}</td><td data-l="Saved">${esc(new Date(s.at).toLocaleDateString('en-GB'))}</td><td class="n" data-l="FY">${gbp0(s.total)}</td><td class="n" data-l="Term week">${gbp(s.term)}</td><td class="n" data-l="Budget">${s.ann?gbp0(s.ann):'–'}</td><td class="n ${d>0?'over':d<0?'under':''}" data-l="Change">${d>0?'+':''}${gbp0(d)}</td><td><button class="sm danger" data-act="snap-del" data-v="${esc(s.id)}">Delete</button></td></tr>`}),'','stack'):'<p class="note" style="margin-top:8px">No snapshots yet.</p>'}</div>`}
+
+// ---- presentation ----
+function slides(){const Y=C.Y,T=Y.W.term.tot,ann=C.ann,S=ST.settings;const cb=combo();const L=levers().slice(0,5);
+  const busiest=Y.W.term.days.reduce((a,d)=>d.L.total>a.L.total?d:a,Y.W.term.days[0]);
+  const mx=Math.max(...Y.months.map(m=>Math.max(m.cost,ann?ann*m.days/Y.nDays:0)));
+  const monthBars=`<div class="mbars">${Y.months.map(m=>{const b=ann?ann*m.days/Y.nDays:null;return `<div class="mb"><div class="mbc"><i style="height:${(m.cost/mx*100).toFixed(1)}%" title="Forecast ${gbp0(m.cost)}"></i>${b?`<i class="bud" style="height:${(b/mx*100).toFixed(1)}%" title="Budget ${gbp0(b)}"></i>`:''}</div><span>${new Date(Date.UTC(m.y,m.m,1)).toLocaleString('en-GB',{month:'short',timeZone:'UTC'})}</span></div>`}).join('')}</div>`;
+  const segMx=Math.max(...SEG.map(s=>T[s[0]]),1);
+  return [
+   `<p class="kick">Harrogate Leisure and Wellbeing Hub · Active North Yorkshire</p><h1 class="st">Pool lifeguard staffing<br>FY ${fyLabel()}</h1><div class="huge">${gbp0(Y.total)}</div><p class="lead">${esc(headline())}</p><div class="kpis3"><div><span>Typical term week</span><b>${gbp0(T.total)}</b></div><div><span>Typical holiday week</span><b>${gbp0(Y.W.holiday.tot.total)}</b></div><div><span>Budget</span><b>${ann?gbp0(ann):'Not set'}</b></div></div><p class="note">${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'})} · ${esc(rotLabel(S.rot.mode))} rotation ${confFlags().length?'· includes estimates':''}</p>`,
+   `<h2 class="st">${ann?(Y.total>ann?'Forecast is over budget':'Forecast is within budget'):'Forecast by month'}</h2><div class="kpis3"><div><span>Forecast</span><b>${gbp0(Y.total)}</b></div><div><span>Budget</span><b>${ann?gbp0(ann):'Not set'}</b></div><div><span>Difference</span><b class="${ann?(Y.total>ann?'over':'under'):''}">${ann?(Y.total>ann?'+':'−')+gbp0(Math.abs(Y.total-ann)).replace('−',''):'–'}</b></div></div>${monthBars}<div class="legend"><span><i style="background:var(--pool)"></i>Forecast</span>${ann?'<span><i style="background:var(--c3)"></i>Budget</span>':''}</div>`,
+   `<h2 class="st">Where a term week's ${gbp0(T.total)} goes</h2><div class="bars big">${SEG.map(s=>`<div class="row"><span>${s[1]}</span><div class="bar" style="background:transparent"><i style="width:${(T[s[0]]/segMx*100).toFixed(1)}%;background:${s[2]}"></i></div><span class="v">${gbp0(T[s[0]])}</span></div>`).join('')}</div><p class="lead">${hrs(T.poolH)} of lifeguard positions become ${hrs(T.paid)} of paid staff time once rotation, breaks, opening and closing are covered.</p>`,
+   `<h2 class="st">When lifeguards are needed</h2>${heatmap('term')}<p class="lead">Busiest day: ${DAYS_LONG[busiest.d]} at ${gbp0(busiest.L.total)}. Peaks come from inflatable and party sessions and full main-pool lane use.</p>`,
+   `<h2 class="st">Main pool by lanes</h2>${laneView('term')}`,
+   `<h2 class="st">Biggest savings</h2>${L.length?`<div class="savings">${L.map(l=>`<div class="sv"><div class="sv-h"><b>${esc(l.title)}</b><span class="sv-v">${gbp0(l.save)}<small> a year</small></span></div><div class="bar"><i style="width:${(l.save/L[0].save*100).toFixed(1)}%"></i></div></div>`).join('')}</div>`:'<p class="lead">No savings found with the current settings.</p>'}`,
+   `<h2 class="st">Recommendation</h2>${cb.top.length?`<ol class="ask">${cb.top.map(l=>`<li>${esc(l.title)} <span>${gbp0(l.save)}</span></li>`).join('')}</ol><div class="huge">${gbp0(cb.save)}<small> a year together</small></div><p class="lead">${ann&&Y.total>ann?`That closes ${Math.min(100,Math.round(cb.save/(Y.total-ann)*100))}% of the ${gbp0(Y.total-ann)} gap to budget.`:`Forecast would fall to ${gbp0(cb.Y.total)}.`}</p>`:'<p class="lead">Keep the current pattern.</p>'}`
+  ]}
+function presentHTML(){const sl=slides();return `<div class="pres" role="dialog" aria-modal="true" aria-label="Presentation"><div class="ptrack" id="ptrack">${sl.map((h,i)=>`<section class="slide" id="sl${i}" aria-label="Slide ${i+1}"><div class="sin">${h}</div></section>`).join('')}</div>
+  <div class="pbar"><button data-act="p-prev" aria-label="Previous slide">‹ Previous</button><span id="pcount">1 / ${sl.length}</span><button data-act="p-next" aria-label="Next slide">Next ›</button><button data-act="p-exit">Exit</button></div></div>`}
+function goSlide(i){const tr=$('#ptrack');if(!tr)return;const n=tr.children.length;UI.slide=Math.max(0,Math.min(n-1,i));tr.children[UI.slide].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});const c=$('#pcount');if(c)c.textContent=(UI.slide+1)+' / '+n}
+function openPresent(){UI.present=true;UI.slide=0;$('#present').innerHTML=presentHTML();document.body.style.overflow='hidden';try{const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){}
+  const tr=$('#ptrack');tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==UI.slide){UI.slide=i;const c=$('#pcount');if(c)c.textContent=(i+1)+' / '+tr.children.length}},{passive:true})}
+function closePresent(){UI.present=false;$('#present').innerHTML='';document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+document.addEventListener('keydown',e=>{if(!UI.present)return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();goSlide(UI.slide+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goSlide(UI.slide-1)}else if(e.key==='Escape')closePresent()});
+
+// ---- manager view ----
+function vManager(){const Y=C.Y,T=Y.W.term.tot,ann=C.ann;
+  return `<section class="band"><div class="wrap"><div class="warnbox">Manager view: figures only, no editing. <a href="#overview">Open the full dashboard</a></div>
+  <p class="lead">${esc(headline())}</p>
+  <div class="tiles" style="margin:12px 0"><div class="tile"><span>FY ${fyLabel()} forecast ${confBadge()}</span><b>${gbp0(Y.total)}</b></div><div class="tile"><span>Budget</span><b>${ann?gbp0(ann):'Not set'}</b></div><div class="tile"><span>Typical term week</span><b>${gbp0(T.total)}</b></div><div class="tile"><span>Typical holiday week</span><b>${gbp0(Y.W.holiday.tot.total)}</b></div></div>
+  <div class="actions" style="margin-bottom:16px"><button class="pri" data-act="present">Present</button></div>
+  <div class="grid2"><div class="card"><h3 style="margin-top:0">Biggest savings</h3>${savingsCard(5).replace(/<button class="sm noprint"[^>]*>[^<]*<\/button>/g,'')}</div><div class="card"><h3 style="margin-top:0">Spend by day · term week</h3>${dayBars(Y.W.term)}</div></div>
+  <div class="card"><h3 style="margin-top:0">Main pool by lanes · term week</h3>${laneView('term')}</div>
+  <div class="card"><h3 style="margin-top:0">Months</h3>${ragStrip()}${monthTable()}</div></div></section>`}
+VIEWS.rota=vRota;VIEWS.manager=vManager;
+
+// ---- print pack ----
+summaryHTML=function(){
+  const S=ST.settings,Y=C.Y,T=Y.W.term.tot,H=Y.W.holiday.tot,ann=C.ann,R=Y.W.term.R;const L=levers().slice(0,5);const cb=combo();const act=monthActuals();
+  const tr=c=>'<tr>'+c.map((x,i)=>`<td${i?' class="n"':''}>${x}</td>`).join('')+'</tr>';
+  const mx=Math.max(...Y.months.map(m=>Math.max(m.cost,ann?ann*m.days/Y.nDays:0)),1);const bw=600/12;
+  const chart=`<svg viewBox="0 0 640 200" width="100%" role="img" aria-label="Forecast by month">${Y.months.map((m,i)=>{const h=m.cost/mx*160;const b=ann?ann*m.days/Y.nDays/mx*160:0;const x=30+i*bw;return `<rect x="${x+6}" y="${170-h}" width="${bw-14}" height="${h}" fill="#0057b8"/>${b?`<line x1="${x+2}" x2="${x+bw-4}" y1="${170-b}" y2="${170-b}" stroke="#c81e1e" stroke-width="2.5"/>`:''}<text x="${x+bw/2}" y="188" font-size="11" text-anchor="middle" fill="#444">${new Date(Date.UTC(m.y,m.m,1)).toLocaleString('en-GB',{month:'short',timeZone:'UTC'})}</text>`}).join('')}<line x1="30" x2="630" y1="170" y2="170" stroke="#999"/></svg>`;
+  const sMx=Math.max(...SEG.map(s=>T[s[0]]),1);const cols=['#0057b8','#0e8f9a','#7d8da0','#e0a800','#c81e1e'];
+  const segs=`<svg viewBox="0 0 640 ${SEG.length*30}" width="100%" role="img" aria-label="Term week by cost type">${SEG.map((s,i)=>`<text x="0" y="${i*30+19}" font-size="12" fill="#222">${s[1]}</text><rect x="250" y="${i*30+6}" width="${(T[s[0]]/sMx*300).toFixed(1)}" height="18" fill="${cols[i]}"/><text x="${256+T[s[0]]/sMx*300}" y="${i*30+19}" font-size="12" fill="#222">${gbp0(T[s[0]])}</text>`).join('')}</svg>`;
+  const months=Y.months.map(m=>{const b=ann?ann*m.days/Y.nDays:null;const a=act[m.key];const st=rag(a,b??m.cost);return tr([new Date(Date.UTC(m.y,m.m,1)).toLocaleString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'}),gbp0(m.cost),b==null?'–':gbp0(b),a!=null?gbp0(a):'–',st?`<span class="rag ${st[0]}">${st[1]}</span>`:'–'])}).join('');
+  const snaps=(ST.snaps.list||[]).slice(-5).reverse().map(s=>tr([esc(s.label),esc(new Date(s.at).toLocaleDateString('en-GB')),gbp0(s.total),(C.Y.total-s.total>0?'+':'')+gbp0(C.Y.total-s.total)])).join('');
+  return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pool lifeguard staffing – FY ${fyLabel()}</title><style>
+  body{font:13px/1.45 Arial,Helvetica,sans-serif;color:#111;margin:0}.pg{max-width:900px;margin:0 auto;padding:24px}.band{background:#00489a;color:#fff;padding:18px 24px;border-bottom:6px solid #ffc300}.band h1{margin:0;font-size:24px}.band p{margin:4px 0 0;color:#d7e8fb}
+  h2{font-size:16px;color:#00489a;margin:20px 0 8px;border-bottom:2px solid #ffc300;padding-bottom:3px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:5px 6px;text-align:left}th{font-size:11px;color:#555}.n{text-align:right;white-space:nowrap}
+  .k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.k div{border:1px solid #ccd;border-radius:8px;padding:8px 10px}.k b{display:block;font-size:20px;color:#00489a}.lead{font-size:15px}.over{color:#c81e1e}.under{color:#0f7a3d}
+  .rag{padding:1px 6px;border-radius:4px;font-size:11px;font-weight:bold}.rag.g{background:#d5f3e0;color:#0f5a2d}.rag.a{background:#fff0c2;color:#6b4e00}.rag.r{background:#fbd5d5;color:#8a1010}.brk{page-break-before:always}.small{font-size:11px;color:#555}@page{margin:12mm}@media print{.pg{padding:0}}</style></head><body>
+  <div class="band"><h1>Pool lifeguard staffing – FY ${fyLabel()}</h1><p>Harrogate Leisure and Wellbeing Hub · Active North Yorkshire · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'})} · ${esc(rotLabel(S.rot.mode))} rotation</p></div><div class="pg">
+  <p class="lead">${esc(headline())}</p>
+  <div class="k"><div>FY forecast<b>${gbp0(Y.total)}</b></div><div>Budget<b>${ann?gbp0(ann):'Not set'}</b></div><div>Over / under<b class="${ann?(Y.total>ann?'over':'under'):''}">${ann?gbp0(Y.total-ann):'–'}</b></div><div>Term week<b>${gbp0(T.total)}</b></div></div>
+  <h2>Forecast by month${ann?' (red line = budget)':''}</h2>${chart}
+  <h2>Where a term week goes (${gbp0(T.total)}, ${hrs(T.paid)} paid)</h2>${segs}
+  <h2>Biggest savings</h2><table>${L.map(l=>tr([esc(l.title),gbp0(l.save)+' a year'])).join('')||tr(['None found',''])}</table><p class="small">Savings overlap; the top ${cb.top.length} together save about ${gbp0(cb.save)} a year.</p>
+  <div class="brk"></div><h2>Months</h2><table><tr><th>Month</th><th class="n">Forecast</th><th class="n">Budget</th><th class="n">Actual</th><th class="n">Status</th></tr>${months}${tr(['<b>Year</b>','<b>'+gbp0(Y.total)+'</b>',ann?gbp0(ann):'–',gbp0(Object.values(act).reduce((a,b)=>a+b,0)),''])}</table>
+  <h2>Weeks and rates</h2><table>${tr(['Typical term week',gbp(T.total)])}${tr(['Typical school-holiday week',gbp(H.total)])}${tr(['Poolside position hours (term week)',hrs(T.poolH)])}${tr(['Contracted / casual split',(100-S.casualShare)+'% / '+S.casualShare+'%'])}${tr(['Blended cost per paid hour incl. on-costs',r4(R.blended)])}${tr([rotLabel(S.rot.mode==='min'?'ideal':'min')+' rotation, FY',gbp0(C.Yalt.total)])}</table>
+  ${snaps?`<h2>How the forecast has moved</h2><table><tr><th>Snapshot</th><th>Saved</th><th class="n">FY forecast</th><th class="n">Change to now</th></tr>${snaps}</table>`:''}
+  <h2>Estimates and assumptions</h2><ul>${confFlags().map(f=>`<li>${esc(f)}</li>`).join('')}<li>Lifeguard numbers follow the Normal Operating Procedure; main-pool cover counts all public lanes (${S.pub.upTo} or fewer = ${S.pub.small}, more = ${S.pub.large}).</li><li>Opening ${S.staff.open} and closing ${S.staff.close} staff; ${S.brk.len}-minute unpaid break for shifts over ${S.brk.after} hours; weekend bonus £${S.bonus.over4} over 4 h, £${S.bonus.over6} over 6 h.</li></ul>
+  <p class="small">No staff names or personal data. Produced from the pool lifeguard staffing dashboard.</p></div></body></html>`};
+
 $('nav').innerHTML=TABS.map(([k,l])=>`<a href="#${k}">${l}</a>`).join('');
 recalc();route();initStore();
 

@@ -9,10 +9,12 @@ A planning tool for pool team leaders at Harrogate Leisure and Wellbeing Hub (Ac
 - **Timetable**: term-time and school-holiday timetables for each pool. Tap a session to edit it.
 - **Cover**: lifeguard positions, rotation (ideal 30/30 or minimum 90/30) and staff needed in every 15-minute block, plus a suggested shift pattern.
 - **Costs**: costs by day, pool, session type and session, with contracted and casual on-costs, weekend bonuses and duty manager.
+- **Current rota**: enter or paste your rota by role and hours (no names) and compare it with the cover the timetable needs.
 - **Budget & actuals**: set a budget and enter weekly actuals from timesheets.
 - **Scenarios**: what-if copies of a timetable, compared side by side.
 - **Programmes & dates**: school holidays, bank holidays, closures and galas.
-- **Export & print**: printable summary, Excel workbook, CSV files, and a backup file.
+- **Export & print**: print pack, Excel workbook, CSV files, and a backup file.
+- **Present**: a slideshow of the forecast, savings and recommendation for meetings. Add `#manager` to the link for a figures-only manager view.
 
 ## Where your data is saved
 
