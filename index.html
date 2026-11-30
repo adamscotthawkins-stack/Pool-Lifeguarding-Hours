@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool lifeguard staffing</title>
+<meta name="description" content="Lifeguard cover, shift patterns and staffing cost forecast for the pools at Harrogate Leisure and Wellbeing Hub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2300489a%22/%3E%3Cpath d=%22M4 20q3-3 6 0t6 0 6 0 6 0M4 26q3-3 6 0t6 0 6 0 6 0%22 stroke=%22%23ffc300%22 stroke-width=%222.5%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>/*
+VOICE: a working tool for a pool team leader — clear, calm, numbers first, like a well-kept duty board.
+IDEA: the poolside rota board: lanes of 15-minute blocks, filled in as lifeguard positions.
+PICTURE: the day's cover strip — each pool a lane, blocks shaded by lifeguards needed, staff rostered beneath.
+COLOUR and TYPE: pool-tile blue dominant, lifeguard yellow and red as accents on white; Barlow + Barlow Condensed (signage lettering).
+LAYOUT: blue header band with lane tabs; forecast figure and cover strip first; tables and forms in calm cards below.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#06121f);--ink:light-dark(#0b1b2b,#e7eff8);--mute:light-dark(#4d5f72,#9fb2c6);
+--line:light-dark(#d6e0ea,#1d3349);--card:light-dark(#f5f8fb,#0b1d30);
+--pool:light-dark(#0057b8,#4ea2ff);--band:light-dark(#00489a,#03264a);--aqua:light-dark(#0e8f9a,#38c6cf);
+--yel:#ffc300;--red:light-dark(#c81e1e,#ff6b6b);--grn:light-dark(#0f7a3d,#4cd18a);
+--h1:light-dark(#d7e8fb,#0d3358);--h2:light-dark(#8fbdf0,#1a5a99);--h3:light-dark(#3d8be0,#2f7fd6);--h4:light-dark(#0057b8,#5fb0ff);
+--c1:var(--pool);--c2:var(--aqua);--c3:light-dark(#7d8da0,#6f8399);--c4:#e0a800;--c5:var(--red)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,40px);font-weight:700}
+h2{font-size:26px;font-weight:700;margin-bottom:12px}
+h3{font-size:19px;font-weight:600;margin:18px 0 8px}
+p{margin:0 0 10px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;padding:16px max(4vw,14px) 0}
+header .top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:0 auto}
+header .sub{color:#cfe3fb;font-size:14px}
+.status{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+.status.warn{background:var(--yel);color:#111}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:1240px;margin:12px auto 0;scrollbar-width:none}
+nav a{flex:none;color:#d6e7fb;text-decoration:none;padding:10px 12px;font-weight:600;border-bottom:4px solid transparent;font-size:15px}
+nav a[aria-current=page]{color:#fff;border-color:var(--yel)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 32px;align-items:start}
+.kick{color:var(--mute);font-size:14px;margin-bottom:4px}
+.big{font:700 clamp(40px,7vw,64px)/1 'Barlow Condensed',sans-serif;color:var(--pool);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.hero .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font:700 24px/1.1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.tile span{font-size:13px;color:var(--mute)}
+.over{color:var(--red);font-weight:600}.under{color:var(--grn);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.strip{display:grid;grid-template-columns:96px minmax(0,1fr);gap:3px 8px;align-items:center;font-size:13px}
+.cells{display:grid;gap:1px;height:26px}
+.cells i{display:block;border-radius:2px;background:var(--line);opacity:.55}
+.cells i[data-n="1"]{background:var(--h1);opacity:1}.cells i[data-n="2"]{background:var(--h2);opacity:1}.cells i[data-n="3"]{background:var(--h3);opacity:1}.cells i[data-n="4"]{background:var(--h4);opacity:1}
+.cells i.cl{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px);opacity:1}
+.cells.staff i{background:var(--yel);opacity:calc(var(--o,0))}
+.ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip,button{font:600 15px Barlow,sans-serif;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:#fff}
+button.pri{background:var(--pool);border-color:var(--pool);color:#fff}
+button.danger{color:var(--red)}
+button.sm{min-height:34px;padding:4px 10px;font-size:14px}
+input,select{font:16px Barlow,sans-serif;min-height:42px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--pool)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px}
+.ctl{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-end;margin-bottom:4px}.ctl>label{flex:1 1 240px;max-width:420px}.ctl>button{flex:0 0 auto}
+.f{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--mute)}
+.f.ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.est{font-size:11px;font-weight:700;background:var(--yel);color:#111;border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.tc{font-size:11px;font-weight:700;background:var(--red);color:#fff;border-radius:4px;padding:0 5px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:600}tfoot tr:first-child td{font-weight:700;border-top:2px solid var(--ink)}
+tr.hl td{background:color-mix(in srgb,var(--yel) 18%,transparent)}
+td input{min-height:36px;padding:4px 6px;font-size:15px}
+pre,.scroll{overflow-x:auto}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.col h3{margin:0 0 6px;font-size:17px}
+.sess{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:5px solid var(--pool);background:var(--bg);border-radius:8px;padding:6px 8px;margin-bottom:6px;font-weight:400;min-height:0}
+.sess.lw{border-left-style:dashed;border-left-color:#8a6fc0;text-decoration:none;color:var(--ink);background:var(--card)}
+.sess.z{border-left-color:var(--line)}.sess.cl{border-left-color:var(--c3);background:repeating-linear-gradient(45deg,transparent 0 6px,var(--card) 6px 12px)}
+.sess .t{font-weight:700;font-size:14px;white-space:nowrap}
+.sess .k{display:block;font-size:14px}
+.sess .lg{float:right;font:700 15px 'Barlow Condensed';background:var(--pool);color:#fff;border-radius:5px;padding:0 6px}
+.sess.z .lg{background:var(--line);color:var(--ink)}
+.sess small{display:block;color:var(--mute);font-size:12px}
+.bars .row{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:8px;align-items:center;margin:4px 0;font-size:14px}
+.bars .bar{display:flex;height:20px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bars .bar i{display:block;height:100%}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:6px 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:14px;color:var(--mute)}
+.warnbox{border-left:5px solid var(--yel);background:var(--card);padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:15px}
+#modal .ov{position:fixed;inset:0;background:rgba(0,10,25,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:20}
+#modal .dlg{background:var(--bg);border-radius:14px;padding:18px;width:min(560px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+ul.clean{padding-left:20px;margin:6px 0}ul.clean li{margin:4px 0}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;font-size:15px}
+@media(max-width:900px){.week{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.strip{grid-template-columns:62px minmax(0,1fr)}.bars .row{grid-template-columns:76px minmax(0,1fr) 76px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media print{header nav,.noprint{display:none}}
+@media(prefers-reduced-motion:no-preference){.cells i{transition:opacity .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header><div class="top"><div><h1>Pool lifeguard staffing</h1><div class="sub">Harrogate Leisure and Wellbeing Hub · Active North Yorkshire</div></div><span id="status" class="status" role="status">Loading…</span></div><nav aria-label="Sections"></nav></header>
+<main id="main"></main><div id="modal"></div>
+<script>
+(()=>{
+// ===================== ENGINE (pure calculations) =====================
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const DAYS_LONG=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const POOLS=[['main','Main pool'],['activity','Activity pool'],['learner','Learner pool']];
+const POOL_NAME={main:'Main pool',activity:'Activity pool',learner:'Learner pool'};
+const TYPES={
+  main:{general:'General swim',lane:'Lane swim',schools:'Schools',lts:'Learn to swim',adultlts:'Adult learn to swim',hotshots:'Hotshots',squads:'Swim squads',inflatable:'Inflatable / fun session',party:'Party hire',closed:'Closed (deep clean / training)'},
+  activity:{gendiving:'General diving',aquafit:'Aquafit',accessible:'Accessible swim',goodboost:'Good Boost',inflatable:'Inflatable / fun session',lts:'Learn to swim',adultlts:'Adult learn to swim',schools:'Schools',squads:'Swim squads',diving:'Diving squads / lessons',preschool:'Pre-school learn to swim',party:'Party hire',closed:'Closed (deep clean / training)'},
+  learner:{general:'General swim',minisplash:'Mini splash',fun:'Fun session',lts:'Learn to swim',preschool:'Pre-school learn to swim',schools:'Schools',party:'Party hire',closed:'Closed (deep clean / training)'}
+};
+const EXTRA_TYPES={early:'Early lane swim (06:30–07:00)',lanewin:'Lane swim alongside other sessions'};
+const PKG={main:'Main pool only (3)','main+learner':'Main + learner pool (3 + 1)','main+activity':'Main + activity pool (3 + 1)'};
+const BL=15,G0=360,G1=1440,NB=(G1-G0)/BL;
+const t2m=s=>{if(typeof s==='number')return s;const [h,m]=String(s||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
+const m2t=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+function defaultRules(){
+  const al={k:'along',b:0,a:1};
+  return {
+    main:{general:{k:'public'},lane:{k:'public'},schools:{...al},lts:{...al},adultlts:{...al},hotshots:{...al},squads:{...al},inflatable:{k:'bather',b:3,a:4,thr:70},party:{k:'fixed',b:3},closed:{k:'closed'}},
+    activity:{gendiving:{k:'fixed',b:1},aquafit:{k:'fixed',b:1},accessible:{k:'fixed',b:1},goodboost:{k:'fixed',b:1},inflatable:{k:'fixed',b:1},lts:{k:'fixed',b:0},adultlts:{k:'fixed',b:0},schools:{k:'fixed',b:0},squads:{k:'fixed',b:0},diving:{k:'fixed',b:0},preschool:{k:'final',b:1,mins:30},party:{k:'party',b:1},closed:{k:'closed'}},
+    learner:{general:{k:'fixed',b:1},minisplash:{k:'fixed',b:1},fun:{k:'fixed',b:1},lts:{k:'fixed',b:1},preschool:{k:'final',b:1,mins:30},schools:{k:'fixed',b:0},party:{k:'party',b:1},closed:{k:'closed'}}
+  };
+}
+function defaultSettings(){
+  const h=(c,f)=>({start:'06:00',open:'06:30',close:c,finish:f});
+  return {
+    baseRate:13.2808,casualHol:12.07,holOnBonus:true,casualShare:30,
+    onc:{ni:12,pen:17,hol:14,oth:0.5},onk:{ni:8,pen:0,oth:0.5},
+    payAward:0,bhUplift:0,otShare:0,otUplift:0,
+    dmRate:null,dmInclude:true,dmOncosts:true,
+    bonus:{over4:15,over6:30,basis:'length'},
+    rot:{mode:'ideal',idealOn:30,idealOff:30,minOn:90,minOff:30},
+    brk:{after:6,len:30},
+    shift:{wkMax:8,min:3,wkndOpt:'auto',opts:[4,6,8]},
+    staff:{open:2,close:2,closed:2},
+    hours:[h('21:00','22:00'),h('21:00','22:00'),h('21:00','22:00'),h('21:00','22:00'),h('20:00','20:30'),h('18:00','19:00'),h('18:00','19:00')],
+    early:{on:true,start:'06:30',end:'07:00',n:1},
+    laneWin:true,
+    budget:{amount:null,period:'year'},
+    fyStart:2026,
+    lowAtt:{perSwimmer:10,minAtt:10},
+    pub:{upTo:6,small:1,large:2},winLanes:3,ver:2,
+    rules:defaultRules()
+  };
+}
+// ---- default timetable ----
+const TT={
+ main:[
+  'lane 07:00-09:00 5|schools 09:15-11:15|general 11:30-14:00 5|closed 14:00-16:00|lts 16:00-19:00|hotshots 18:30-20:00|general 20:00-21:00 5',
+  'lane 07:00-09:00 5|schools 09:15-11:30|general 12:00-15:00 5|lane 15:00-16:00 5|lts 16:00-18:00|squads 18:00-21:00',
+  'general 07:00-12:00 5|lane 12:00-13:00 5|schools 13:15-14:45|general 15:00-16:00 5|general 16:00-18:00 1|lts 16:00-18:00|squads 18:00-20:00|general 19:00-21:00 3',
+  'general 07:00-12:00 5|lane 12:00-13:30 5|schools 13:45-14:45|general 15:00-16:00 5|lts 16:00-19:00|general 19:00-20:00 5|general 20:00-21:00 4|adultlts 20:00-20:30|adultlts 20:30-21:00',
+  'lane 07:00-09:15 5|schools 09:30-11:00|general 11:15-15:00 5|lane 15:00-16:00 5|lts 16:00-19:00|hotshots 18:30-20:00|general 19:00-20:00 5',
+  'squads 06:30-08:30|general 08:30-12:00 5|lts 08:30-12:00|lts 12:00-13:00|inflatable 13:15-14:45|party 15:00-16:00|general 16:30-18:00 8',
+  'lane 06:30-08:00 5|general 08:00-13:00 5|inflatable 13:15-14:45|party 15:00-16:00|general 16:30-18:00 8|squads 18:00-20:30'],
+ activity:[
+  'schools 09:15-11:45|aquafit 12:15-13:00|closed 14:00-16:00|lts 16:00-17:00|diving 17:00-20:00|aquafit 20:15-21:00',
+  'schools 09:15-11:45|accessible 12:00-13:00|preschool 13:15-14:45|goodboost 15:00-15:45|lts 16:00-18:00|squads 18:00-21:00',
+  'aquafit 08:30-09:15|aquafit 09:30-10:15|adultlts 10:15-11:45|aquafit 11:45-12:30|schools 13:15-14:45|lts 16:00-17:00|diving 17:00-20:00|aquafit 20:15-21:00',
+  'accessible 11:00-12:00|aquafit 12:00-12:45|schools 13:45-14:45|lts 16:00-18:00|diving 18:00-19:45',
+  'schools 09:30-11:00|aquafit 12:00-12:45|goodboost 13:00-13:45|lts 16:00-19:00|gendiving 19:15-20:00',
+  'lts 08:30-13:00|inflatable 13:15-14:45|party 15:00-16:00|gendiving 17:00-18:00',
+  'lts 08:30-11:00|diving 11:00-13:00|inflatable 13:15-14:45|diving 15:00-18:00'],
+ learner:[
+  'schools 09:15-11:45|minisplash 12:00-13:00|general 13:00-14:00|closed 14:00-16:00|lts 16:00-18:00|general 18:00-19:00',
+  'schools 09:15-11:45|minisplash 12:00-13:00|general 13:15-15:45|lts 16:00-18:00|general 18:00-19:00',
+  'preschool 09:15-11:30|minisplash 12:00-13:00|schools 13:15-14:45|general 15:00-15:45|lts 16:00-18:00|general 18:00-19:00',
+  'preschool 09:00-11:30|general 11:45-13:30|schools 13:45-14:45|general 15:00-15:45|lts 16:00-19:00',
+  'schools 09:30-11:30|preschool 11:30-13:00|general 13:15-15:45|lts 16:00-19:00|general 19:00-20:00',
+  'lts 08:30-11:00|general 11:15-13:00|fun 13:15-14:45|party 15:00-16:00',
+  'general 09:00-13:00|fun 13:15-14:45|party 15:00-16:00']
+};
+const LANE_WIN=['06:30-14:00,16:00-21:00','06:30-17:45','06:30-16:00,20:00-21:00','06:30-21:00','06:30-18:30','06:30-08:30,12:00-13:00','06:30-13:00'];
+let _sid=0;
+const newId=p=>(p||'s')+Date.now().toString(36)+(_sid++).toString(36)+Math.random().toString(36).slice(2,5);
+function defaultSessions(){
+  const out=[];let n=0;
+  for(const [pool] of POOLS) TT[pool].forEach((row,day)=>row.split('|').forEach(item=>{
+    const [type,span,lanes]=item.split(' ');const [s,e]=span.split('-');
+    const x={id:pool[0]+day+'-'+(n++),pool,day,s:t2m(s),e:t2m(e),type};
+    if((type==='general'||type==='lane')&&pool==='main')x.lanes=+lanes||5;
+    if(type==='party'&&pool==='main')x.pkg='main';
+    out.push(x);
+  }));
+  return out;
+}
+function defaultLaneWins(){return LANE_WIN.map(r=>r.split(',').map(w=>{const [s,e]=w.split('-');return {s:t2m(s),e:t2m(e),l:3}}))}
+function defaultProgrammes(){
+  const term={id:'term',name:'Term-time (from 7 September)',kind:'term',sessions:defaultSessions(),laneWins:defaultLaneWins(),ov:{}};
+  const hol={id:'holiday',name:'School holidays',kind:'holiday',sessions:defaultSessions(),laneWins:defaultLaneWins(),ov:{},isCopy:true};
+  return {term,holiday:hol};
+}
+function defaultCalendar(){
+  return {
+    holidays:[
+      {from:'2026-04-01',to:'2026-04-12',label:'Easter holiday'},
+      {from:'2026-05-23',to:'2026-05-31',label:'May half term'},
+      {from:'2026-07-21',to:'2026-09-06',label:'Summer holiday'},
+      {from:'2026-10-24',to:'2026-11-01',label:'October half term'},
+      {from:'2026-12-19',to:'2027-01-03',label:'Christmas holiday'},
+      {from:'2027-02-06',to:'2027-02-14',label:'February half term'},
+      {from:'2027-03-20',to:'2027-04-04',label:'Easter holiday'}],
+    exceptions:[
+      ['2026-04-03','Good Friday'],['2026-04-06','Easter Monday'],['2026-05-04','Early May bank holiday'],['2026-05-25','Spring bank holiday'],
+      ['2026-08-31','Summer bank holiday'],['2026-12-25','Christmas Day'],['2026-12-28','Boxing Day (substitute)'],['2027-01-01',"New Year's Day"],
+      ['2027-03-26','Good Friday'],['2027-03-29','Easter Monday']].map(([date,label])=>({id:'x'+date,date,label,type:'bank',asDay:'',pct:0,gbp:0}))
+  };
+}
+
+// ---- effective settings / sessions for a programme (scenario overrides) ----
+function effSettings(S,ov){
+  const E=clone(S);if(!ov)return E;
+  if(ov.rotMode)E.rot.mode=ov.rotMode;
+  if(ov.casualShare!=null&&ov.casualShare!=='')E.casualShare=+ov.casualShare;
+  if(ov.wkndOpt!=null&&ov.wkndOpt!=='')E.shift.wkndOpt=ov.wkndOpt;
+  if(ov.payAward!=null&&ov.payAward!=='')E.payAward=+ov.payAward;
+  if(ov.wkMax!=null&&ov.wkMax!=='')E.shift.wkMax=+ov.wkMax;
+  return E;
+}
+function effSessions(prog){
+  const ov=prog.ov||{};let ss=prog.sessions.map(s=>({...s}));
+  if(ov.allGeneral8)ss.forEach(s=>{if(s.pool==='main'&&s.type==='general')s.lanes=8});
+  if(ov.learnerClose){const c=t2m(ov.learnerClose);ss=ss.filter(s=>!(s.pool==='learner'&&s.s>=c&&s.type!=='closed'));ss.forEach(s=>{if(s.pool==='learner'&&s.e>c&&s.type!=='closed')s.e=c})}
+  return ss;
+}
+
+// ---- rules ----
+function partyPkg(s,daySess){
+  if(s.pool==='main')return s.pkg||'main';
+  const m=daySess.find(x=>x.pool==='main'&&x.type==='party'&&x.s<s.e&&x.e>s.s);
+  return (m&&m.pkg)||s.pkg||'main';
+}
+function pubReq(l,S){const p=S.pub||{upTo:6,small:1,large:2};return l<=0?0:l<=(+p.upTo)?(+p.small):(+p.large)}
+function sessReq(s,t,S,daySess){
+  if(s.ovr!==undefined&&s.ovr!==null&&s.ovr!=='')return Math.max(0,+s.ovr||0);
+  const r=(S.rules[s.pool]||{})[s.type];if(!r)return 0;
+  switch(r.k){
+    case 'fixed':return +r.b||0;
+    case 'final':return (t+BL>s.e-(+r.mins||30))?(+r.b||0):0;
+    case 'along':return s.along?(+r.a||0):(+r.b||0);
+    case 'lanes':return (+s.lanes===8)?(+r.a||0):(+r.b||0);
+    case 'bather':return ((+s.bather||0)>(+r.thr||70))?(+r.a||0):(+r.b||0);
+    case 'public':return pubReq(+s.lanes||0,S);
+    case 'party':return partyPkg(s,daySess).split('+').includes(s.pool)?(+r.b||0):0;
+    default:return 0;
+  }
+}
+function ruleText(s,S,daySess){
+  if(s.ovr!==undefined&&s.ovr!==null&&s.ovr!=='')return {n:+s.ovr,txt:'Manual override: '+s.ovr};
+  const r=(S.rules[s.pool]||{})[s.type];if(!r)return {n:0,txt:'No rule'};
+  const n=sessReq(s,s.k==='final'?s.e-BL:s.s,S,daySess);
+  switch(r.k){
+    case 'fixed':return {n:+r.b,txt:r.b+' lifeguard'+(r.b==1?'':'s')};
+    case 'final':return {n:+r.b,txt:r.b+' for the final '+(r.mins||30)+' min only',part:true};
+    case 'along':return {n,txt:s.along?'Public session alongside: '+r.a:'No lifeguard for the session itself'};
+    case 'lanes':return {n,txt:(+s.lanes===8?'Full pool (8 lanes): ':'6 lanes open: ')+n};
+    case 'public':return {n,txt:(+s.lanes||0)+' lane'+(+s.lanes==1?'':'s')+' · cover set by all public lanes in the pool',pub:true};
+    case 'bather':return {n,txt:'Bather load '+((+s.bather||0)>(+r.thr||70)?'above ':'up to ')+(r.thr||70)+': '+n};
+    case 'party':{const p=partyPkg(s,daySess);return {n,txt:n?'Party package includes this pool':'Party package does not include this pool'}}
+    case 'closed':return {n:0,txt:'Closed – no lifeguard cover'};
+  }
+  return {n,txt:''};
+}
+
+// ---- day cover ----
+const ceilR=(P,on,off)=>P>0?Math.ceil(P*(on+off)/on-1e-9):0;
+function dayCover(sessions,wins,S,d){
+  const ds=sessions.filter(s=>s.day===d);
+  const pos={},drv={},closed={},pubLanes={};
+  const es=t2m(S.early.start),ee=t2m(S.early.end);
+  for(const [p] of POOLS){
+    pos[p]=new Array(NB).fill(0);pubLanes[p]=new Array(NB).fill(0);drv[p]=new Array(NB).fill(null);closed[p]=new Array(NB).fill(false);
+    const ps=ds.filter(s=>s.pool===p);
+    for(let i=0;i<NB;i++){
+      const t=G0+i*BL;const cov=ps.filter(s=>s.s<t+BL&&s.e>t);
+      if(cov.some(s=>s.type==='closed')){closed[p][i]=true;continue}
+      const isPub=s=>{const r=(S.rules[s.pool]||{})[s.type];return r&&r.k==='public'&&(s.ovr===undefined||s.ovr===null||s.ovr==='')};
+      const c=cov.filter(s=>!isPub(s)).map(s=>({key:s.id,type:s.type,n:sessReq(s,t,S,ds)}));
+      const pubs=cov.filter(isPub).map(s=>({key:s.id,type:s.type,w:+s.lanes||0}));
+      if(p==='main'){
+        if(S.early.on&&es<t+BL&&ee>t)c.push({key:'early',type:'early',n:+S.early.n||0});
+        if(S.laneWin)for(const w of (wins||[]))if(w.s<t+BL&&w.e>t){pubs.push({key:'lanewin',type:'lanewin',w:+(w.l??S.winLanes??3)});break}
+      }
+      const pl=pubs.reduce((a,x)=>a+x.w,0);
+      if(pl>0){const n=pubReq(pl,S);pubs.forEach(x=>c.push({...x,n}))}
+      pubLanes[p][i]=pl;
+      const m=c.reduce((a,x)=>Math.max(a,x.n),0);pos[p][i]=m;
+      if(m>0)drv[p][i]=c.filter(x=>x.n===m);
+    }
+  }
+  const P=new Array(NB).fill(0);for(let i=0;i<NB;i++)P[i]=pos.main[i]+pos.activity[i]+pos.learner[i];
+  const site=new Array(NB).fill(false);for(let i=0;i<NB;i++)site[i]=closed.main[i]&&closed.activity[i]&&closed.learner[i];
+  return {ds,pos,drv,closed,P,site,pubLanes};
+}
+
+// ---- shifts ----
+function greedy(need,i0,i1,Lmax,Lmin,w){
+  const cov=new Array(NB).fill(0),sh=[];
+  for(let t=i0;t<i1;t++){let g=0;
+    while(cov[t]<need[t]&&g++<60){
+      let s=t,e;
+      if(w<0){e=t+1;const lim=Math.min(t+Lmax,i1);while(e<lim&&need[e]>cov[e])e++;
+        for(let k=e;k<lim;k++){if(need[k]>cov[k]){if(k-e<=4){e=k+1;while(e<lim&&need[e]>cov[e])e++}break}}
+        if(e-s<Lmin)e=Math.min(i1,s+Lmin);
+      }else{let bestL=Lmin,best=-1e9,u=0;const top=Math.min(Lmax,i1-t);
+        for(let L=1;L<=top;L++){const k=t+L-1;if(need[k]>cov[k])u++;if(L>=Lmin){const sc=u-w*(L-u);if(sc>best+1e-9){best=sc;bestL=L}}}
+        e=Math.min(i1,s+bestL);}
+      if(e-s<Lmin)s=Math.max(i0,e-Lmin);
+      sh.push({s,e});for(let k=s;k<e;k++)cov[k]++;
+    }
+  }
+  return {sh,cov};
+}
+function buildShifts(need,i0,i1,Lmax,Lmin,after,blen,w){
+  const extra=new Array(NB).fill(0);let res=null;
+  for(let it=0;it<10;it++){
+    const nd=need.map((v,i)=>v+extra[i]);
+    const {sh,cov}=greedy(nd,i0,i1,Lmax,Lmin,w);
+    const net=cov.slice();let fail=false;
+    for(const x of sh){
+      const L=x.e-x.s;const nb=L>after?Math.floor(L/after):0;x.br=[];
+      for(let j=0;j<nb;j++){
+        const c=Math.round(x.s+(j+1)*L/(nb+1)-blen/2);
+        const lo=Math.max(x.s+2,c-8),hi=Math.min(x.e-2-blen,c+8);
+        let best=-1,bs=-1e9;
+        for(let b=lo;b<=hi;b++){let sl=1e9;for(let k=b;k<b+blen;k++)sl=Math.min(sl,net[k]-need[k]);if(sl>bs){bs=sl;best=b}}
+        if(best<0){best=Math.max(x.s,Math.min(c,x.e-blen));bs=-1}
+        x.br.push(best);for(let k=best;k<best+blen;k++)net[k]--;
+        if(bs<1){fail=true;for(let k=best;k<best+blen;k++)extra[k]++}
+      }
+    }
+    res={sh,net};if(!fail)break;
+  }
+  let short=0;for(let i=i0;i<i1;i++)short+=Math.max(0,need[i]-res.net[i]);
+  res.short=short;return res;
+}
+
+// ---- rates ----
+function rates(S){
+  const pa=1+(+S.payAward||0)/100;const base=(+S.baseRate||0)*pa;
+  const c=S.onc,k=S.onk;
+  const otF=1+(+S.otShare||0)/100*(+S.otUplift||0)/100;
+  const cb=base*otF;
+  const con={basic:cb,hol:cb*c.hol/100,ni:cb*c.ni/100,pen:cb*c.pen/100,oth:cb*c.oth/100};
+  con.total=con.basic+con.hol+con.ni+con.pen+con.oth;
+  const ch=base*S.casualHol/100,cp=base+ch;
+  const cas={basic:base,hol:ch,ni:cp*k.ni/100,pen:cp*k.pen/100,oth:cp*k.oth/100};
+  cas.total=cas.basic+cas.hol+cas.ni+cas.pen+cas.oth;
+  const sh=(+S.casualShare||0)/100;
+  const blended=(1-sh)*con.total+sh*cas.total;
+  const conOn=(c.hol+c.ni+c.pen+c.oth)/100,casOn=(k.ni+k.pen+k.oth)/100;
+  const bonusCon=b=>b*(1+conOn),bonusCas=b=>b*(S.holOnBonus?1+S.casualHol/100:1)*(1+casOn);
+  const bonus=b=>(1-sh)*bonusCon(b)+sh*bonusCas(b);
+  const dmBase=(S.dmRate===null||S.dmRate===''||isNaN(+S.dmRate))?null:(+S.dmRate)*pa;
+  const dm=dmBase===null?null:dmBase*(S.dmOncosts?1+conOn:1);
+  return {base,con,cas,sh,blended,bonus,bonusCon,bonusCas,dm,dmBase,conOn,casOn};
+}
+
+// ---- day costing ----
+function bonusFor(S,lenB,paidH){
+  const m=S.bonus.basis==='paid'?paidH:lenB/4;
+  return m>6?+S.bonus.over6:m>4?+S.bonus.over4:0;
+}
+function dayCalc(cv,S,d,R){
+  const H=S.hours[d];
+  const st=t2m(H.start),op=t2m(H.open),cl=t2m(H.close),fin=t2m(H.finish);
+  const i0=Math.max(0,(st-G0)/BL|0),i1=Math.min(NB,Math.ceil((fin-G0)/BL));
+  const mode=S.rot.mode;
+  const on=mode==='min'?+S.rot.minOn:+S.rot.idealOn,off=mode==='min'?+S.rot.minOff:+S.rot.idealOff;
+  const Rp=cv.P.map(p=>ceilR(p,on,off));
+  const need=new Array(NB).fill(0),oc={open:0,close:0,clean:0};const warn=[];
+  for(let i=0;i<NB;i++){
+    const t=G0+i*BL;
+    if(i<i0||i>=i1){if(cv.P[i]>0)warn.push(DAYS[d]+' '+m2t(t)+': cover needed outside staff hours');continue}
+    let n=Rp[i],kind=null,base=0;
+    if(t<op){kind='open';base=+S.staff.open}else if(t>=cl){kind='close';base=+S.staff.close}else if(cv.site[i]){kind='clean';base=+S.staff.closed}
+    if(kind&&base>n){oc[kind]+=(base-n)/4;n=base}
+    need[i]=n;
+  }
+  const blen=Math.max(1,Math.round(+S.brk.len/BL)),after=Math.round(+S.brk.after*4);
+  const wk=d>=5;
+  const mk=(Lmax)=>{
+    const Lmin=Math.min(Math.round(+S.shift.min*4),Lmax);
+    let pick=null;
+    for(const w of [-1,0.2,0.4,0.6,0.8,1]){
+      const r=buildShifts(need,i0,i1,Lmax,Lmin,after,blen,w);
+      let paid=0,bonus=0;
+      r.sh.forEach(x=>{x.paid=(x.e-x.s-x.br.length*blen)/4;paid+=x.paid;x.bonus=wk?bonusFor(S,x.e-x.s,x.paid):0;bonus+=x.bonus});
+      const bonusCost=r.sh.reduce((a,x)=>a+(x.bonus?R.bonus(x.bonus):0),0);
+      const o={...r,paid,bonus,bonusCost,Lmax,cost:paid*R.blended+bonusCost+r.short*1e3};
+      if(!pick||o.cost<pick.cost-1e-9)pick=o;
+    }
+    pick.cost-=pick.short*1e3;pick.sh.sort((a,b)=>a.s-b.s||a.e-b.e);return pick;
+  };
+  let options=null,chosen;
+  if(wk){
+    options=S.shift.opts.map(h=>mk(Math.round(+h*4)));
+    if(S.shift.wkndOpt==='auto'||S.shift.wkndOpt===''||S.shift.wkndOpt==null){chosen=options.reduce((a,o)=>o.cost<a.cost-1e-9?o:a,options[0])}
+    else chosen=options[Math.min(options.length-1,+S.shift.wkndOpt||0)];
+  }else chosen=mk(Math.round(+S.shift.wkMax*4));
+  const poolH=cv.P.slice(i0,i1).reduce((a,b)=>a+b,0)/4;
+  let relief=0;for(let i=i0;i<i1;i++)relief+=(Rp[i]-cv.P[i])/4;
+  const needH=need.reduce((a,b)=>a+b,0)/4;
+  const rounding=chosen.paid-needH;
+  const dmH=Math.max(0,(cl-op)/60);
+  // session attribution
+  const att={};const poolHrs={main:0,activity:0,learner:0};
+  for(const [p] of POOLS)for(let i=i0;i<i1;i++){const dv=cv.drv[p][i];if(!dv)continue;const h=cv.pos[p][i]/4;poolHrs[p]+=h;const tw=dv.reduce((a,x)=>a+(x.w||1),0);for(const x of dv){att[x.key]=att[x.key]||{h:0,type:x.type,pool:p};att[x.key].h+=h*(x.w||1)/tw}}
+  return {d,i0,i1,Rp,need,oc,warn,shifts:chosen,options,poolH,relief,rounding,needH,dmH,att,poolHrs,short:chosen.short};
+}
+function lines(dc,S,R,mult){
+  mult=mult||1;const b=R.blended*mult;
+  const pool=dc.poolH*b,rost=(dc.relief+dc.rounding)*b,oc=(dc.oc.open+dc.oc.close+dc.oc.clean)*b;
+  const bonus=dc.shifts.bonusCost;
+  const dm=(S.dmInclude&&R.dm!==null)?dc.dmH*R.dm*mult:0;
+  const paid=dc.shifts.paid,sh=R.sh;
+  const bRaw=dc.shifts.sh.reduce((a,x)=>a+x.bonus,0);
+  const con=paid*(1-sh)*R.con.total*mult+(1-sh)*R.bonusCon(bRaw);
+  const cas=paid*sh*R.cas.total*mult+sh*R.bonusCas(bRaw);
+  return {pool,rost,oc,bonus,dm,paid,bRaw,con,cas,staff:pool+rost+oc+bonus,total:pool+rost+oc+bonus+dm};
+}
+// ---- week for a programme ----
+function weekCalc(prog,S0,opts){
+  const S=effSettings(S0,prog.ov);if(opts&&opts.rotMode)S.rot.mode=opts.rotMode;
+  if(opts&&opts.allGeneral8){prog={...prog,ov:{...(prog.ov||{}),allGeneral8:true}}}
+  const R=rates(S);const ss=effSessions(prog);
+  const days=[];
+  for(let d=0;d<7;d++){
+    const cv=dayCover(ss,(prog.laneWins||[])[d],S,d);
+    const dc=dayCalc(cv,S,d,R);dc.cv=cv;dc.L=lines(dc,S,R,1);days.push(dc);
+  }
+  const tot={};for(const k of ['pool','rost','oc','bonus','dm','paid','con','cas','staff','total'])tot[k]=days.reduce((a,x)=>a+x.L[k],0);
+  tot.poolH=days.reduce((a,x)=>a+x.poolH,0);
+  return {S,R,days,tot,sessions:ss};
+}
+// cost per day with calendar multipliers, cached per programme
+function sessionCosts(W){
+  const rows=[];
+  W.days.forEach(dc=>{
+    const f=dc.poolH>0?(dc.L.pool+dc.L.rost)/dc.poolH:0; // £ per poolside hour incl rotation/breaks share
+    for(const k in dc.att){
+      const a=dc.att[k];const s=W.sessions.find(x=>x.id===k);
+      rows.push({key:k,day:dc.d,pool:a.pool,type:a.type,label:s?(TYPES[s.pool][s.type]||s.type):EXTRA_TYPES[a.type],s:s?s.s:null,e:s?s.e:null,h:a.h,cost:a.h*f,pcost:a.h*W.R.blended,att:s&&s.att!==''&&s.att!=null?+s.att:null,sess:s});
+    }
+  });
+  rows.sort((a,b)=>a.day-b.day||(a.s??0)-(b.s??0));
+  return rows;
+}
+// ---- calendar ----
+const iso=dt=>dt.getUTCFullYear()+'-'+String(dt.getUTCMonth()+1).padStart(2,'0')+'-'+String(dt.getUTCDate()).padStart(2,'0');
+const pdate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+function fyDates(y){const out=[];for(let dt=pdate(y+'-04-01');dt<=pdate((y+1)+'-03-31');dt=new Date(dt.getTime()+864e5))out.push(dt);return out}
+function dow(dt){return (dt.getUTCDay()+6)%7}
+function inHoliday(cal,s){return cal.holidays.some(h=>h.from<=s&&s<=h.to)}
+function mondayOf(dt){return new Date(dt.getTime()-dow(dt)*864e5)}
+function yearCalc(progs,S,cal,opts){
+  const W={term:weekCalc(progs.term,S,opts),holiday:weekCalc(progs.holiday||progs.term,S,opts)};
+  const y=+S.fyStart||2026;const dates=fyDates(y);const ex={};(cal.exceptions||[]).forEach(e=>ex[e.date]=e);
+  const days=[];
+  for(const dt of dates){
+    const s=iso(dt);const kind=inHoliday(cal,s)?'holiday':'term';const w=W[kind];let d=dow(dt);
+    const e=ex[s];let L=w.days[d].L,cost=L.total,note='',paid=L.paid;
+    if(e){
+      if(e.type==='closed'){cost=0;paid=0;note='Closed'}
+      else if(e.type==='bank'){const dd=(e.asDay===''||e.asDay==null)?d:+e.asDay;const L2=w.days[dd].L;const m=1+(+S.bhUplift||0)/100;cost=(L2.pool+L2.rost+L2.oc+L2.dm)*m+L2.bonus;paid=L2.paid;note='Bank holiday'}
+      else if(e.type==='custom'){cost=L.total*(1+(+e.pct||0)/100)+(+e.gbp||0);note='Adjusted'}
+    }
+    days.push({date:s,dt,kind,dow:d,cost,paid,note,label:e?e.label:''});
+  }
+  // months
+  const months=[];for(let i=0;i<12;i++){const m=(3+i)%12,yy=i<9?y:y+1;months.push({key:yy+'-'+String(m+1).padStart(2,'0'),y:yy,m,cost:0,paid:0,days:0})}
+  days.forEach(x=>{const k=x.date.slice(0,7);const mm=months.find(o=>o.key===k);mm.cost+=x.cost;mm.paid+=x.paid;mm.days++});
+  // weeks (Mon start)
+  const weeks=[];const wmap={};
+  days.forEach(x=>{const k=iso(mondayOf(x.dt));if(!wmap[k]){wmap[k]={wc:k,cost:0,paid:0,days:0,kinds:{}};weeks.push(wmap[k])}const w=wmap[k];w.cost+=x.cost;w.paid+=x.paid;w.days++;w.kinds[x.kind]=(w.kinds[x.kind]||0)+1});
+  const total=days.reduce((a,x)=>a+x.cost,0),paid=days.reduce((a,x)=>a+x.paid,0);
+  const termDays=days.filter(x=>x.kind==='term').length;
+  return {W,days,months,weeks,total,paid,termDays,holDays:days.length-termDays,nDays:days.length};
+}
+function budgetAnnual(S){const b=S.budget||{};if(b.amount===null||b.amount===''||isNaN(+b.amount)||+b.amount<=0)return null;const a=+b.amount;return b.period==='week'?a*52.1786:b.period==='month'?a*12:a}
+if(typeof module!=='undefined')module.exports={defaultSettings,defaultProgrammes,defaultCalendar,weekCalc,yearCalc,sessionCosts,rates,t2m,m2t,G0,BL,NB,POOLS,DAYS,budgetAnnual};
+
+// ===================== APP (UI, storage) =====================
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=v=>Math.round((v+Number.EPSILON)*100)/100;
+const gbp=(v,dp=2)=>(v<0?'−':'')+'£'+Math.abs(dp===2?r2(v):Math.round(v)).toLocaleString('en-GB',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const gbp0=v=>gbp(v,0);
+const hrs=v=>(Math.round(v*100)/100).toLocaleString('en-GB',{maximumFractionDigits:2})+' h';
+const pc=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
+const r4=v=>'£'+(+v).toFixed(4);
+function deepMerge(a,b){if(b===undefined)return a;if(a===null||typeof a!=='object'||Array.isArray(a)||b===null||typeof b!=='object'||Array.isArray(b))return b;const o={...a};for(const k in b)o[k]=k in a?deepMerge(a[k],b[k]):b[k];return o}
+const todayISO=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
+const TABS=[['overview','Overview'],['timetable','Timetable'],['cover','Cover'],['costs','Costs'],['budget','Budget & actuals'],['scenarios','Scenarios'],['calendar','Programmes & dates'],['settings','Settings'],['export','Export & print'],['notes','Notes']];
+
+const ST={settings:defaultSettings(),progs:defaultProgrammes(),cal:defaultCalendar(),actuals:{weeks:{}}};
+const tISO=todayISO();const tdow=dow(pdate(tISO));
+const UI={tab:'overview',prog:'term',pool:'main',day:tdow,cday:tdow,cprog:'term',sday:tdow,sprog:inHoliday(ST.cal,tISO)?'holiday':'term',edit:null,needsRender:false};
+let C=null;
+
+function progList(){const p=ST.progs;return ['term','holiday',...Object.keys(p).filter(k=>k!=='term'&&k!=='holiday')].filter(k=>p[k])}
+function progName(id){return ST.progs[id]?ST.progs[id].name:id}
+function rotLabel(m,S){S=S||ST.settings;return m==='min'?`Minimum (up to ${S.rot.minOn} min on / ${S.rot.minOff} off)`:`Ideal (${S.rot.idealOn}/${S.rot.idealOff})`}
+function recalc(){
+  const S=ST.settings;
+  C={};C.Y=yearCalc(ST.progs,S,ST.cal);
+  const other=S.rot.mode==='min'?'ideal':'min';C.Yalt=yearCalc(ST.progs,S,ST.cal,{rotMode:other});
+  C.full8=weekCalc(ST.progs.term,S,{allGeneral8:true});
+  C.wk={term:C.Y.W.term,holiday:C.Y.W.holiday};
+  for(const id of progList())if(!C.wk[id])C.wk[id]=weekCalc(ST.progs[id],S);
+  C.ann=budgetAnnual(S);
+}
+// ---------- storage ----------
+const store={db:null,mode:'loading',dirty:{},ver:{},timers:{},chain:{},got:{},ro:false,dl:null};
+const LS='hlwh-lifeguard-staffing-v1';
+function setStatus(t,warn){const el=$('#status');if(el){el.textContent=t;el.className='status'+(warn?' warn':'')}}
+function docFor(key){const d=store.db;if(key==='settings')return d.doc('app/settings');if(key==='cal')return d.doc('app/calendar');if(key==='actuals')return d.doc('app/actuals');return d.doc('programmes/'+key.slice(5))}
+function payload(key){if(key==='settings')return {v:ST.settings};if(key==='cal')return ST.cal;if(key==='actuals')return ST.actuals;return ST.progs[key.slice(5)]}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
+function save(key){
+  if(store.ro){toast('This view is read-only, so changes are not saved.');return}
+  if(store.mode!=='db'){saveLocal();return}
+  store.dirty[key]=true;store.ver[key]=(store.ver[key]||0)+1;clearTimeout(store.timers[key]);setStatus('Saving…');
+  store.timers[key]=setTimeout(()=>flush(key),600);
+}
+function flush(key){
+  const v=store.ver[key];const prev=store.chain[key]||Promise.resolve();
+  store.chain[key]=prev.then(async()=>{
+    const p=payload(key);
+    const go=()=>p===undefined?docFor(key).delete():docFor(key).set(JSON.parse(JSON.stringify(p)));
+    try{await go()}catch(err){
+      if(err&&err.code==='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*800));try{await go()}catch(e2){return fail(e2)}}else return fail(err);
+    }
+    if(store.ver[key]===v)store.dirty[key]=false;setStatus('Saved · shared');
+  });
+  function fail(err){const c=err&&err.code;
+    if(c==='invalid_argument'){store.ro=true;setStatus('Read-only',true);toast('You can view this dashboard but not change it. Ask the owner for edit access.')}
+    else if(c==='quota_exceeded'){setStatus('Storage full',true);toast('Saving failed: the shared storage is full. Delete unused scenarios.')}
+    else{setStatus('Not saved',true);toast('Could not save just now. Your change is still on screen; try again shortly.')}
+  }
+}
+function applyRemote(){recalc();const a=document.activeElement;if(a&&a.closest&&a.closest('#main')&&/INPUT|SELECT/.test(a.tagName)){UI.needsRender=true}else render()}
+function subscribe(){
+  const db=store.db;let first=0;const need=4;
+  const timer=setTimeout(()=>{if(first<need)setStatus('Saved data not reachable yet',true)},10000);
+  const done=k=>{if(!store.got[k]){store.got[k]=1;first++;if(first>=need){clearTimeout(timer);setStatus('Saved · shared')}}};
+  const err=k=>e=>{done(k);setStatus('Live updates stopped – reload',true)};
+  db.doc('app/settings').onSnapshot(s=>{if(!s.metadata.fromCache)done('s');if(store.dirty.settings)return;
+    const v=s.exists?migrate(deepMerge(defaultSettings(),(s.data()||{}).v||{})):defaultSettings();
+    if(JSON.stringify(v)!==JSON.stringify(ST.settings)){ST.settings=v;applyRemote()}},err('s'));
+  db.doc('app/calendar').onSnapshot(s=>{if(!s.metadata.fromCache)done('c');if(store.dirty.cal)return;
+    const v=s.exists?{...defaultCalendar(),...s.data()}:defaultCalendar();
+    if(JSON.stringify(v)!==JSON.stringify(ST.cal)){ST.cal=v;applyRemote()}},err('c'));
+  db.doc('app/actuals').onSnapshot(s=>{if(!s.metadata.fromCache)done('a');if(store.dirty.actuals)return;
+    const v=s.exists?{weeks:{},...s.data()}:{weeks:{}};
+    if(JSON.stringify(v)!==JSON.stringify(ST.actuals)){ST.actuals=v;applyRemote()}},err('a'));
+  db.collection('programmes').onSnapshot(q=>{if(!q.metadata.fromCache)done('p');
+    const m={};q.docs.forEach(d=>{m[d.id]=d.data()});const base=defaultProgrammes();const next={};
+    const ids=new Set(['term','holiday',...Object.keys(m),...Object.keys(ST.progs)]);
+    for(const id of ids){
+      if(store.dirty['prog:'+id]){if(ST.progs[id])next[id]=ST.progs[id];continue}
+      if(m[id])next[id]=m[id];else if(base[id])next[id]=base[id];
+    }
+    if(JSON.stringify(next)!==JSON.stringify(ST.progs)){ST.progs=next;if(!ST.progs[UI.prog])UI.prog='term';if(!ST.progs[UI.cprog])UI.cprog='term';applyRemote()}},err('p'));
+}
+function migrate(v){if(!(v.ver>=2)){v.rules.main.general={k:'public'};v.rules.main.lane={k:'public'};v.ver=2}return v}
+function localMode(){
+  store.mode='local';
+  try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){ST.settings=migrate(deepMerge(defaultSettings(),v.settings||{}));ST.progs={...defaultProgrammes(),...(v.progs||{})};ST.cal=v.cal||defaultCalendar();ST.actuals=v.actuals||{weeks:{}}}}catch(e){}
+  setStatus('Saved in this browser');recalc();render();
+}
+async function initStore(){
+  if(typeof claude==='undefined'||!claude||!claude.use){localMode();return}
+  let db=null;try{db=await claude.use('db')}catch(e){}
+  if(!db){localMode();return}
+  store.db=db;store.mode='db';setStatus('Loading saved data…');subscribe();
+  try{store.dl=await claude.use('downloads')}catch(e){store.dl=null}
+}
+// ---------- helpers ----------
+function getP(p){return p.split('.').reduce((o,k)=>o==null?undefined:o[k],ST)}
+function setP(p,v){const ks=p.split('.');let o=ST;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]]}o[ks[ks.length-1]]=v}
+function keyOf(p){const r=p.split('.');if(r[0]==='progs')return 'prog:'+r[1];return r[0]}
+let toastT;function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},4200)}
+const inp=(path,label,o={})=>{const v=getP(path);const t=o.type||'number';
+  if(t==='checkbox')return `<label class="f ck"><input type="checkbox" data-bind="${path}" ${v?'checked':''}> ${label}</label>`;
+  if(t==='select')return `<label class="f">${label}<select data-bind="${path}"${o.num?' data-num="1"':''}>${o.opts.map(([k,l])=>`<option value="${esc(k)}" ${String(v)===String(k)?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+  return `<label class="f"><span>${label}${o.est?'<span class="est">Estimate</span>':''}</span><input type="${t}" ${t==='number'?'step="any" inputmode="decimal"':''} ${t==='time'?'step="900"':''} data-bind="${path}" ${o.nul?'data-null="1"':''} value="${esc(v??'')}" ${o.ph?`placeholder="${esc(o.ph)}"`:''}></label>`};
+const chips=(name,cur,items)=>`<div class="chips" role="group">${items.map(([k,l])=>`<button class="chip" data-act="ui" data-k="${name}" data-v="${esc(k)}" aria-pressed="${String(cur)===String(k)}">${esc(l)}</button>`).join('')}</div>`;
+const progSelect=(uiKey,label)=>`<label class="f">${label||'Timetable'}<select data-ui="${uiKey}">${progList().map(id=>`<option value="${esc(id)}" ${UI[uiKey]===id?'selected':''}>${esc(progName(id))}</option>`).join('')}</select></label>`;
+const tbl=(head,rows,foot,cls)=>`<div class="scroll"><table class="${cls||''}"><thead><tr>${head.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>${foot?`<tfoot>${foot}</tfoot>`:''}</table></div>`;
+const varCell=(a,b)=>{if(b==null||!isFinite(b)||b===0)return '<td class="n">–</td><td class="n">–</td>';const d=a-b;return `<td class="n ${d>0?'over':'under'}">${gbp(d)}</td><td class="n ${d>0?'over':'under'}">${pc(d/b*100)}</td>`};
+const SEG=[['pool','Poolside positions','var(--c1)'],['rost','Rotation, breaks & shift rounding','var(--c2)'],['oc','Opening, closing & deep clean','var(--c3)'],['bonus','Weekend bonuses','var(--c4)'],['dm','Duty manager','var(--c5)']];
+const legend=()=>`<div class="legend">${SEG.map(s=>`<span><i style="background:${s[2]}"></i>${s[1]}</span>`).join('')}</div>`;
+function fyLabel(){const y=+ST.settings.fyStart;return y+'/'+String((y+1)%100).padStart(2,'0')}
+function actualFor(wc,W){const a=ST.actuals.weeks[wc];if(!a)return null;if(a.spend!==''&&a.spend!=null&&!isNaN(+a.spend))return {v:+a.spend,est:false};if(a.hours!==''&&a.hours!=null&&!isNaN(+a.hours))return {v:+a.hours*C.Y.W.term.R.blended,est:true};return null}
+
+// ---------- views ----------
+function stripHTML(prog,d){
+  const W=C.wk[prog];const dc=W.days[d];const i0=dc.i0,i1=dc.i1;const n=i1-i0;
+  const row=(lab,arr,cls)=>`<div>${lab}</div><div class="cells" style="grid-template-columns:repeat(${n},1fr)">${arr.join('')}</div>`;
+  const pools=POOLS.map(([p,name])=>{const a=[];for(let i=i0;i<i1;i++){const c=dc.cv.closed[p][i];const v=dc.cv.pos[p][i];a.push(`<i ${c?'class="cl"':''} data-n="${Math.min(4,v)}" title="${m2t(G0+i*BL)} ${esc(name)}: ${c?'closed':v+' lifeguard'+(v==1?'':'s')}"></i>`)}return row(name.replace(' pool',''),a)}).join('');
+  const mx=Math.max(1,...dc.shifts.net.slice(i0,i1));
+  const st=[];for(let i=i0;i<i1;i++){const v=dc.shifts.net[i];st.push(`<i style="--o:${(v/mx).toFixed(2)}" title="${m2t(G0+i*BL)}: ${v} staff on shift (not on break)"></i>`)}
+  const ticks=[];for(let t=G0+i0*BL;t<=G0+i1*BL;t+=120*1)ticks.push(`<span>${m2t(t).slice(0,2)}</span>`);
+  return `<div class="strip">${pools}<div>Staff on shift</div><div class="cells staff" style="grid-template-columns:repeat(${n},1fr)">${st.join('')}</div><div></div><div class="ticks">${ticks.join('')}</div></div>
+  <div class="legend"><span><i style="background:var(--h1)"></i>1 lifeguard</span><span><i style="background:var(--h2)"></i>2</span><span><i style="background:var(--h3)"></i>3</span><span><i style="background:var(--h4)"></i>4+</span><span><i style="background:var(--yel)"></i>Staff on shift (darker = more)</span></div>`;
+}
+function dayBars(W){
+  const mx=Math.max(1,...W.days.map(d=>d.L.total));
+  return `<div class="bars">${W.days.map(d=>`<div class="row"><span>${DAYS_LONG[d.d]}</span><div class="bar" style="background:transparent">${SEG.map(s=>`<i style="width:${(d.L[s[0]]/mx*100).toFixed(2)}%;background:${s[2]}" title="${s[1]}: ${gbp(d.L[s[0]])}"></i>`).join('')}</div><span class="v">${gbp0(d.L.total)}</span></div>`).join('')}</div>${legend()}`;
+}
+function aggBy(W,f){const m={};sessionCosts(W).forEach(r=>{const k=f(r);m[k]=(m[k]||0)+r.cost});return m}
+function hbars(m,extra){const rows=Object.entries(m).sort((a,b)=>b[1]-a[1]);if(extra)rows.push(extra);const mx=Math.max(1,...rows.map(r=>r[1]));
+  return `<div class="bars">${rows.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="bar" style="background:transparent"><i style="width:${(v/mx*100).toFixed(2)}%;background:var(--c1)"></i></div><span class="v">${gbp0(v)}</span></div>`).join('')}</div>`}
+function siteExtra(W){return ['Whole site (open/close, bonuses, duty manager)',W.tot.oc+W.tot.bonus+W.tot.dm]}
+
+function vOverview(){
+  const S=ST.settings,Y=C.Y,T=Y.W.term.tot,H=Y.W.holiday.tot,ann=C.ann;
+  const altM=S.rot.mode==='min'?'ideal':'min';
+  const bl=ann?(()=>{const d=Y.total-ann;return `<p>Budget ${gbp0(ann)} a year · <span class="${d>0?'over':'under'}">${gbp0(Math.abs(d))} ${d>0?'over':'under'} (${pc(d/ann*100)})</span></p>`})():`<p class="note">No budget entered yet. <a href="#settings">Add one in Settings</a> to see over/under figures.</p>`;
+  const f8=C.full8.tot.total-T.total;
+  const warns=[...Y.W.term.days,...Y.W.holiday.days].flatMap(d=>d.warn);
+  const shortDays=Y.W.term.days.filter(d=>d.short>0).length;
+  return `<section class="band"><div class="wrap">
+  ${ST.progs.holiday.isCopy?`<div class="warnbox">The school-holiday timetable is still a copy of term-time. <a href="#timetable" data-act="goto-prog" data-v="holiday">Edit the holiday timetable</a> so holiday weeks forecast correctly.</div>`:''}
+  ${S.dmRate===null||S.dmRate===''?`<div class="warnbox">Duty manager rate not entered, so that line is £0. <a href="#settings">Enter it in Settings</a>.</div>`:''}
+  <div class="hero"><div>
+    <p class="kick">Forecast lifeguard staffing spend · FY ${fyLabel()} (April–March) · ${esc(rotLabel(S.rot.mode))} rotation</p>
+    <div class="big">${gbp0(Y.total)}</div>${bl}
+    <div class="tiles" style="margin-top:12px">
+      <div class="tile"><span>Typical term week</span><b>${gbp0(T.total)}</b><span>${hrs(T.paid)} paid</span></div>
+      <div class="tile"><span>Typical holiday week</span><b>${gbp0(H.total)}</b><span>${hrs(H.paid)} paid</span></div>
+      <div class="tile"><span>Poolside positions / term week</span><b>${hrs(T.poolH)}</b><span>Lifeguard-hours on poolside</span></div>
+      <div class="tile"><span>${esc(rotLabel(altM))}</span><b>${gbp0(C.Yalt.total)}</b><span>FY, ${gbp0(Math.abs(C.Yalt.total-Y.total))} ${C.Yalt.total<Y.total?'less':'more'}</span></div>
+    </div></div>
+    <div class="card" style="margin:0"><h3 style="margin-top:0">Cover on ${DAYS_LONG[UI.sday]} · ${esc(progName(UI.sprog))}</h3>
+      ${chips('sday',UI.sday,DAYS.map((d,i)=>[i,d]))}${stripHTML(UI.sprog,UI.sday)}
+      <p class="note" style="margin-top:6px">Positions ${hrs(C.wk[UI.sprog].days[UI.sday].poolH)} · paid staff ${hrs(C.wk[UI.sprog].days[UI.sday].shifts.paid)} · ${gbp(C.wk[UI.sprog].days[UI.sday].L.total)}. <a href="#cover">Full 15-minute view</a></p></div>
+  </div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap grid2">
+    <div class="card"><h3 style="margin-top:0">Spend by day · term week</h3>${dayBars(Y.W.term)}</div>
+    <div class="card"><h3 style="margin-top:0">Quick comparisons (term week)</h3>
+      <table><tbody>
+      <tr><td>Full pool (8 lanes) for every general swim</td><td class="n ${f8>0?'over':''}">${f8>=0?'+':''}${gbp(f8)}/wk</td></tr>
+      <tr><td>…over a year of term weeks</td><td class="n">${gbp0(f8*Y.termDays/7)}</td></tr>
+      <tr><td>${esc(rotLabel('ideal'))} rotation</td><td class="n">${gbp(S.rot.mode==='ideal'?T.total:C.Yalt.W.term.tot.total)}/wk</td></tr>
+      <tr><td>${esc(rotLabel('min'))} rotation</td><td class="n">${gbp(S.rot.mode==='min'?T.total:C.Yalt.W.term.tot.total)}/wk</td></tr>
+      <tr><td>Contracted staff (${100-S.casualShare}% of hours)</td><td class="n">${gbp(T.con)}/wk</td></tr>
+      <tr><td>Casual / relief (${S.casualShare}% of hours)</td><td class="n">${gbp(T.cas)}/wk</td></tr>
+      </tbody></table>
+      ${warns.length||shortDays?`<p class="over" style="margin-top:8px">${warns.length} cover warning${warns.length==1?'':'s'}. <a href="#notes">See Notes</a></p>`:''}</div>
+    <div class="card"><h3 style="margin-top:0">Spend by pool · term week</h3>${hbars(aggBy(Y.W.term,r=>POOL_NAME[r.pool]),siteExtra(Y.W.term))}<p class="note">Pool figures include their share of rotation and break cover.</p></div>
+    <div class="card"><h3 style="margin-top:0">Spend by session type · term week</h3>${hbars(aggBy(Y.W.term,r=>r.label))}</div>
+  </div>
+  <div class="wrap card"><h3 style="margin-top:0">Weekly trend · forecast, actual and budget</h3>${trendBlock()}</div></section>`;
+}
+function trendBlock(){return `<div class="fig" id="trend"><svg role="img" aria-label="Weekly forecast, actual and budget"></svg></div><div class="legend"><span><i style="background:var(--pool)"></i>Forecast</span><span><i style="background:var(--red)"></i>Actual</span><span><i style="background:var(--c3)"></i>Budget</span></div>`}
+function drawTrend(){
+  const s=$('#trend svg');if(!s)return;const fig=s.parentNode;
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+    const wk=C.Y.weeks;const ann=C.ann;const bud=wk.map(w=>ann?ann*w.days/C.Y.nDays:null);const act=wk.map(w=>{const a=actualFor(w.wc);return a?a.v:null});
+    const mx=Math.max(1,...wk.map(w=>w.cost),...bud.filter(v=>v!=null),...act.filter(v=>v!=null))*1.08;
+    const L=W<520?36:56,R=10,T=10,B=26;const x=i=>L+(W-L-R)*i/Math.max(1,wk.length-1),y=v=>T+(H-T-B)*(1-v/mx);
+    const path=(arr)=>{let d='',pen=false;arr.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true});return d};
+    let g='';const step=mx>20000?5000:mx>8000?2000:1000;for(let v=0;v<=mx;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">£${v>=1000?(v/1000)+'k':v}</text>`;
+    wk.forEach((w,i)=>{const d=pdate(w.wc);if(d.getUTCDate()<=7&&W>=360)g+=`<text x="${x(i)}" y="${H-8}" font-size="11" fill="var(--mute)" text-anchor="middle">${d.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})}</text>`});
+    g+=`<path d="${path(wk.map(w=>w.cost))}" fill="none" stroke="var(--pool)" stroke-width="2.5"/>`;
+    if(ann)g+=`<path d="${path(bud)}" fill="none" stroke="var(--c3)" stroke-width="2" stroke-dasharray="5 4"/>`;
+    g+=`<path d="${path(act)}" fill="none" stroke="var(--red)" stroke-width="2"/>`+act.map((v,i)=>v==null?'':`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--red)"><title>w/c ${wk[i].wc}: ${gbp(v)}</title></circle>`).join('');
+    s.innerHTML=g};
+  if(window._ro)window._ro.disconnect();window._ro=new ResizeObserver(draw);window._ro.observe(fig);draw();
+}
+
+function vTimetable(){
+  const P=ST.progs[UI.prog];if(!P)return '';const S=effSettings(ST.settings,P.ov);const ss=effSessions(P);
+  const isMain=UI.pool==='main';
+  const cols=DAYS.map((dn,d)=>{
+    const ds=ss.filter(s=>s.day===d);const raw=P.sessions.filter(s=>s.day===d&&s.pool===UI.pool).sort((a,b)=>a.s-b.s||a.e-b.e);
+    const Wd=C.wk[UI.prog]&&C.wk[UI.prog].days[d];
+    const items=[];raw.forEach(s=>items.push({k:s.s*10+1,h:(s=>{const rt=ruleText(s,S,ds);const cl=s.type==='closed';
+      if(rt.pub&&Wd){let m=0;for(let i=0;i<NB;i++){const t=G0+i*BL;if(s.s<t+BL&&s.e>t)m=Math.max(m,Wd.cv.pos[s.pool][i])}rt.n=m}
+      const tags=[];if(s.bather)tags.push('Bathers '+esc(s.bather));if(s.type==='party'&&s.pool==='main')tags.push(esc(PKG[s.pkg||'main']).replace(/ \(.*\)/,''));if(s.ovr!==undefined&&s.ovr!==null&&s.ovr!=='')tags.push('Override');if(s.att!=null&&s.att!=='')tags.push(esc(s.att)+' swimmers');
+      return `<button class="sess ${cl?'cl':rt.n?'':'z'}" data-act="edit" data-v="${esc(s.id)}"><span class="lg">${cl?'–':rt.n+(rt.part?'*':'')}</span><span class="t">${m2t(s.s)}–${m2t(s.e)}</span><span class="k">${esc(TYPES[s.pool][s.type]||s.type)}</span><small>${esc(rt.txt)}${tags.length?' · '+tags.join(' · '):''}</small></button>`})(s)}));
+      if(isMain&&ST.settings.laneWin)(P.laneWins[d]||[]).forEach(w=>items.push({k:w.s*10,h:`<button class="sess lw" data-act="scroll-lw"><span class="t">${m2t(w.s)}–${m2t(w.e)}</span><span class="k">Lane swim alongside</span><small>${w.l??ST.settings.winLanes} lanes · added to the public lanes above</small></button>`}));
+      items.sort((x,y)=>x.k-y.k);
+      return `<div class="col"><h3>${DAYS_LONG[d]}</h3>${items.map(x=>x.h).join('')}
+      <button class="sm" data-act="add" data-v="${d}">+ Add session</button></div>`}).join('');
+  const lw=isMain?`<div class="card" style="margin-top:16px" id="lanewins"><h3 style="margin-top:0">Lane swim alongside other sessions</h3>
+    <p class="note">Confirmed times when lane swim runs in part of the main pool alongside other sessions. The number in brackets is lanes used (default ${ST.settings.winLanes}); these lanes are added to any general or lane swim at the same time. Format: 06:30-14:00 (3), 16:00-21:00 (3). ${ST.settings.laneWin?'':'<b>Currently switched off in Settings.</b>'}</p>
+    <div class="form">${DAYS.map((d,i)=>`<label class="f">${DAYS_LONG[i]}<input data-lw="${i}" value="${esc((P.laneWins[i]||[]).map(w=>m2t(w.s)+'-'+m2t(w.e)+' ('+(w.l??ST.settings.winLanes)+')').join(', '))}"></label>`).join('')}</div></div>`:'';
+  return `<section class="band"><div class="wrap"><h2>Timetable</h2>
+   <div class="ctl">${progSelect('prog')}<div>${chips('pool',UI.pool,POOLS.map(([k,n])=>[k,n]))}</div></div>
+   <p class="note">Tap a session to edit it. The number is the lifeguards required by the NOP rules (* = final part of the session only). For general and lane swim it is the main-pool cover while that session runs, counting all public lanes together (6 or fewer lanes = ${ST.settings.pub.small}, more = ${ST.settings.pub.large}). ${isMain?`Full pool for every general swim would cost <b>${gbp(C.full8.tot.total-C.wk.term.tot.total)}</b> more per term week.`:''}</p>
+   <div class="week">${cols}</div>${lw}
+   <div class="actions"><button class="danger" data-act="reset-prog">Reset this timetable to the default term-time timetable</button></div></div></section>`;
+}
+function editorHTML(){
+  const E=UI.edit;if(!E)return '';const s=E.s;const P=ST.progs[E.prog];const S=effSettings(ST.settings,P.ov);
+  const ds=effSessions({...P,sessions:[...P.sessions.filter(x=>x.id!==s.id),s]}).filter(x=>x.day===s.day);
+  const r=(S.rules[s.pool]||{})[s.type]||{};const rt=ruleText(s,S,ds);
+  let extra='';
+  if(s.pool==='main'&&s.type==='general'&&+s.lanes!==8){
+    const W1=weekCalc({...P,sessions:[...P.sessions.filter(x=>x.id!==s.id),{...s,lanes:8}]},ST.settings);const W0=weekCalc({...P,sessions:[...P.sessions.filter(x=>x.id!==s.id),s]},ST.settings);
+    extra=`<p class="note">Giving this general swim all 8 lanes would change the weekly cost by ${gbp(W1.tot.total-W0.tot.total)}.</p>`;
+  }
+  const f=(k,l,h)=>`<label class="f">${l}${h}</label>`;
+  return `<div class="ov" data-act="ed-close-bg"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="edh">
+   <h2 id="edh">${E.isNew?'Add':'Edit'} session · ${esc(POOL_NAME[s.pool])}</h2>
+   <div class="form">
+    ${f('day','Day',`<select data-ef="day" data-num="1">${DAYS_LONG.map((d,i)=>`<option value="${i}" ${s.day===i?'selected':''}>${d}</option>`).join('')}</select>`)}
+    ${f('type','Session type',`<select data-ef="type">${Object.entries(TYPES[s.pool]).map(([k,l])=>`<option value="${k}" ${s.type===k?'selected':''}>${esc(l)}</option>`).join('')}</select>`)}
+    ${f('s','Start',`<input type="time" step="900" data-ef="s" value="${m2t(s.s)}">`)}
+    ${f('e','End',`<input type="time" step="900" data-ef="e" value="${m2t(s.e)}">`)}
+    ${r.k==='public'?f('lanes','Lanes used',`<select data-ef="lanes" data-num="1">${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${+s.lanes===n?'selected':''}>${n} lane${n>1?'s':''}${n===8?' (full pool)':''}</option>`).join('')}</select>`):''}
+    ${r.k==='lanes'?f('lanes','Lanes open',`<select data-ef="lanes" data-num="1"><option value="6" ${+s.lanes!==8?'selected':''}>6 lanes</option><option value="8" ${+s.lanes===8?'selected':''}>8 lanes (full pool)</option></select>`):''}
+    ${r.k==='bather'?f('bather','Expected bather load',`<input type="number" inputmode="numeric" data-ef="bather" value="${esc(s.bather??'')}" placeholder="e.g. 60">`):''}
+    ${s.type==='party'&&s.pool==='main'?f('pkg','Party package',`<select data-ef="pkg">${Object.entries(PKG).map(([k,l])=>`<option value="${k}" ${(s.pkg||'main')===k?'selected':''}>${esc(l)}</option>`).join('')}</select>`):''}
+    ${f('ovr','Manual override (lifeguards)',`<input type="number" inputmode="numeric" min="0" data-ef="ovr" value="${esc(s.ovr??'')}" placeholder="Blank = use rule">`)}
+    ${f('att','Attendance (optional)',`<input type="number" inputmode="numeric" min="0" data-ef="att" value="${esc(s.att??'')}" placeholder="Swimmers">`)}
+   </div>
+   ${r.k==='along'?`<label class="f ck" style="margin-top:10px"><input type="checkbox" data-ef="along" ${s.along?'checked':''}> Public session (lane or general swim) running alongside</label>`:''}
+   ${s.type==='party'&&s.pool!=='main'?`<p class="note">Lifeguard here follows the package chosen on the main-pool party session at the same time.</p>`:''}
+   <p style="margin-top:10px"><b>${rt.pub?'Lanes: '+(+s.lanes||0):'Lifeguards: '+(s.type==='closed'?'none (closed)':rt.n)}</b> · ${esc(rt.txt)}</p>${extra}
+   ${E.err?`<p class="over">${esc(E.err)}</p>`:''}
+   <div class="actions"><button class="pri" data-act="ed-save">Save</button><button data-act="ed-close">Cancel</button>${E.isNew?'':'<button class="danger" data-act="ed-del">Delete session</button>'}</div>
+  </div></div>`;
+}
+
+function vCover(){
+  const W=C.wk[UI.cprog];const dc=W.days[UI.cday];const S=W.S;const cv=dc.cv;
+  const rows=[];for(let i=dc.i0;i<dc.i1;i++){const t=G0+i*BL;const P=cv.P[i];
+    const ide=ceilR(P,+S.rot.idealOn,+S.rot.idealOff),mn=ceilR(P,+S.rot.minOn,+S.rot.minOff);
+    const lbl=p=>cv.closed[p][i]?'<span class="note">closed</span>':cv.pos[p][i]+(p==='main'&&cv.pubLanes.main[i]?` <span class="note">(${cv.pubLanes.main[i]} lanes)</span>`:'');
+    const tag=t<t2m(S.hours[UI.cday].open)?'Opening':t>=t2m(S.hours[UI.cday].close)?'Closing':cv.site[i]?'Deep clean / training':'';
+    rows.push(`<tr class="${dc.need[i]>dc.Rp[i]?'hl':''}"><td data-l="Time">${m2t(t)}</td><td class="n" data-l="Main">${lbl('main')}</td><td class="n" data-l="Activity">${lbl('activity')}</td><td class="n" data-l="Learner">${lbl('learner')}</td><td class="n" data-l="Positions"><b>${P}</b></td><td class="n" data-l="Ideal 30/30">${ide}</td><td class="n" data-l="Minimum">${mn}</td><td class="n" data-l="Staff needed"><b>${dc.need[i]}</b>${tag?` <span class="note">${tag}</span>`:''}</td><td class="n" data-l="On shift">${dc.shifts.net[i]}</td></tr>`)}
+  const sh=dc.shifts.sh.map((x,j)=>`<tr><td data-l="Shift">${j+1}</td><td data-l="Start">${m2t(G0+x.s*BL)}</td><td data-l="Finish">${m2t(G0+x.e*BL)}</td><td class="n" data-l="Length">${hrs((x.e-x.s)/4)}</td><td data-l="Unpaid break">${x.br.length?x.br.map(b=>m2t(G0+b*BL)).join(', '):'–'}</td><td class="n" data-l="Paid">${hrs(x.paid)}</td><td class="n" data-l="Bonus">${x.bonus?gbp(x.bonus):'–'}</td></tr>`);
+  const opt=dc.options?`<h3>Weekend shift options for ${DAYS_LONG[UI.cday]}</h3>${tbl([['Longest shift'],['Shifts','n'],['Paid hours','n'],['Bonuses (before on-costs)','n'],['Staff cost incl. bonuses','n']],dc.options.map((o,k)=>`<tr class="${o===dc.shifts?'hl':''}"><td>Up to ${o.Lmax/4} h${o.Lmax/4<=4?' (no bonus)':''}${o===dc.shifts?' · <b>used</b>':''}</td><td class="n">${o.sh.length}</td><td class="n">${hrs(o.paid)}</td><td class="n">${gbp(o.bonus)}</td><td class="n">${gbp(o.cost)}</td></tr>`))}<p class="note">Bonus: over 4 h ${gbp(+S.bonus.over4)}, over 6 h ${gbp(+S.bonus.over6)} per person per shift, with on-costs. Choose which option the forecast uses in Settings (currently ${S.shift.wkndOpt==='auto'?'cheapest automatically':'up to '+S.shift.opts[+S.shift.wkndOpt]+' h'}).</p>`:'';
+  return `<section class="band"><div class="wrap"><h2>Cover · ${DAYS_LONG[UI.cday]}</h2>
+   <div class="ctl">${progSelect('cprog')}<div>${chips('cday',UI.cday,DAYS.map((d,i)=>[i,d]))}</div></div>
+   <div class="tiles" style="margin:12px 0">
+    <div class="tile"><span>Poolside positions</span><b>${hrs(dc.poolH)}</b></div>
+    <div class="tile"><span>Staff needed (rotation ${esc(rotLabel(S.rot.mode,S))})</span><b>${hrs(dc.needH)}</b></div>
+    <div class="tile"><span>Paid hours on shift pattern</span><b>${hrs(dc.shifts.paid)}</b></div>
+    <div class="tile"><span>Day cost</span><b>${gbp(dc.L.total)}</b></div></div>
+   ${dc.warn.length||dc.short?`<div class="warnbox">${dc.warn.map(esc).join('<br>')}${dc.short?'<br>Shift pattern leaves '+dc.short+' staff-blocks uncovered.':''}</div>`:''}
+   <div class="grid2"><div class="card"><h3 style="margin-top:0">15-minute blocks</h3>
+   <p class="note">Positions = lifeguards on poolside (highest requirement of any session in each pool). Ideal / Minimum = staff to rotate those positions. Staff needed adds opening, closing and deep-clean staff. On shift = staff working after unpaid breaks. Highlighted rows: opening/closing/deep-clean staff set the number.</p>
+   ${tbl([['Time'],['Main','n'],['Activity','n'],['Learner','n'],['Positions','n'],['Ideal','n'],['Minimum','n'],['Staff needed','n'],['On shift','n']],rows,'','stack')}</div>
+   <div class="card"><h3 style="margin-top:0">Suggested shift pattern</h3><p class="note">Built to cover the staff needed in every block, with a ${ST.settings.brk.len}-minute unpaid break for shifts over ${ST.settings.brk.after} hours placed where spare cover exists.</p>
+   ${tbl([['#'],['Start'],['Finish'],['Length','n'],['Unpaid break'],['Paid','n'],['Weekend bonus','n']],sh,`<tr><td colspan="5">Total</td><td class="n">${hrs(dc.shifts.paid)}</td><td class="n">${gbp(dc.shifts.bonus)}</td></tr>`,'stack')}${opt}</div></div>
+  </div></section>`;
+}
+
+function rateTable(R,S){
+  const row=(l,a,b,c)=>`<tr><td>${l}</td><td class="n">${a}</td><td class="n">${b}</td><td class="n">${c??''}</td></tr>`;
+  const bl=k=>r4((1-R.sh)*R.con[k]+R.sh*R.cas[k]);
+  return tbl([['Per paid hour'],['Contracted','n'],['Casual / relief','n'],[`Blended (${S.casualShare}% casual)`,'n']],[
+    row('Basic pay'+(+S.payAward?` (incl. ${S.payAward}% pay award)`:''),r4(R.con.basic),r4(R.cas.basic),bl('basic')),
+    row('Holiday',`${r4(R.con.hol)} <span class="est">accrual ${S.onc.hol}%</span>`,`${r4(R.cas.hol)} <span class="note">${S.casualHol}% paid as worked</span>`,bl('hol')),
+    row('Employer NI',`${r4(R.con.ni)} <span class="est">${S.onc.ni}%</span>`,`${r4(R.cas.ni)} <span class="est">${S.onk.ni}%</span>`,bl('ni')),
+    row('LGPS pension',`${r4(R.con.pen)} <span class="est">${S.onc.pen}%</span>`,`${r4(R.cas.pen)} <span class="est">${S.onk.pen}%</span>`,bl('pen')),
+    row('Other on-costs (e.g. apprenticeship levy)',`${r4(R.con.oth)} <span class="est">${S.onc.oth}%</span>`,`${r4(R.cas.oth)} <span class="est">${S.onk.oth}%</span>`,bl('oth')),
+  ],`<tr><td>Total cost per paid hour</td><td class="n">${r4(R.con.total)}</td><td class="n">${r4(R.cas.total)}</td><td class="n">${r4(R.blended)}</td></tr>
+   <tr><td>Weekend bonus ${gbp(+S.bonus.over4)} incl. on-costs</td><td class="n">${r4(R.bonusCon(+S.bonus.over4))}</td><td class="n">${r4(R.bonusCas(+S.bonus.over4))}</td><td class="n">${r4(R.bonus(+S.bonus.over4))}</td></tr>
+   <tr><td>Weekend bonus ${gbp(+S.bonus.over6)} incl. on-costs</td><td class="n">${r4(R.bonusCon(+S.bonus.over6))}</td><td class="n">${r4(R.bonusCas(+S.bonus.over6))}</td><td class="n">${r4(R.bonus(+S.bonus.over6))}</td></tr>
+   <tr><td>Duty manager per hour${S.dmOncosts?' incl. on-costs':''}</td><td class="n" colspan="3">${R.dm===null?'<span class="over">Rate not entered</span>':r4(R.dm)}</td></tr>`);
+}
+function vCosts(){
+  const id=UI.cprog;const W=C.wk[id];const S=W.S,R=W.R,T=W.tot;const rows=sessionCosts(W);
+  const dayRows=W.days.map(d=>`<tr><td data-l="Day">${DAYS_LONG[d.d]}</td><td class="n" data-l="Positions">${hrs(d.poolH)}</td><td class="n" data-l="Paid">${hrs(d.L.paid)}</td><td class="n" data-l="Poolside">${gbp(d.L.pool)}</td><td class="n" data-l="Rotation & breaks">${gbp(d.L.rost)}</td><td class="n" data-l="Open/close">${gbp(d.L.oc)}</td><td class="n" data-l="Bonuses">${gbp(d.L.bonus)}</td><td class="n" data-l="Duty manager">${gbp(d.L.dm)}</td><td class="n" data-l="Total"><b>${gbp(d.L.total)}</b></td></tr>`);
+  const pools={};rows.forEach(r=>{const p=pools[r.pool]=pools[r.pool]||{h:0,c:0};p.h+=r.h;p.c+=r.cost});
+  const types={};rows.forEach(r=>{const k=POOL_NAME[r.pool]+' · '+r.label;const p=types[k]=types[k]||{h:0,c:0,n:0};p.h+=r.h;p.c+=r.cost;p.n++});
+  const la=ST.settings.lowAtt;
+  const sessRows=rows.map(r=>{const cps=r.att?r.cost/r.att:null;const flag=r.att!=null&&(r.att<+la.minAtt||(cps!=null&&cps>+la.perSwimmer));
+    return `<tr class="${flag?'hl':''}"><td data-l="Day">${DAYS[r.day]}</td><td data-l="Time">${r.s!=null?m2t(r.s)+'–'+m2t(r.e):'—'}</td><td data-l="Pool">${esc(POOL_NAME[r.pool])}</td><td data-l="Session">${esc(r.label)}</td><td class="n" data-l="Position h">${hrs(r.h)}</td><td class="n" data-l="Poolside £">${gbp(r.pcost)}</td><td class="n" data-l="Cost incl. rotation">${gbp(r.cost)}</td><td class="n" data-l="Swimmers">${r.att??''}</td><td class="n" data-l="Per swimmer">${cps!=null?gbp(cps):''}${flag?' <span class="tc">Low attendance / high cost</span>':''}</td></tr>`});
+  const ide=S.rot.mode;const alt=id==='term'||id==='holiday'?C.Yalt.W[id].tot.total:weekCalc(ST.progs[id],ST.settings,{rotMode:ide==='min'?'ideal':'min'}).tot.total;
+  return `<section class="band"><div class="wrap"><h2>Costs</h2>
+   <div class="ctl">${progSelect('cprog','Week to cost')}</div>
+   <div class="tiles" style="margin:12px 0">${SEG.map(s=>`<div class="tile"><span>${s[1]}</span><b>${gbp(T[s[0]])}</b></div>`).join('')}<div class="tile" style="border-color:var(--pool)"><span>Total per week</span><b>${gbp(T.total)}</b><span>${hrs(T.paid)} paid · ${hrs(T.poolH)} on poolside</span></div></div>
+   <div class="card"><h3 style="margin-top:0">Check the maths (this week)</h3>
+    <ul class="clean"><li>Paid staff hours ${hrs(T.paid)} × blended rate ${r4(R.blended)} = <b>${gbp(T.paid*R.blended)}</b> (poolside ${gbp(T.pool)} + rotation, breaks & rounding ${gbp(T.rost)} + opening/closing & deep clean ${gbp(T.oc)})</li>
+    <li>Weekend bonuses (with on-costs${S.holOnBonus?' and 12.07% holiday pay for casual staff':''}) = <b>${gbp(T.bonus)}</b></li>
+    <li>Duty manager ${hrs(W.days.reduce((a,d)=>a+d.dmH,0))} × ${R.dm===null?'(rate not entered)':r4(R.dm)}${S.dmInclude?'':' – excluded'} = <b>${gbp(T.dm)}</b></li>
+    <li>Contracted staff ${gbp(T.con)} + casual staff ${gbp(T.cas)} = ${gbp(T.con+T.cas)} (excludes duty manager)</li>
+    <li><b>Total ${gbp(T.total)}</b>. With ${esc(rotLabel(ide==='min'?'ideal':'min',S))} rotation instead: ${gbp(alt)} (${alt>T.total?'+':'−'}${gbp(Math.abs(alt-T.total))}).</li></ul></div>
+   <div class="card"><h3 style="margin-top:0">Hourly rates and on-costs</h3>${rateTable(R,S)}</div>
+   <div class="card"><h3 style="margin-top:0">By day</h3>${tbl([['Day'],['Positions','n'],['Paid','n'],['Poolside','n'],['Rotation & breaks','n'],['Open/close','n'],['Bonuses','n'],['Duty manager','n'],['Total','n']],dayRows,`<tr><td>Week</td><td class="n">${hrs(T.poolH)}</td><td class="n">${hrs(T.paid)}</td><td class="n">${gbp(T.pool)}</td><td class="n">${gbp(T.rost)}</td><td class="n">${gbp(T.oc)}</td><td class="n">${gbp(T.bonus)}</td><td class="n">${gbp(T.dm)}</td><td class="n">${gbp(T.total)}</td></tr>`,'stack')}</div>
+   <div class="grid2"><div class="card"><h3 style="margin-top:0">By pool</h3>${tbl([['Pool'],['Position hours','n'],['Cost incl. rotation','n']],[...POOLS.map(([p,n])=>`<tr><td>${n}</td><td class="n">${hrs(pools[p]?.h||0)}</td><td class="n">${gbp(pools[p]?.c||0)}</td></tr>`),`<tr><td>Whole site: opening/closing, deep clean, bonuses, duty manager</td><td class="n">–</td><td class="n">${gbp(T.oc+T.bonus+T.dm)}</td></tr>`],`<tr><td>Total</td><td></td><td class="n">${gbp(T.total)}</td></tr>`)}</div>
+   <div class="card"><h3 style="margin-top:0">By session type</h3>${tbl([['Pool · session type'],['Sessions','n'],['Position hours','n'],['Cost','n']],Object.entries(types).sort((a,b)=>b[1].c-a[1].c).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.n}</td><td class="n">${hrs(v.h)}</td><td class="n">${gbp(v.c)}</td></tr>`))}</div></div>
+   <div class="card"><h3 style="margin-top:0">By session</h3><p class="note">Where sessions overlap in a pool, the lifeguards are charged to the session that sets the requirement (shared equally on a tie), so nothing is counted twice. "Cost incl. rotation" adds the session's share of rotation and break cover. Rows flagged when attendance is under ${la.minAtt} or cost per swimmer is over ${gbp(+la.perSwimmer)}. Enter attendance by editing a session.</p>
+   ${tbl([['Day'],['Time'],['Pool'],['Session'],['Position h','n'],['Poolside £','n'],['Cost incl. rotation','n'],['Swimmers','n'],['Per swimmer','n']],sessRows,'','stack')}</div>
+   <div class="card"><h3 style="margin-top:0">Months · FY ${fyLabel()}</h3>${monthTable()}</div>
+  </div></section>`;
+}
+function monthTable(){
+  const ann=C.ann;const M=C.Y.months;const act={};
+  C.Y.weeks.forEach(w=>{const a=actualFor(w.wc);if(a){const k=w.wc.slice(0,7);act[k]=(act[k]||0)+a.v}});
+  const rows=M.map(m=>{const b=ann?ann*m.days/C.Y.nDays:null;const a=act[m.key];
+    return `<tr><td data-l="Month">${new Date(Date.UTC(m.y,m.m,1)).toLocaleString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}</td><td class="n" data-l="Paid h">${hrs(m.paid)}</td><td class="n" data-l="Forecast">${gbp(m.cost)}</td><td class="n" data-l="Budget">${b==null?'–':gbp(b)}</td>${varCell(m.cost,b)}<td class="n" data-l="Actual">${a!=null?gbp(a):'–'}</td></tr>`});
+  return tbl([['Month'],['Paid hours','n'],['Forecast','n'],['Budget','n'],['Forecast vs budget','n'],['%','n'],['Actual (by week start)','n']],rows,`<tr><td>Year</td><td class="n">${hrs(C.Y.paid)}</td><td class="n">${gbp(C.Y.total)}</td><td class="n">${ann?gbp(ann):'–'}</td>${varCell(C.Y.total,ann)}<td class="n">${gbp(Object.values(act).reduce((a,b)=>a+b,0))}</td></tr>`,'stack');
+}
+function vBudget(){
+  const S=ST.settings,ann=C.ann,Y=C.Y;
+  const wkRows=Y.weeks.map(w=>{const b=ann?ann*w.days/Y.nDays:null;const a=ST.actuals.weeks[w.wc]||{};const av=actualFor(w.wc);
+    const mix=Object.entries(w.kinds).map(([k,n])=>(k==='term'?'Term':'Holiday')+(n<7?' '+n+'d':'')).join(' + ');
+    return `<tr><td data-l="Week commencing">${pdate(w.wc).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'})}</td><td data-l="Programme">${mix}</td><td class="n" data-l="Forecast h">${hrs(w.paid)}</td><td class="n" data-l="Forecast">${gbp(w.cost)}</td><td class="n" data-l="Budget">${b==null?'–':gbp(b)}</td>
+    <td data-l="Actual hours"><input type="number" step="any" inputmode="decimal" data-aw="${w.wc}" data-af="hours" value="${esc(a.hours??'')}" aria-label="Actual hours w/c ${w.wc}"></td><td data-l="Actual spend £"><input type="number" step="any" inputmode="decimal" data-aw="${w.wc}" data-af="spend" value="${esc(a.spend??'')}" aria-label="Actual spend w/c ${w.wc}"></td>
+    <td class="n ${av?(av.v>w.cost?'over':'under'):''}" data-l="Actual vs forecast">${av?gbp(av.v-w.cost)+' '+pc((av.v-w.cost)/w.cost*100)+(av.est?' <span class="note">est.</span>':''):'–'}</td></tr>`});
+  let aT=0,fT=0,n=0;Y.weeks.forEach(w=>{const a=actualFor(w.wc);if(a){aT+=a.v;fT+=w.cost;n++}});
+  return `<section class="band"><div class="wrap"><h2>Budget and actuals</h2>
+   <div class="card"><div class="form">${inp('settings.budget.amount','Budget amount (£)',{nul:1,ph:'e.g. 450000'})}${inp('settings.budget.period','Budget is per',{type:'select',opts:[['week','Week'],['month','Month'],['year','Year (April–March)']]})}</div>
+   <div class="tiles" style="margin-top:12px"><div class="tile"><span>FY forecast</span><b>${gbp0(Y.total)}</b></div><div class="tile"><span>Budget (year)</span><b>${ann?gbp0(ann):'–'}</b></div>
+   <div class="tile"><span>Forecast vs budget</span><b class="${ann?(Y.total>ann?'over':'under'):''}">${ann?gbp0(Y.total-ann)+' · '+pc((Y.total-ann)/ann*100):'–'}</b></div>
+   <div class="tile"><span>Actuals entered (${n} week${n==1?'':'s'})</span><b class="${n?(aT>fT?'over':'under'):''}">${n?gbp0(aT-fT)+' vs forecast':'–'}</b><span>${n?gbp0(aT)+' actual · '+gbp0(fT)+' forecast':''}</span></div></div>
+   <p class="note" style="margin-top:8px">Budget per week or month is pro rata by days. Over/under = forecast minus budget (red = overspend).</p></div>
+   <div class="card"><h3 style="margin-top:0">Weekly trend</h3>${trendBlock()}</div>
+   <div class="card"><h3 style="margin-top:0">Months</h3>${monthTable()}</div>
+   <div class="card"><h3 style="margin-top:0">Weeks · enter actuals from timesheets</h3><p class="note">Enter actual spend, or just hours (converted at the blended rate ${r4(C.Y.W.term.R.blended)} and marked est.). ${store.mode==='db'?'Saved for everyone using this dashboard.':'Saved in this browser.'}</p>
+   ${tbl([['Week commencing'],['Programme'],['Forecast h','n'],['Forecast','n'],['Budget','n'],['Actual hours'],['Actual spend £'],['Actual vs forecast','n']],wkRows,'','stack')}</div></div></section>`;
+}
+function vScenarios(){
+  const ids=progList();const sc=ids.filter(id=>ST.progs[id].kind==='scenario');
+  const cols=['term','holiday',...sc];
+  const val=id=>C.wk[id].tot;
+  const baseOf=id=>ST.progs[id].kind==='scenario'?(ST.progs[id].base||'term'):id;
+  const daysOf=id=>baseOf(id)==='holiday'?C.Y.holDays:C.Y.termDays;
+  const metric=(l,f,fmt)=>`<tr><td>${l}</td>${cols.map(id=>`<td class="n">${fmt(f(id))}</td>`).join('')}</tr>`;
+  const cmp=tbl([['Per week'],...cols.map(id=>[esc(progName(id)),'n'])],[
+    metric('Rotation',id=>rotLabel(C.wk[id].S.rot.mode,C.wk[id].S),v=>esc(v)),
+    metric('Poolside position hours',id=>val(id).poolH,hrs),
+    metric('Paid staff hours',id=>val(id).paid,hrs),
+    metric('Poolside',id=>val(id).pool,gbp),metric('Rotation, breaks & rounding',id=>val(id).rost,gbp),metric('Opening, closing & deep clean',id=>val(id).oc,gbp),
+    metric('Weekend bonuses',id=>val(id).bonus,gbp),metric('Duty manager',id=>val(id).dm,gbp),
+    metric('<b>Total per week</b>',id=>val(id).total,v=>'<b>'+gbp(v)+'</b>'),
+    metric('Change vs base week',id=>val(id).total-val(baseOf(id)).total,v=>`<span class="${v>0?'over':v<0?'under':''}">${v===0?'–':gbp(v)}</span>`),
+    metric('Change over the year',id=>(val(id).total-val(baseOf(id)).total)*daysOf(id)/7,v=>v===0?'–':gbp0(v)),
+  ]);
+  const cards=sc.map(id=>{const p=ST.progs[id];const b='progs.'+id+'.ov.';return `<div class="card"><div class="form">${inp('progs.'+id+'.name','Scenario name',{type:'text'})}
+    ${inp('progs.'+id+'.base','Compare with',{type:'select',opts:[['term','Term-time'],['holiday','School holidays']]})}
+    ${inp(b+'rotMode','Rotation',{type:'select',opts:[['','As Settings'],['ideal',rotLabel('ideal')],['min',rotLabel('min')]]})}
+    ${inp(b+'casualShare','Casual share of hours (%)',{nul:1,ph:'As Settings ('+ST.settings.casualShare+')'})}
+    ${inp(b+'wkndOpt','Weekend shifts',{type:'select',opts:[['','As Settings'],['auto','Cheapest automatically'],...ST.settings.shift.opts.map((h,i)=>[String(i),'Up to '+h+' h'])]})}
+    ${inp(b+'wkMax','Longest weekday shift (h)',{nul:1,ph:'As Settings ('+ST.settings.shift.wkMax+')'})}
+    ${inp(b+'payAward','Pay award (%)',{nul:1,ph:'As Settings ('+ST.settings.payAward+')'})}
+    ${inp(b+'learnerClose','Close learner pool at',{type:'time'})}
+    </div>${inp(b+'allGeneral8','Full pool (8 lanes) for every general swim',{type:'checkbox'})}
+    <div class="actions"><button class="sm" data-act="goto-prog" data-v="${esc(id)}">Edit this scenario's timetable</button><button class="sm danger" data-act="scen-del" data-v="${esc(id)}">Delete scenario</button></div></div>`}).join('');
+  return `<section class="band"><div class="wrap"><h2>Scenarios</h2>
+   <p class="note">Copy a timetable into a what-if version, change its timetable or settings, and compare the weekly cost side by side. Scenarios don't change the main forecast.</p>
+   <div class="card"><div class="ctl"><label class="f">New scenario name<input id="scName" placeholder="e.g. Full pool weekends"></label>
+    <label class="f">Copy from<select id="scFrom">${ids.map(id=>`<option value="${esc(id)}">${esc(progName(id))}</option>`).join('')}</select></label>
+    <button class="pri" data-act="scen-new">Create scenario</button></div></div>
+   <div class="card">${cmp}</div>${cards||'<p class="note">No scenarios yet.</p>'}</div></section>`;
+}
+function vCalendar(){
+  const cal=ST.cal;const Y=C.Y;
+  const hol=cal.holidays.map((h,i)=>`<tr><td data-l="From"><input type="date" data-bind="cal.holidays.${i}.from" value="${esc(h.from)}"></td><td data-l="To"><input type="date" data-bind="cal.holidays.${i}.to" value="${esc(h.to)}"></td><td data-l="Label"><input data-bind="cal.holidays.${i}.label" value="${esc(h.label)}"></td><td><button class="sm danger" data-act="hol-del" data-v="${i}" aria-label="Delete">Delete</button></td></tr>`);
+  const exs=cal.exceptions.slice().map((e,i)=>({e,i})).sort((a,b)=>a.e.date<b.e.date?-1:1).map(({e,i})=>`<tr><td data-l="Date"><input type="date" data-bind="cal.exceptions.${i}.date" value="${esc(e.date)}"></td><td data-l="Label"><input data-bind="cal.exceptions.${i}.label" value="${esc(e.label)}"></td>
+    <td data-l="Type"><select data-bind="cal.exceptions.${i}.type">${[['bank','Bank holiday'],['closed','Centre closed'],['custom','Gala / other (adjust)']].map(([k,l])=>`<option value="${k}" ${e.type===k?'selected':''}>${l}</option>`).join('')}</select></td>
+    <td data-l="Run timetable of">${e.type==='bank'?`<select data-bind="cal.exceptions.${i}.asDay"><option value="">Same weekday</option>${DAYS_LONG.map((d,k)=>`<option value="${k}" ${String(e.asDay)===String(k)?'selected':''}>${d}</option>`).join('')}</select>`:'–'}</td>
+    <td data-l="Adjust %">${e.type==='custom'?`<input type="number" step="any" data-bind="cal.exceptions.${i}.pct" value="${esc(e.pct??0)}">`:'–'}</td><td data-l="Adjust £">${e.type==='custom'?`<input type="number" step="any" data-bind="cal.exceptions.${i}.gbp" value="${esc(e.gbp??0)}">`:'–'}</td>
+    <td><button class="sm danger" data-act="ex-del" data-v="${i}">Delete</button></td></tr>`);
+  return `<section class="band"><div class="wrap"><h2>Programmes and dates</h2>
+   <div class="card"><div class="form">${inp('settings.fyStart','Financial year starting April',{type:'select',num:1,opts:[2025,2026,2027,2028].map(y=>[y,y+'/'+String((y+1)%100).padStart(2,'0')])})}</div>
+   <p class="note" style="margin-top:8px">FY ${fyLabel()}: ${Y.termDays} days on the term-time timetable, ${Y.holDays} on the school-holiday timetable, ${cal.exceptions.length} one-off dates. Weekends inside a holiday range use the holiday timetable. ${ST.progs.holiday.isCopy?'<span class="tc">TO CONFIRM</span> The holiday timetable is still a copy of term-time.':''}</p></div>
+   <div class="card"><h3 style="margin-top:0">School holidays (use the school-holiday timetable)</h3><p class="note">Pre-filled with North Yorkshire Council community school dates; change them if your holiday programme runs on different dates.</p>
+   ${tbl([['From'],['To'],['Label'],['']],hol,'','stack')}<div class="actions"><button class="sm" data-act="hol-add">+ Add holiday</button></div></div>
+   <div class="card"><h3 style="margin-top:0">One-off dates (bank holidays, galas, closures)</h3><p class="note">Bank holidays run the chosen timetable and add the bank holiday enhancement from Settings (${ST.settings.bhUplift}%). Closed days cost £0. Galas and other events adjust that day's forecast by a % and/or a fixed £.</p>
+   ${tbl([['Date'],['Label'],['Type'],['Run timetable of'],['Adjust %'],['Adjust £'],['']],exs,'','stack')}<div class="actions"><button class="sm" data-act="ex-add">+ Add date</button></div></div></div></section>`;
+}
+function vSettings(){
+  const S=ST.settings;const rk=[['fixed','Fixed number'],['final','Final part only'],['along','0 unless public session alongside'],['lanes','By lanes open (6 / 8)'],['bather','By bather load'],['party','If party package includes pool'],['public','By total public lanes (general + lane swim)'],['closed','Closed – no cover']];
+  const rules=POOLS.map(([p,pn])=>`<h3>${pn}</h3>`+tbl([['Session type'],['Rule'],['Lifeguards'],['Alternative'],['Threshold / minutes']],Object.keys(TYPES[p]).map(t=>{const r=S.rules[p][t]||{k:'fixed',b:0};const b=`settings.rules.${p}.${t}.`;
+    const A={along:'If public alongside',lanes:'8 lanes',bather:'Above threshold'}[r.k];
+    return `<tr><td data-l="Session">${esc(TYPES[p][t])}</td><td data-l="Rule"><select data-bind="${b}k">${rk.map(([k,l])=>`<option value="${k}" ${r.k===k?'selected':''}>${l}</option>`).join('')}</select></td>
+    <td data-l="${r.k==='lanes'?'6 lanes':r.k==='along'?'Session alone':'Lifeguards'}">${r.k==='closed'||r.k==='public'?'–':`<input type="number" min="0" data-bind="${b}b" value="${esc(r.b??0)}" aria-label="Lifeguards">`}</td>
+    <td data-l="${A||'Alternative'}">${A?`<input type="number" min="0" data-bind="${b}a" value="${esc(r.a??'')}" aria-label="${A}"> <span class="note">${A}</span>`:''}</td>
+    <td data-l="Threshold">${r.k==='bather'?`<input type="number" data-bind="${b}thr" value="${esc(r.thr??70)}" aria-label="Bather threshold"> <span class="note">bathers</span>`:r.k==='final'?`<input type="number" data-bind="${b}mins" value="${esc(r.mins??30)}" aria-label="Final minutes"> <span class="note">final min</span>`:''}</td></tr>`}),'','stack')).join('');
+  const hours=tbl([['Day'],['Staff start'],['Pool opens'],['Pool closes'],['Staff finish']],DAYS_LONG.map((d,i)=>`<tr><td data-l="Day">${d}</td>${['start','open','close','finish'].map(k=>`<td data-l="${k}"><input type="time" step="900" data-bind="settings.hours.${i}.${k}" value="${esc(S.hours[i][k])}"></td>`).join('')}</tr>`),'','stack');
+  return `<section class="band"><div class="wrap"><h2>Settings</h2><p class="note">Changes apply straight away and are ${store.mode==='db'?'saved for everyone using this dashboard':'saved in this browser (back them up from Export &amp; print)'}.</p>
+  <div class="card"><h3 style="margin-top:0">Pay</h3><div class="form">
+   ${inp('settings.baseRate','Leisure attendant / lifeguard basic (£/h)')}${inp('settings.casualHol','Casual holiday pay (%)')}${inp('settings.casualShare','Casual / relief share of hours (%)')}
+   ${inp('settings.payAward','Pay award (%)')}${inp('settings.bhUplift','Bank holiday enhancement (%)')}${inp('settings.otShare','Share of contracted hours at overtime (%)')}${inp('settings.otUplift','Overtime enhancement (%)')}
+   ${inp('settings.dmRate','Duty manager / team leader rate (£/h)',{nul:1,ph:'Enter rate'})}</div>
+   ${inp('settings.holOnBonus','Pay the 12.07% casual holiday pay on weekend bonuses too',{type:'checkbox'})}${inp('settings.dmInclude','Include the duty manager cost line',{type:'checkbox'})}${inp('settings.dmOncosts','Add contracted on-costs to the duty manager rate',{type:'checkbox'})}</div>
+  <div class="card"><h3 style="margin-top:0">Employer on-costs</h3><p class="note">Reasonable UK local-government estimates. Replace them with figures from payroll or finance when you have them.</p>
+   <div class="form">${inp('settings.onc.ni','Contracted: employer NI (%)',{est:1})}${inp('settings.onc.pen','Contracted: LGPS employer (%)',{est:1})}${inp('settings.onc.hol','Contracted: holiday accrual (%)',{est:1})}${inp('settings.onc.oth','Contracted: other, e.g. levy (%)',{est:1})}
+   ${inp('settings.onk.ni','Casual: employer NI (%)',{est:1})}${inp('settings.onk.pen','Casual: pension (%)',{est:1})}${inp('settings.onk.oth','Casual: other, e.g. levy (%)',{est:1})}</div></div>
+  <div class="card"><h3 style="margin-top:0">Weekend shift bonus</h3><div class="form">${inp('settings.bonus.over4','Shift over 4 hours (£)')}${inp('settings.bonus.over6','Shift over 6 hours (£, instead of the above)')}
+   ${inp('settings.bonus.basis','Measure shift length as',{type:'select',opts:[['length','Start to finish (incl. unpaid break)'],['paid','Paid hours only']]})}</div></div>
+  <div class="card"><h3 style="margin-top:0">Rotation, breaks and shifts</h3><div class="form">
+   ${inp('settings.rot.mode','Forecast uses',{type:'select',opts:[['ideal','Ideal rotation'],['min','Minimum rotation']]})}
+   ${inp('settings.rot.idealOn','Ideal: minutes on poolside')}${inp('settings.rot.idealOff','Ideal: minutes off')}${inp('settings.rot.minOn','Minimum: max minutes on')}${inp('settings.rot.minOff','Minimum: minutes off after')}
+   ${inp('settings.brk.after','Unpaid break for shifts over (hours)')}${inp('settings.brk.len','Break length (minutes)')}
+   ${inp('settings.shift.wkMax','Longest weekday shift (h)')}${inp('settings.shift.min','Shortest shift (h)')}
+   ${inp('settings.shift.opts.0','Weekend option A: up to (h)')}${inp('settings.shift.opts.1','Weekend option B: up to (h)')}${inp('settings.shift.opts.2','Weekend option C: up to (h)')}
+   ${inp('settings.shift.wkndOpt','Weekend shifts in the forecast',{type:'select',opts:[['auto','Cheapest option automatically'],...S.shift.opts.map((h,i)=>[String(i),'Option '+'ABC'[i]+': up to '+h+' h'])]})}</div></div>
+  <div class="card"><h3 style="margin-top:0">Staff on site</h3><div class="form">${inp('settings.staff.open','Staff to open')}${inp('settings.staff.close','Staff to close')}${inp('settings.staff.closed','Staff on duty during deep clean / training')}
+   ${inp('settings.early.start','Early lane swim cover from',{type:'time'})}${inp('settings.early.end','…until',{type:'time'})}${inp('settings.early.n','Lifeguards (main pool)')}</div>
+   ${inp('settings.early.on','Apply early lane swim cover every day',{type:'checkbox'})}${inp('settings.laneWin','Apply "lane swim alongside" times (Timetable page)',{type:'checkbox'})}
+   <h3>Hours</h3>${hours}<p class="note">The duty manager is costed from pool opening to pool closing. Opening staff work from staff start to pool opening; closing staff from pool closing to staff finish.</p></div>
+  <div class="card"><h3 style="margin-top:0">Lifeguard rules (NOP)</h3><p class="note">Where sessions overlap in a pool, cover is the highest requirement of any session in that 15-minute block. General and lane swim in the main pool are counted together by lanes in public use (including lane swim alongside). A manual override on a session replaces its rule.</p>
+  <div class="form">${inp('settings.pub.upTo','Public lanes: up to this many…')}${inp('settings.pub.small','…need this many lifeguards')}${inp('settings.pub.large','More lanes than that need')}${inp('settings.winLanes','Default lanes for lane swim alongside')}</div>${rules}</div>
+  <div class="card"><h3 style="margin-top:0">Attendance flags</h3><div class="form">${inp('settings.lowAtt.minAtt','Flag sessions with fewer swimmers than')}${inp('settings.lowAtt.perSwimmer','…or costing more per swimmer than (£)')}</div></div>
+  <div class="actions"><button class="danger" data-act="reset-settings">Reset all settings to defaults</button></div></div></section>`;
+}
+function vExport(){
+  return `<section class="band"><div class="wrap"><h2>Export and print</h2>
+  <div class="card"><p>Files include the current forecast (${esc(rotLabel(ST.settings.rot.mode))} rotation, FY ${fyLabel()}). The summary is a one-page report for managers: open it in a browser and print or save as PDF.</p>
+  <div class="actions"><button class="pri" data-act="exp-print">Printable summary (.html)</button><button class="pri" data-act="exp-xlsx">Excel workbook (.xlsx)</button></div>
+  <h3>CSV files</h3><div class="actions">
+  <button data-act="exp-csv" data-v="timetable">Timetables</button><button data-act="exp-csv" data-v="days">Weekly cost by day</button><button data-act="exp-csv" data-v="sessions">Cost by session</button><button data-act="exp-csv" data-v="months">FY by month</button><button data-act="exp-csv" data-v="weeks">FY by week with actuals</button><button data-act="exp-csv" data-v="cover">15-minute cover (term week)</button></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Back up and move your data</h3>
+  <p>${store.mode==='db'?'Your data is saved online with this dashboard.':'On this website your timetables, settings, dates, scenarios and actuals are saved in this browser only. Download a backup to keep them safe, or to load the same figures on another computer or phone.'}</p>
+  <div class="actions"><button class="pri" data-act="bk-save">Download backup (.json)</button><button data-act="bk-load">Load a backup…</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+  <p class="note">Loading a backup replaces everything currently shown here.</p></div></div></section>`;
+}
+function vNotes(){
+  const S=ST.settings;const w=[...new Set([...C.Y.W.term.days,...C.Y.W.holiday.days].flatMap(d=>d.warn))];
+  const sh=[...C.Y.W.term.days,...C.Y.W.holiday.days].filter(d=>d.short);
+  const tc=[
+    ST.progs.holiday.isCopy?'School-holiday timetable: not supplied yet, so it starts as a copy of term-time. Edit it on the Timetable page.':null,
+    'Weekend bonus thresholds measured from shift start to finish, including the unpaid break. Switch to paid hours in Settings if that is how payroll applies it.',
+    'Party hire package defaults to "main pool only" on every slot. Pick the package per party on the Timetable page.',
+    'Bank holidays run the normal timetable for that weekday with no enhancement, and Christmas Day and Boxing Day are assumed open. Change each date on Programmes & dates.',
+    'Employer on-costs are estimates (contracted: NI '+S.onc.ni+'%, LGPS '+S.onc.pen+'%, holiday accrual '+S.onc.hol+'%, other '+S.onc.oth+'%; casual: NI '+S.onk.ni+'%, pension '+S.onk.pen+'%, other '+S.onk.oth+'%).',
+    (S.dmRate===null||S.dmRate==='')?'Duty manager rate not entered yet, so that line is £0.':null].filter(Boolean);
+  const as=[
+    'Lifeguards required = poolside positions. In each pool, every 15-minute block takes the highest requirement of any session in it (overlaps are not double-counted). A block is covered if any part of a session falls in it.',
+    'Staff to rotate positions are worked out on the total across all three pools, because staff rotate between pools: staff = positions × (minutes on + minutes off) ÷ minutes on, rounded up per block. Ideal 30/30 doubles positions; minimum (90 on, 30 off) needs 1⅓ × positions.',
+    'Opening staff ('+S.staff.open+') work from staff start to pool opening and closing staff ('+S.staff.close+') from pool closing to staff finish. If lifeguard cover already needs more staff at those times, they are counted once.',
+    'Monday 14:00–16:00 deep clean and training: when all three pools are closed, '+S.staff.closed+' staff are costed as paid time.',
+    'Sunday: swim squads 18:00–20:30 supervise themselves, so the pool is treated as closing to the public at 18:00, closing staff work 18:00–19:00 and the duty manager is costed 06:30–18:00.',
+    'Main pool 06:30–07:00: 1 lifeguard every day (lane swim with squads).',
+    'Lane swim alongside other sessions (confirmed, 3 lanes): Mon 06:30–14:00 and 16:00–21:00; Tue 06:30–17:45; Wed 06:30–16:00 and 20:00–21:00; Thu 06:30–21:00; Fri 06:30–18:30; Sat 06:30–08:30 and 12:00–13:00; Sun 06:30–13:00.',
+    'Main pool lanes are taken from the size of each block on the published timetable (August 2026): usually general or lane swim in 5 lanes with lane swim alongside in 3. General and lane swim lanes are added together: '+S.pub.upTo+' or fewer public lanes = '+S.pub.small+' lifeguard, more = '+S.pub.large+'. So 5 + 3 lanes needs '+S.pub.large+'. Learn to swim, schools, squads and Hotshots lanes are not counted.',
+    'From the published timetable: Saturday has lane swim alongside 06:30–08:30 and 12:00–13:00 (not 16:30–18:00, where general swim has the whole pool), and learn to swim in 3 lanes 08:30–12:00; Sunday lane swim uses the whole pool 06:30–08:00; Wednesday general swim uses 1 lane 16:00–18:00 and 3 lanes 19:00–21:00; Thursday general swim uses 4 lanes 20:00–21:00 beside adult learn to swim.',
+    'Adult learn to swim in the activity pool is treated like learn to swim (no lifeguard).',
+    'Activity and learner pool party sessions take 1 lifeguard only when the main-pool party at the same time has booked that pool.',
+    'Unpaid break: '+S.brk.len+' minutes for shifts over '+S.brk.after+' hours. Breaks are placed where spare cover exists; if there is none, extra cover is added so poolside positions stay covered.',
+    'Shift patterns are suggested by a covering method (shortest shift '+S.shift.min+' h, longest weekday shift '+S.shift.wkMax+' h) that tries several ways and keeps the cheapest. It is a planning guide, not a rota for named staff.',
+    'Weekend bonus applies to shifts on days running the Saturday or Sunday timetable. Bonuses are split between contracted and casual staff in the same proportion as hours, and on-costs are added.',
+    'Casual staff get 12.07% holiday pay as worked, with no separate holiday accrual. Contracted staff carry the holiday accrual on-cost instead.',
+    'The term-time timetable is applied to all term days in the financial year, including April–July 2026, before the 7 September start.',
+    'Months total each day\'s forecast. Weeks start on Monday. Budget per week or month is pro rata by days. Actual spend is assigned to the month its week starts in.',
+    'Actuals entered as hours only are converted to £ at the blended hourly rate and marked as estimates.',
+    'Pay award applies to all hourly rates, including the duty manager rate, but not to the fixed weekend bonuses.',
+    'Rates are kept to 4 decimal places; money totals are rounded to the penny when shown.',
+    'No staff names or personal data are stored: only roles, hours and costs.'];
+  return `<section class="band"><div class="wrap"><h2>Notes</h2>
+   <div class="card"><h3 style="margin-top:0">To confirm <span class="tc">TO CONFIRM</span></h3><ul class="clean">${tc.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+   <div class="card"><h3 style="margin-top:0">Cover warnings</h3>${w.length||sh.length?`<ul class="clean">${w.map(x=>`<li>${esc(x)}</li>`).join('')}${sh.map(d=>`<li>${DAYS_LONG[d.d]}: shift pattern leaves gaps</li>`).join('')}</ul>`:'<p>None. Every block on the term-time and holiday timetables is covered within staff hours.</p>'}</div>
+   <div class="card"><h3 style="margin-top:0">Assumptions</h3><ul class="clean">${as.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+   <div class="card"><h3 style="margin-top:0">Saving</h3><p>${store.mode==='db'?'Timetables, settings, dates, scenarios and actuals are saved online with this dashboard, so the reception PC and your phone show the same figures. Anyone you share it with as an editor can change them.':'Timetables, settings, dates, scenarios and actuals are saved in this browser on this device. Other people opening the website see the default figures until they load a backup. Use <a href="#export">Export &amp; print</a> to download a backup or load one.'}</p></div></div></section>`;
+}
+const VIEWS={overview:vOverview,timetable:vTimetable,cover:vCover,costs:vCosts,budget:vBudget,scenarios:vScenarios,calendar:vCalendar,settings:vSettings,export:vExport,notes:vNotes};
+function render(){
+  UI.needsRender=false;if(!C)recalc();
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+UI.tab?'page':'false'));
+  try{$('#main').innerHTML=VIEWS[UI.tab]()}catch(e){$('#main').innerHTML='<section class="band"><div class="wrap warnbox">Something went wrong drawing this page: '+esc(e.message)+'</div></section>';console.error(e)}
+  if($('#trend'))drawTrend();
+  $('#modal').innerHTML=editorHTML();
+}
+function route(){const h=(location.hash||'').slice(1);UI.tab=VIEWS[h]?h:'overview';render();window.scrollTo(0,0)}
+
+// ---------- exports ----------
+const csvCell=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCSV=rows=>rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+const p2=v=>r2(v).toFixed(2);
+function dataSets(){
+  const S=ST.settings,Y=C.Y,ann=C.ann;const out={};
+  out.timetable=[['Timetable','Pool','Day','Start','End','Session','Lanes','Public alongside','Bather load','Party package','Override','Lifeguards (rule)','Attendance']];
+  for(const id of progList()){const P=ST.progs[id];const Se=effSettings(S,P.ov);const ss=effSessions(P);
+    ss.slice().sort((a,b)=>a.pool.localeCompare(b.pool)||a.day-b.day||a.s-b.s).forEach(s=>{const ds=ss.filter(x=>x.day===s.day);out.timetable.push([P.name,POOL_NAME[s.pool],DAYS_LONG[s.day],m2t(s.s),m2t(s.e),TYPES[s.pool][s.type]||s.type,s.lanes||'',s.along?'Yes':'',s.bather||'',s.pkg?PKG[s.pkg]:'',s.ovr??'',ruleText(s,Se,ds).n,s.att??''])})}
+  out.days=[['Timetable','Day','Position hours','Paid hours','Poolside £','Rotation, breaks & rounding £','Opening/closing & deep clean £','Weekend bonuses £','Duty manager £','Contracted £','Casual £','Total £']];
+  for(const id of progList()){const W=C.wk[id];W.days.forEach(d=>out.days.push([progName(id),DAYS_LONG[d.d],d.poolH,d.L.paid,p2(d.L.pool),p2(d.L.rost),p2(d.L.oc),p2(d.L.bonus),p2(d.L.dm),p2(d.L.con),p2(d.L.cas),p2(d.L.total)]));const T=W.tot;out.days.push([progName(id),'Week total',T.poolH,T.paid,p2(T.pool),p2(T.rost),p2(T.oc),p2(T.bonus),p2(T.dm),p2(T.con),p2(T.cas),p2(T.total)])}
+  out.sessions=[['Timetable','Day','Start','End','Pool','Session','Position hours','Poolside £','Cost incl. rotation £','Attendance','Cost per swimmer £']];
+  for(const id of ['term','holiday'])sessionCosts(C.wk[id]).forEach(r=>out.sessions.push([progName(id),DAYS_LONG[r.day],r.s!=null?m2t(r.s):'',r.e!=null?m2t(r.e):'',POOL_NAME[r.pool],r.label,r2(r.h),p2(r.pcost),p2(r.cost),r.att??'',r.att?p2(r.cost/r.att):'']));
+  out.months=[['Month','Days','Paid hours','Forecast £','Budget £','Forecast − budget £','%']];
+  Y.months.forEach(m=>{const b=ann?ann*m.days/Y.nDays:null;out.months.push([m.key,m.days,r2(m.paid),p2(m.cost),b==null?'':p2(b),b==null?'':p2(m.cost-b),b==null?'':(100*(m.cost-b)/b).toFixed(1)])});
+  out.months.push(['FY '+fyLabel(),Y.nDays,r2(Y.paid),p2(Y.total),ann?p2(ann):'',ann?p2(Y.total-ann):'',ann?(100*(Y.total-ann)/ann).toFixed(1):'']);
+  out.weeks=[['Week commencing','Days in FY','Forecast hours','Forecast £','Budget £','Actual hours','Actual spend £','Actual − forecast £']];
+  Y.weeks.forEach(w=>{const a=ST.actuals.weeks[w.wc]||{};const av=actualFor(w.wc);const b=ann?ann*w.days/Y.nDays:null;out.weeks.push([w.wc,w.days,r2(w.paid),p2(w.cost),b==null?'':p2(b),a.hours??'',a.spend??'',av?p2(av.v-w.cost):''])});
+  out.cover=[['Day','Time','Main','Activity','Learner','Positions','Staff needed','On shift']];
+  C.wk.term.days.forEach(d=>{for(let i=d.i0;i<d.i1;i++)out.cover.push([DAYS_LONG[d.d],m2t(G0+i*BL),d.cv.pos.main[i],d.cv.pos.activity[i],d.cv.pos.learner[i],d.cv.P[i],d.need[i],d.shifts.net[i]])});
+  const R=C.Y.W.term.R;out.rates=[['Item','Contracted','Casual','Blended'],...['basic','hol','ni','pen','oth','total'].map(k=>[k,R.con[k].toFixed(4),R.cas[k].toFixed(4),((1-R.sh)*R.con[k]+R.sh*R.cas[k]).toFixed(4)])];
+  return out;
+}
+async function deliver(filename,data){
+  if(store.dl){try{await store.dl.save({filename,data});return}catch(e){if(e&&e.code==='declined')return;if(e&&(e.code==='rejected_extension'||e.code==='extension_not_enabled'||e.code==='host_unavailable')){toast('This file type cannot be saved here. Try on a computer browser.');return}}}
+  try{const blob=data instanceof Blob?data:new Blob([data],{type:/\.csv$/.test(filename)?'text/csv;charset=utf-8':/\.json$/.test(filename)?'application/json':'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Downloaded '+filename);return}catch(e){}
+  if(typeof data!=='string'){toast('Downloads are not available in this view.');return}
+  UI.copy={filename,data};$('#modal').innerHTML=`<div class="ov"><div class="dlg"><h2>${esc(filename)}</h2><p class="note">Downloads aren't available here. Copy the text below and paste it into a file.</p><textarea style="width:100%;height:240px;font:13px monospace" readonly>${esc(data)}</textarea><div class="actions"><button class="pri" data-act="copy-text">Copy</button><button data-act="ed-close">Close</button></div></div></div>`;
+}
+function loadXLSX(){return new Promise((res,rej)=>{if(window.XLSX)return res(window.XLSX);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=rej;document.head.appendChild(s)})}
+async function exportXLSX(){
+  try{const X=await loadXLSX();const D=dataSets();const wb=X.utils.book_new();
+    const names={months:'FY by month',weeks:'FY by week',days:'Week by day',sessions:'By session',timetable:'Timetables',cover:'15-min cover',rates:'Hourly rates'};
+    for(const k of ['months','weeks','days','sessions','timetable','cover','rates']){const rows=D[k].map(r=>r.map(v=>v!==''&&v!=null&&!isNaN(+v)&&typeof v!=='boolean'&&!/^\d{4}-\d\d/.test(String(v))&&!/^\d\d:\d\d$/.test(String(v))?+v:v));X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(rows),names[k])}
+    const buf=X.write(wb,{type:'array',bookType:'xlsx'});await deliver('lifeguard-staffing-FY'+fyLabel().replace('/','-')+'.xlsx',new Blob([buf]));
+  }catch(e){toast('Could not build the Excel file. Use the CSV files instead.')}
+}
+function summaryHTML(){
+  const S=ST.settings,Y=C.Y,T=Y.W.term.tot,H=Y.W.holiday.tot,ann=C.ann,R=Y.W.term.R;
+  const tr=(c)=>'<tr>'+c.map((x,i)=>`<td${i?' style="text-align:right"':''}>${x}</td>`).join('')+'</tr>';
+  const months=Y.months.map(m=>{const b=ann?ann*m.days/Y.nDays:null;return tr([new Date(Date.UTC(m.y,m.m,1)).toLocaleString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'}),gbp(m.cost),b==null?'–':gbp(b),b==null?'–':gbp(m.cost-b)])}).join('');
+  return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Lifeguard staffing summary</title><style>body{font:13px/1.45 Arial,sans-serif;color:#111;margin:24px;max-width:900px}h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 6px;color:#00489a}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left}th{font-size:12px;color:#555}.k{display:flex;gap:12px;flex-wrap:wrap}.k div{border:1px solid #ccc;border-radius:6px;padding:8px 10px;min-width:150px}.k b{display:block;font-size:18px}@page{margin:14mm}</style></head><body>
+  <h1>Pool lifeguard staffing – forecast summary</h1><p>Harrogate Leisure and Wellbeing Hub · Active North Yorkshire · FY ${fyLabel()} · produced ${new Date().toLocaleDateString('en-GB',{timeZone:'Europe/London'})} · ${esc(rotLabel(S.rot.mode))} rotation</p>
+  <div class="k"><div>FY forecast<b>${gbp0(Y.total)}</b></div><div>Budget<b>${ann?gbp0(ann):'Not set'}</b></div><div>Over/under<b>${ann?gbp0(Y.total-ann)+' ('+pc((Y.total-ann)/ann*100)+')':'–'}</b></div><div>Term week<b>${gbp(T.total)}</b></div><div>Holiday week<b>${gbp(H.total)}</b></div></div>
+  <h2>Typical term week</h2><table>${SEG.map(s=>tr([s[1],gbp(T[s[0]])])).join('')}${tr(['<b>Total</b>','<b>'+gbp(T.total)+'</b>'])}${tr(['Paid staff hours',hrs(T.paid)])}${tr(['Poolside position hours',hrs(T.poolH)])}${tr(['Contracted / casual split',(100-S.casualShare)+'% / '+S.casualShare+'%'])}${tr(['Blended cost per paid hour',r4(R.blended)])}</table>
+  <h2>Comparisons</h2><table>${tr([rotLabel(S.rot.mode==='min'?'ideal':'min')+' rotation (FY)',gbp0(C.Yalt.total)])}${tr(['Full pool for every general swim (per term week)','+'+gbp(C.full8.tot.total-T.total)])}</table>
+  <h2>By month</h2><table><tr><th>Month</th><th style="text-align:right">Forecast</th><th style="text-align:right">Budget</th><th style="text-align:right">Over/under</th></tr>${months}${tr(['<b>Year</b>','<b>'+gbp(Y.total)+'</b>',ann?gbp(ann):'–',ann?gbp(Y.total-ann):'–'])}</table>
+  <h2>Key assumptions</h2><p>On-costs are estimates (contracted NI ${S.onc.ni}%, LGPS ${S.onc.pen}%, holiday accrual ${S.onc.hol}%; casual NI ${S.onk.ni}%). Opening/closing ${S.staff.open}/${S.staff.close} staff. Weekend bonus over 4 h £${S.bonus.over4}, over 6 h £${S.bonus.over6}. Duty manager ${R.dm===null?'rate not entered':'£'+R.dm.toFixed(4)+'/h'}. The school-holiday timetable is to be confirmed.</p></body></html>`;
+}
+// ---------- events ----------
+function touched(path){save(keyOf(path));recalc();render()}
+document.addEventListener('change',async e=>{
+  const el=e.target;
+  if(el.dataset.bind){let v=el.type==='checkbox'?el.checked:el.value;
+    if(el.type==='number'){v=v===''?(el.dataset.null?null:0):+v}else if(el.dataset.num&&v!=='')v=+v;
+    if(el.dataset.bind.includes('.ov.')&&v==='')v=null;
+    setP(el.dataset.bind,v);
+    if(el.dataset.bind==='settings.shift.opts.0'||/settings\.shift\.opts/.test(el.dataset.bind)){}
+    touched(el.dataset.bind);return}
+  if(el.dataset.ui){UI[el.dataset.ui]=el.value;render();return}
+  if(el.id==='bkFile'&&el.files&&el.files[0]){try{const j=JSON.parse(await el.files[0].text());const v=j&&j.data?j.data:j;if(!v||!v.settings||!v.progs)throw 0;
+    ST.settings=migrate(deepMerge(defaultSettings(),v.settings));ST.progs={...defaultProgrammes(),...v.progs};ST.cal=v.cal||defaultCalendar();ST.actuals=v.actuals||{weeks:{}};
+    ['settings','cal','actuals',...Object.keys(ST.progs).map(k=>'prog:'+k)].forEach(save);recalc();render();toast('Backup loaded')}catch(err){toast('That file is not a lifeguard staffing backup.')}el.value='';return}
+  if(el.dataset.lw!=null){const P=ST.progs[UI.prog];const d=+el.dataset.lw;const out=[];let bad=false;
+    el.value.split(',').map(x=>x.trim()).filter(Boolean).forEach(w=>{const m=w.match(/^(\d{1,2}):(\d\d)\s*[-–]\s*(\d{1,2}):(\d\d)(?:\s*\((\d)\))?$/);if(!m){bad=true;return}const s=+m[1]*60+ +m[2],en=+m[3]*60+ +m[4];const l=m[5]?Math.min(8,Math.max(1,+m[5])):+ST.settings.winLanes;if(en>s)out.push({s,e:en,l});else bad=true});
+    if(bad){toast('Use times like 06:30-14:00 (3), 16:00-21:00 (3)');return}
+    P.laneWins[d]=out;touched('progs.'+UI.prog);return}
+  if(el.dataset.aw){const wc=el.dataset.aw;const w=ST.actuals.weeks[wc]=ST.actuals.weeks[wc]||{};w[el.dataset.af]=el.value===''?null:+el.value;
+    if(w.hours==null&&w.spend==null)delete ST.actuals.weeks[wc];touched('actuals');return}
+  if(el.dataset.ef&&UI.edit){const s=UI.edit.s;const k=el.dataset.ef;let v=el.type==='checkbox'?el.checked:el.value;
+    if(k==='s'||k==='e')v=t2m(v);else if(k==='day'||k==='lanes')v=+v;else if(k==='ovr'||k==='att'||k==='bather')v=v===''?null:Math.max(0,+v);
+    s[k]=v;if(k==='type'){if(s.pool==='main'&&(v==='general'||v==='lane')&&!s.lanes)s.lanes=5;if(s.pool==='main'&&v==='party'&&!s.pkg)s.pkg='main'}
+    UI.edit.err='';$('#modal').innerHTML=editorHTML()}
+});
+document.addEventListener('focusout',()=>{setTimeout(()=>{if(UI.needsRender&&!(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName)))render()},50)});
+const armed={};
+function confirm2(btn,key,fn){if(armed[key]){armed[key]=0;fn();return}armed[key]=1;const t=btn.textContent;btn.textContent='Tap again to confirm';setTimeout(()=>{armed[key]=0;if(btn.isConnected)btn.textContent=t},4000)}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==='ed-close-bg'){if(e.target===b){UI.edit=null;$('#modal').innerHTML=''}return}
+  if(a==='ui'){UI[b.dataset.k]=isNaN(+v)?v:+v;render();return}
+  if(a==='goto-prog'){UI.prog=v;if(location.hash!=='#timetable'){e.preventDefault();location.hash='timetable'}else render();return}
+  if(a==='add'){UI.edit={prog:UI.prog,isNew:true,s:{id:newId('s'),pool:UI.pool,day:+v,s:t2m('12:00'),e:t2m('13:00'),type:Object.keys(TYPES[UI.pool])[0],...(UI.pool==='main'?{lanes:5}:{})}};$('#modal').innerHTML=editorHTML();return}
+  if(a==='edit'){const s=ST.progs[UI.prog].sessions.find(x=>x.id===v);if(s){UI.edit={prog:UI.prog,isNew:false,s:{...s}};$('#modal').innerHTML=editorHTML()}return}
+  if(a==='scroll-lw'){const el=$('#lanewins');if(el)el.scrollIntoView({behavior:'smooth'});return}
+  if(a==='ed-close'){UI.edit=null;$('#modal').innerHTML='';return}
+  if(a==='ed-save'){const E=UI.edit;const s=E.s;if(!(s.e>s.s)){E.err='The end time must be after the start time.';$('#modal').innerHTML=editorHTML();return}
+    const P=ST.progs[E.prog];const i=P.sessions.findIndex(x=>x.id===s.id);if(i>=0)P.sessions[i]=s;else P.sessions.push(s);
+    if(E.prog==='holiday')P.isCopy=false;UI.edit=null;$('#modal').innerHTML='';touched('progs.'+E.prog);return}
+  if(a==='ed-del'){confirm2(b,'del',()=>{const E=UI.edit;const P=ST.progs[E.prog];P.sessions=P.sessions.filter(x=>x.id!==E.s.id);if(E.prog==='holiday')P.isCopy=false;UI.edit=null;$('#modal').innerHTML='';touched('progs.'+E.prog)});return}
+  if(a==='reset-prog'){confirm2(b,'rp',()=>{const P=ST.progs[UI.prog];const d=defaultProgrammes().term;P.sessions=d.sessions;P.laneWins=d.laneWins;touched('progs.'+UI.prog);toast('Timetable reset')});return}
+  if(a==='reset-settings'){confirm2(b,'rs',()=>{ST.settings=defaultSettings();touched('settings');toast('Settings reset')});return}
+  if(a==='scen-new'){const name=($('#scName').value||'').trim()||'Scenario';const from=$('#scFrom').value;const src=ST.progs[from];const id=newId('sc');
+    ST.progs[id]={id,name,kind:'scenario',base:src.kind==='scenario'?(src.base||'term'):from,sessions:clone(src.sessions),laneWins:clone(src.laneWins),ov:clone(src.ov||{})};touched('progs.'+id);toast('Scenario created');return}
+  if(a==='scen-del'){confirm2(b,'sd'+v,()=>{delete ST.progs[v];if(UI.prog===v)UI.prog='term';if(UI.cprog===v)UI.cprog='term';touched('progs.'+v)});return}
+  if(a==='hol-add'){ST.cal.holidays.push({from:'',to:'',label:'Holiday'});touched('cal');return}
+  if(a==='hol-del'){ST.cal.holidays.splice(+v,1);touched('cal');return}
+  if(a==='ex-add'){ST.cal.exceptions.push({id:newId('x'),date:todayISO(),label:'New date',type:'custom',asDay:'',pct:0,gbp:0});touched('cal');return}
+  if(a==='ex-del'){ST.cal.exceptions.splice(+v,1);touched('cal');return}
+  if(a==='exp-csv'){const D=dataSets();await deliver('lifeguard-'+v+'.csv',toCSV(D[v]));return}
+  if(a==='exp-xlsx'){await exportXLSX();return}
+  if(a==='exp-print'){await deliver('lifeguard-staffing-summary.html',summaryHTML());return}
+  if(a==='bk-save'){await deliver('lifeguard-staffing-backup-'+todayISO()+'.json',JSON.stringify({app:'pool-lifeguard-staffing',saved:new Date().toISOString(),data:ST},null,1));return}
+  if(a==='bk-load'){const f=$('#bkFile');if(f)f.click();return}
+  if(a==='copy-text'){try{await navigator.clipboard.writeText(UI.copy.data);toast('Copied')}catch(err){toast('Select the text and copy it manually')}return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML){UI.edit=null;$('#modal').innerHTML=''}});
+window.addEventListener('hashchange',route);
+$('nav').innerHTML=TABS.map(([k,l])=>`<a href="#${k}">${l}</a>`).join('');
+recalc();route();initStore();
+
+})();
+</script></body></html>
