@@ -154,7 +154,16 @@ body.mgr nav,body.mgr .presbtn{display:none}
 .lb.win{box-shadow:inset 0 0 0 2px #8a6fc0}.lb.cl{background:repeating-linear-gradient(45deg,var(--line) 0 4px,var(--card) 4px 8px)}
 .lb span{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lb small{display:block;font-weight:400}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
-.rrow{display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr auto;gap:4px;margin-bottom:6px}.rrow input,.rrow select{min-height:38px;font-size:14px;padding:4px}.rrow .rteach{grid-column:1/-1;min-height:34px;font-size:13px}
+.rrow,.trow{display:grid;grid-template-columns:4.4em 1fr 1fr auto;gap:4px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.rrow{grid-template-areas:"who s e del" "role role emp emp" "info info info info"}.trow{grid-template-areas:"who s e del" "what what what what"}
+.rrow input,.rrow select,.trow input,.trow select{min-height:38px;font-size:14px;padding:4px}
+.r-who{grid-area:who;text-transform:uppercase}.r-s{grid-area:s}.r-e{grid-area:e}.r-role{grid-area:role}.r-emp{grid-area:emp}.r-del{grid-area:del}.r-what{grid-area:what}.rinfo{grid-area:info;font-size:12px;color:var(--mute)}.rinfo b{color:var(--c4)}
+.rd h4{margin:14px 0 6px;font:600 15px Barlow,sans-serif;color:var(--mute)}
+.pv{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:3px 8px;align-items:center;min-width:420px}
+.pw{font-weight:700;font-size:13px}.pr{position:relative;height:22px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.pb{position:absolute;top:2px;bottom:2px;border-radius:3px;display:block}.pb.lg{background:var(--pool)}.pb.dm{background:#8a6fc0}.pb.tc{background:var(--c4);top:5px;bottom:5px}
+.pb.tc.in{background:repeating-linear-gradient(45deg,var(--c4) 0 4px,var(--red) 4px 7px);top:4px;bottom:4px;box-shadow:0 0 0 1px var(--bg)}
+.pticks{position:relative;height:16px;font-size:11px;color:var(--mute)}.pticks span{position:absolute;transform:translateX(-50%)}
 .bagrid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}.ba .big{font-size:clamp(32px,5vw,48px)}.ba.mid{text-align:center}
 @media(max-width:700px){.bagrid{grid-template-columns:1fr}.ba.mid{text-align:left}.headline{flex-direction:column;align-items:flex-start}}
 .pres{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
@@ -1147,6 +1156,7 @@ document.addEventListener('change',async e=>{
   if(el.dataset.bind){let v=el.type==='checkbox'?el.checked:el.value;
     if(el.type==='number'){v=v===''?(el.dataset.null?null:0):+v}else if(el.dataset.num&&v!=='')v=+v;
     if(el.dataset.bind.includes('.ov.')&&v==='')v=null;
+    if(/\.who$/.test(el.dataset.bind))v=WHO(v);
     setP(el.dataset.bind,v);
     if(el.dataset.bind==='settings.shift.opts.0'||/settings\.shift\.opts/.test(el.dataset.bind)){}
     touched(el.dataset.bind);return}
@@ -1206,9 +1216,13 @@ document.addEventListener('click',async e=>{
   if(a==='lever-sc'){const l=levers()[+v];if(l)leverScenario(l);return}
   if(a==='rota-add'){const d=+v;(ST.rota.days[d]=ST.rota.days[d]||[]).push({s:t2m('06:00'),e:t2m('14:00'),role:'la',emp:''});touched('rota');return}
   if(a==='rota-del'){const [d,i]=v.split('.').map(Number);ST.rota.days[d].splice(i,1);touched('rota');return}
-  if(a==='rota-clear'){confirm2(b,'rc',()=>{ST.rota.days=[[],[],[],[],[],[],[]];touched('rota')});return}
-  if(a==='rota-paste'){const {out,bad}=parseRota(($('#rotaPaste').value||''));if(!out.length){toast('No shifts found. Use lines like: Mon 06:00-14:00 casual');return}
-    if(v==='replace')ST.rota.days=[[],[],[],[],[],[],[]];out.forEach(({d,x})=>ST.rota.days[d].push(x));ST.rota.days.forEach(a=>a.sort((p,q)=>p.s-q.s));touched('rota');toast(out.length+' shift'+(out.length>1?'s':'')+' added'+(bad.length?' · '+bad.length+' line'+(bad.length>1?'s':'')+' not understood':''));return}
+  if(a==='rota-clear'){confirm2(b,'rc',()=>{ST.rota.days=[[],[],[],[],[],[],[]];ST.rota.teach=[];touched('rota')});return}
+  if(a==='teach-add'){(ST.rota.teach=ST.rota.teach||[]).push({d:+v,s:t2m('16:00'),e:t2m('18:00'),who:'',what:'LTS'});touched('rota');return}
+  if(a==='teach-del'){ST.rota.teach.splice(+v,1);touched('rota');return}
+  if(a==='rota-paste'){const {out,teach,bad}=parseRota(($('#rotaPaste').value||''));if(!out.length&&!teach.length){toast('Nothing found. Use lines like: PW Mon 06:00-14:00 contracted');return}
+    if(v==='replace'){ST.rota.days=[[],[],[],[],[],[],[]];ST.rota.teach=[]}out.forEach(({d,x})=>ST.rota.days[d].push(x));(ST.rota.teach=ST.rota.teach||[]).push(...teach);
+    ST.rota.days.forEach(a=>a.sort((p,q)=>p.s-q.s||WHO(p.who).localeCompare(WHO(q.who))));ST.rota.teach.sort((p,q)=>p.d-q.d||p.s-q.s);touched('rota');
+    toast(out.length+' shift'+(out.length===1?'':'s')+(teach.length?' and '+teach.length+' teaching session'+(teach.length===1?'':'s'):'')+' added'+(bad.length?' · '+bad.length+' line'+(bad.length>1?'s':'')+' not understood':''));return}
   if(a==='wi-reset'){UI.wi=wiDefaults();render();return}
   if(a==='wi-save'){const w=UI.wi;const src=ST.progs.term;const id=newId('sc');ST.progs[id]={id,name:'What-if '+new Date().toLocaleDateString('en-GB'),kind:'scenario',base:'term',sessions:clone(src.sessions),laneWins:clone(src.laneWins),ov:{casualShare:w.casualShare,payAward:w.payAward,rotMode:w.rotMode,wkndOpt:w.wkndOpt,wkMax:w.wkMax}};touched('progs.'+id);toast('Scenario saved');return}
   if(a==='snap-save'){const Y=C.Y;const lab=($('#snapName').value||'').trim()||'Snapshot';(ST.snaps.list=ST.snaps.list||[]).push({id:newId('n'),label:lab,at:new Date().toISOString(),total:r2(Y.total),term:r2(Y.W.term.tot.total),hol:r2(Y.W.holiday.tot.total),ann:C.ann,paid:r2(Y.paid),rot:ST.settings.rot.mode,months:Y.months.map(m=>r2(m.cost))});if(ST.snaps.list.length>60)ST.snaps.list.shift();touched('snaps');toast('Snapshot saved');return}
@@ -1304,7 +1318,7 @@ function rotaCalc(id){
   const days=DAYS.map((_,d)=>{const sh=(ST.rota.days[d]||[]).filter(x=>x.e>x.s);const cov=new Array(NB).fill(0);let paid=0,cost=0,dmCost=0,dmH=0,bonus=0,tH=0,tCost=0;
     sh.forEach(x=>{const L=(x.e-x.s)/BL;const nb=L>after?Math.floor(L/after):0;const p=(x.e-x.s)/60-nb*blen/4;
       if(x.role==='dm'){dmH+=p;dmCost+=R.dm!==null?p*R.dm:0;return}
-      const T=teachIn(x);const th=Math.min(p,T.reduce((a,q)=>a+(q.e-q.s)/60,0));const rate=x.emp==='con'?R.con.total:x.emp==='cas'?R.cas.total:R.blended;
+      const T=teachIn(x,d);const th=Math.min(p,T.reduce((a,q)=>a+(q.e-q.s)/60,0));const rate=x.emp==='con'?R.con.total:x.emp==='cas'?R.cas.total:R.blended;
       paid+=p-th;cost+=(p-th)*rate;tH+=th;tCost+=th*rate;
       if(d>=5){const b=bonusFor(S,L,p);if(b)bonus+=x.emp==='con'?R.bonusCon(b):x.emp==='cas'?R.bonusCas(b):R.bonus(b)}
       for(let i=0;i<NB;i++){const t=G0+i*BL;if(x.s<t+BL&&x.e>t&&!T.some(q=>q.s<t+BL&&q.e>t))cov[i]++}});
@@ -1315,27 +1329,51 @@ function rotaCalc(id){
   return {days,paid:tot('paid'),cost:tot('cost'),tH:tot('tH'),tCost:tot('tCost'),dmCost:tot('dmCost'),dmH:tot('dmH'),over:tot('over'),under:tot('under'),fc:tot('fc'),fdm:tot('fdm'),fpaid:tot('fpaid'),n:days.reduce((a,x)=>a+x.sh.length,0),nd:days.filter(x=>x.on).length}}
 const RANGE=/(\d{1,2})[:.]?(\d{2})\s*(?:-|–|to)\s*(\d{1,2})[:.]?(\d{2})/g;
 function ranges(txt){return [...String(txt||'').matchAll(RANGE)].map(m=>({s:+m[1]*60+ +m[2],e:+m[3]*60+ +m[4]})).filter(r=>r.e>r.s)}
-function teachIn(x){return (x.teach||[]).map(q=>({s:Math.max(q.s,x.s),e:Math.min(q.e,x.e)})).filter(q=>q.e>q.s)}
+const WHO=w=>String(w||'').trim().toUpperCase();
+function teachIn(x,d){const w=WHO(x.who);const linked=w&&d!=null?(ST.rota.teach||[]).filter(t=>t.d===d&&WHO(t.who)===w):[];
+  const all=[...(x.teach||[]),...linked].map(q=>({s:Math.max(q.s,x.s),e:Math.min(q.e,x.e)})).filter(q=>q.e>q.s).sort((a,b)=>a.s-b.s);
+  const m=[];all.forEach(q=>{const l=m[m.length-1];if(l&&q.s<=l.e)l.e=Math.max(l.e,q.e);else m.push({...q})});return m}
+function paidOf(x){const S=ST.settings;const blen=Math.max(1,Math.round(+S.brk.len/BL)),after=Math.round(+S.brk.after*4);const L=(x.e-x.s)/BL;const nb=L>after?Math.floor(L/after):0;return (x.e-x.s)/60-nb*blen/4}
+function peopleDay(d){const P={};let n=0;const add=(w,o)=>{const k=WHO(w)||('—'+(n++));(P[k]=P[k]||{who:WHO(w)||'—',lg:[],dm:[],tc:[]})[o.kind].push(o)};
+  (ST.rota.days[d]||[]).forEach(x=>add(x.who,{kind:x.role==='dm'?'dm':'lg',s:x.s,e:x.e,x}));
+  (ST.rota.teach||[]).filter(t=>t.d===d).forEach(t=>add(t.who,{kind:'tc',s:t.s,e:t.e,what:t.what||'LTS'}));
+  const first=r=>Math.min(...[...r.lg,...r.dm,...r.tc].map(x=>x.s));return Object.values(P).sort((a,b)=>first(a)-first(b)||a.who.localeCompare(b.who))}
+function peopleWeek(){const M={};const get=w=>M[w]=M[w]||{who:w,days:new Set(),lg:0,tcIn:0,tc:0,dm:0};
+  DAYS.forEach((_,d)=>{(ST.rota.days[d]||[]).forEach(x=>{const w=WHO(x.who);if(!w)return;const o=get(w);o.days.add(d);const p=paidOf(x);
+      if(x.role==='dm'){o.dm+=p;return}const th=Math.min(p,teachIn(x,d).reduce((a,q)=>a+(q.e-q.s)/60,0));o.lg+=p-th;o.tcIn+=th});
+    (ST.rota.teach||[]).filter(t=>t.d===d).forEach(t=>{const w=WHO(t.who);if(!w)return;const o=get(w);o.days.add(d);o.tc+=(t.e-t.s)/60})});
+  return Object.values(M).sort((a,b)=>a.who.localeCompare(b.who))}
 const teachTxt=x=>(x.teach||[]).map(q=>m2t(q.s)+'-'+m2t(q.e)).join(', ');
-function parseRota(txt){const out=[],bad=[];const dn=['mon','tue','wed','thu','fri','sat','sun'];
-  txt.split(/\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{const low=l.toLowerCase();const d=dn.findIndex(x=>low.startsWith(x));
-    const m=low.match(/(\d{1,2})[:.]?(\d{2})\s*[-–to]+\s*(\d{1,2})[:.]?(\d{2})/);
-    if(d<0||!m){bad.push(l);return}const s=+m[1]*60+ +m[2],e=+m[3]*60+ +m[4];if(e<=s){bad.push(l);return}
-    const ti=low.search(/\bteach/);const teach=ti<0?[]:ranges(low.slice(ti));
-    out.push({d,x:{s,e,teach,role:/\b(dm|duty|team leader|manager)\b/.test(low)?'dm':'la',emp:/\b(cas|casual|relief|bank)\b/.test(low)?'cas':/\b(con|contract|contracted|perm)\b/.test(low)?'con':''}})});
-  return {out,bad}}
+function parseRota(txt){const out=[],teach=[],bad=[];const DN=['mon','tue','wed','thu','fri','sat','sun'];
+  const KW=/^(lts|sch|schools?|teach|teaching|lessons?|cas|casual|relief|bank|con|contract|contracted|perm|dm|duty|team|leader|manager|lifeguard|to|and)$/i;
+  txt.split(/\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{const toks=l.split(/[\s,;]+/).filter(Boolean);
+    const di=toks.findIndex(t=>/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*$/i.test(t));const R=ranges(l);
+    if(di<0||!R.length){bad.push(l);return}const d=DN.indexOf(toks[di].slice(0,3).toLowerCase());const low=l.toLowerCase();
+    const names=toks.filter((t,k)=>k!==di&&!KW.test(t)&&/^[A-Za-z][A-Za-z'?-]{0,5}$/.test(t)).map(WHO);
+    if(/^(lts|sch|schools?|teach|teaching|lessons?)$/i.test(toks[0])){const what=/^sch/i.test(toks[0])?'Schools':'LTS';(names.length?names:['']).forEach(w=>R.forEach(r=>teach.push({d,s:r.s,e:r.e,who:w,what})));return}
+    const ti=low.search(/\bteach/);
+    out.push({d,x:{s:R[0].s,e:R[0].e,who:names[0]||'',teach:ti<0?[]:ranges(l.slice(ti)),role:/\b(dm|duty|team leader|manager)\b/.test(low)?'dm':'la',emp:/\b(cas|casual|relief|bank)\b/.test(low)?'cas':/\b(con|contract|contracted|perm)\b/.test(low)?'con':''}})});
+  return {out,teach,bad}}
 function vRota(){
   const id=UI.rprog;const RC=rotaCalc(id);const kindDays=(ST.progs[id]&&ST.progs[id].kind==='holiday')||(ST.progs[id]&&ST.progs[id].base==='holiday')?C.Y.holDays:C.Y.termDays;
   const diff=RC.cost+RC.dmCost-(RC.fc+RC.fdm);
-  const editor=DAYS.map((dn,d)=>`<div class="card rd"><h3 style="margin-top:0">${DAYS_LONG[d]}</h3>${(ST.rota.days[d]||[]).map((x,i)=>`<div class="rrow">
-    <input type="time" step="900" data-bindt="rota.days.${d}.${i}.s" value="${m2t(x.s)}" aria-label="Start"><input type="time" step="900" data-bindt="rota.days.${d}.${i}.e" value="${m2t(x.e)}" aria-label="Finish">
-    <select data-bind="rota.days.${d}.${i}.role" aria-label="Role"><option value="la" ${x.role!=='dm'?'selected':''}>Lifeguard</option><option value="dm" ${x.role==='dm'?'selected':''}>Duty manager</option></select>
-    <select data-bind="rota.days.${d}.${i}.emp" aria-label="Contract"><option value="" ${!x.emp?'selected':''}>Mix</option><option value="con" ${x.emp==='con'?'selected':''}>Contracted</option><option value="cas" ${x.emp==='cas'?'selected':''}>Casual</option></select>
-    <button class="sm danger" data-act="rota-del" data-v="${d}.${i}" aria-label="Delete shift">✕</button>${x.role==='dm'?'':`<input class="rteach" data-teach="${d}.${i}" value="${esc(teachTxt(x))}" placeholder="Teaching times in this shift, e.g. 09:15-10:15, 16:00-18:00" aria-label="Teaching times">`}</div>`).join('')||'<p class="note">No shifts</p>'}
-    <button class="sm" data-act="rota-add" data-v="${d}">+ Add shift</button></div>`).join('');
+  const TL=(ST.rota.teach=ST.rota.teach||[]);
+  const editor=DAYS.map((dn,d)=>`<div class="card rd"><h3 style="margin-top:0">${DAYS_LONG[d]}</h3>${(ST.rota.days[d]||[]).map((x,i)=>{const T=x.role==='dm'?[]:teachIn(x,d);return `<div class="rrow">
+    <input class="r-who" type="text" maxlength="6" data-bind="rota.days.${d}.${i}.who" value="${esc(x.who||'')}" placeholder="Init." aria-label="Initials">
+    <input class="r-s" type="time" step="900" data-bindt="rota.days.${d}.${i}.s" value="${m2t(x.s)}" aria-label="Start"><input class="r-e" type="time" step="900" data-bindt="rota.days.${d}.${i}.e" value="${m2t(x.e)}" aria-label="Finish">
+    <select class="r-role" data-bind="rota.days.${d}.${i}.role" aria-label="Role"><option value="la" ${x.role!=='dm'?'selected':''}>Lifeguard</option><option value="dm" ${x.role==='dm'?'selected':''}>Duty manager</option></select>
+    <select class="r-emp" data-bind="rota.days.${d}.${i}.emp" aria-label="Contract"><option value="" ${!x.emp?'selected':''}>Mix</option><option value="con" ${x.emp==='con'?'selected':''}>Contracted</option><option value="cas" ${x.emp==='cas'?'selected':''}>Casual</option></select>
+    <button class="sm danger r-del" data-act="rota-del" data-v="${d}.${i}" aria-label="Delete shift">✕</button>${T.length?`<span class="rinfo"><b>Teaching during this shift:</b> ${T.map(q=>m2t(q.s)+'–'+m2t(q.e)).join(', ')} (not counted as poolside)</span>`:''}</div>`}).join('')||'<p class="note">No shifts</p>'}
+    <button class="sm" data-act="rota-add" data-v="${d}">+ Add shift</button>
+    <h4>Teaching (lessons and schools)</h4>${TL.map((t,k)=>({t,k})).filter(o=>o.t.d===d).sort((a,b)=>a.t.s-b.t.s).map(({t,k})=>`<div class="trow">
+    <input class="r-who" type="text" maxlength="6" data-bind="rota.teach.${k}.who" value="${esc(t.who||'')}" placeholder="Init." aria-label="Teacher initials">
+    <input class="r-s" type="time" step="900" data-bindt="rota.teach.${k}.s" value="${m2t(t.s)}" aria-label="Start"><input class="r-e" type="time" step="900" data-bindt="rota.teach.${k}.e" value="${m2t(t.e)}" aria-label="Finish">
+    <select class="r-what" data-bind="rota.teach.${k}.what" aria-label="Type"><option value="LTS" ${t.what!=='Schools'?'selected':''}>Swimming lessons</option><option value="Schools" ${t.what==='Schools'?'selected':''}>Schools</option></select>
+    <button class="sm danger r-del" data-act="teach-del" data-v="${k}" aria-label="Delete teaching">✕</button></div>`).join('')||'<p class="note">No teaching</p>'}
+    <button class="sm" data-act="teach-add" data-v="${d}">+ Add teaching</button></div>`).join('');
   const has=RC.n>0;
   return `<section class="band"><div class="wrap"><h2>Current rota vs what the cover needs</h2>
-  <p class="note">Enter your current rota by role and hours (no names). It is costed with the same rates, breaks and weekend bonuses as the forecast, then compared with the staff the timetable needs in every 15-minute block.</p>
+  <p class="note">Enter your current rota with initials (not full names), and the swimming lessons and schools each person teaches. Teaching is linked to lifeguard shifts by initials, so time spent teaching during a shift is not counted as poolside cover. Everything is saved in this browser only. It is costed with the same rates, breaks and weekend bonuses as the forecast, then compared with the staff the timetable needs in every 15-minute block.</p>
   <div class="ctl">${progSelect('rprog','Compare with timetable')}</div>
   ${has&&RC.nd<7?`<div class="warnbox">The rota has shifts on ${RC.nd} of 7 days, so only those days are compared.</div>`:''}
   ${has?`<div class="tiles" style="margin:12px 0">
@@ -1348,12 +1386,31 @@ function vRota(){
    <div class="fig" id="rotafig" style="min-height:260px"><svg role="img" aria-label="Staff rostered against staff needed"></svg></div>
    <div class="legend"><span><i style="background:color-mix(in srgb,var(--pool) 25%,transparent)"></i>Staff needed (cover, rotation, opening/closing)</span><span><i style="background:var(--red)"></i>Lifeguard shifts on the current rota</span></div>
    <p class="note">Unpaid breaks are not taken out of the rota line, so short dips during breaks are hidden.</p></div>
+   <div class="card"><h3 style="margin-top:0">Who's working · ${DAYS_LONG[UI.rday]}</h3>${chips('rday',UI.rday,DAYS.map((d,i)=>[i,d]))}${peopleHTML(UI.rday)}</div>
+   <div class="card"><h3 style="margin-top:0">Hours by person · this week</h3>${peopleWeekHTML()}</div>
    <div class="card"><h3 style="margin-top:0">By day</h3>${tbl([['Day'],['Rota poolside h','n'],['Teaching h','n'],['Forecast paid h','n'],['Rota £','n'],['Forecast £','n'],['Difference','n'],['Above need','n'],['Below need','n']],RC.days.map(x=>{const df=x.cost+x.dmCost-x.fc-x.fdm;return `<tr><td data-l="Day">${DAYS_LONG[x.d]}</td><td class="n" data-l="Rota poolside">${hrs(x.paid)}</td><td class="n" data-l="Teaching">${x.tH?hrs(x.tH):'–'}</td><td class="n" data-l="Forecast paid">${hrs(x.fpaid)}</td><td class="n" data-l="Rota £">${gbp(x.cost+x.dmCost)}</td><td class="n" data-l="Forecast £">${gbp(x.fc+x.fdm)}</td><td class="n ${df>0?'over':'under'}" data-l="Difference">${gbp(df)}</td><td class="n" data-l="Above need">${hrs(x.over)}</td><td class="n" data-l="Below need">${hrs(x.under)}</td></tr>`}),'','stack')}</div>`
   :`<div class="warnbox">No rota entered yet. Paste it below (or add shifts day by day), ${store.mode==='db'?'or upload it in the chat and ask Claude to fill this in.':'or load a backup that has a rota in it (Export &amp; print).'}</div>`}
-  <div class="card"><h3 style="margin-top:0">Paste shifts</h3><p class="note">One shift per line: day, start–finish, then optionally "casual", "contracted" or "duty manager". For example: <code>Mon 06:00-14:00 casual</code>, <code>Sat 13:00-19:00</code>, <code>Tue 14:00-22:00 duty manager</code>. If someone teaches during a lifeguard shift (lessons or schools), add <code>teach</code> and the times: <code>Mon 09:00-16:00 contracted teach 09:15-10:15 10:45-11:15</code>. Those minutes are not counted as poolside cover.</p>
+  <div class="card"><h3 style="margin-top:0">Paste shifts and teaching</h3><p class="note">One line each. <b>Shifts:</b> initials, day, start–finish, then optionally "casual", "contracted" or "duty manager", e.g. <code>PW Mon 06:00-14:00 contracted</code>, <code>SE Sat 13:00-19:00 casual</code>, <code>NA Tue 14:00-22:00 duty manager</code>. <b>Teaching:</b> start with <code>LTS</code> or <code>Schools</code>, then day, times and initials, e.g. <code>LTS Mon 16:00-18:00 CS</code>, <code>Schools Mon 09:15-10:15 10:45-11:15 JM JD</code>.</p>
    <textarea id="rotaPaste" rows="6" style="width:100%;font:15px/1.4 Barlow,sans-serif;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)"></textarea>
    <div class="actions"><button class="pri" data-act="rota-paste" data-v="add">Add these shifts</button><button data-act="rota-paste" data-v="replace">Replace the whole rota</button>${has?'<button class="danger" data-act="rota-clear">Clear rota</button>':''}</div></div>
   <div class="rgrid">${editor}</div></div></section>`}
+function peopleHTML(d){const rows=peopleDay(d);if(!rows.length)return '<p class="note">No one on the rota or teaching list for this day.</p>';
+  let t0=1440,t1=0;rows.forEach(r=>[...r.lg,...r.dm,...r.tc].forEach(x=>{t0=Math.min(t0,x.s);t1=Math.max(t1,x.e)}));t0=Math.floor(t0/60)*60;t1=Math.ceil(t1/60)*60;const sp=Math.max(60,t1-t0);
+  const X=t=>(t-t0)/sp*100;const bar=(x,c,lab)=>`<i class="pb ${c}" style="left:${X(x.s).toFixed(2)}%;width:${(X(x.e)-X(x.s)).toFixed(2)}%" title="${esc(lab)} ${m2t(x.s)}–${m2t(x.e)}"></i>`;
+  const clash=(r,t)=>r.lg.some(l=>t.s<l.e&&t.e>l.s);
+  const tl=rows.map(r=>`<div class="pw">${esc(r.who)}</div><div class="pr">${r.lg.map(x=>bar(x,'lg','Lifeguard')).join('')}${r.dm.map(x=>bar(x,'dm','Duty manager')).join('')}${r.tc.map(x=>bar(x,'tc'+(clash(r,x)?' in':''),x.what==='Schools'?'Schools':'Swimming lessons')).join('')}</div>`).join('');
+  const ticks=[];for(let t=t0;t<=t1;t+=sp>600?120:60)ticks.push(`<span style="left:${X(t).toFixed(2)}%">${m2t(t).slice(0,2)}</span>`);
+  const span=a=>a.map(x=>m2t(x.s)+'–'+m2t(x.e)).join(', ');
+  const nIn=rows.filter(r=>r.tc.some(t=>clash(r,t))).length;
+  const list=tbl([['Initials'],['Lifeguard'],['Teaching'],['Duty manager'],['Note']],rows.map(r=>{const ins=r.tc.filter(t=>clash(r,t));return `<tr><td data-l="Initials"><b>${esc(r.who)}</b></td><td data-l="Lifeguard">${span(r.lg)||'–'}</td><td data-l="Teaching">${r.tc.length?r.tc.map(x=>m2t(x.s)+'–'+m2t(x.e)+' '+(x.what==='Schools'?'schools':'lessons')).join(', '):'–'}</td><td data-l="Duty manager">${span(r.dm)||'–'}</td><td data-l="Note">${ins.length?'<span class="over">Off poolside '+span(ins)+'</span>':r.tc.length&&r.lg.length?'Teaches before or after shift':''}</td></tr>`}),'','stack');
+  return `<div class="scroll"><div class="pv"><div></div><div class="pticks">${ticks.join('')}</div>${tl}</div></div>
+  <div class="legend"><span><i style="background:var(--pool)"></i>Lifeguard shift</span><span><i style="background:var(--c4)"></i>Teaching</span><span><i style="background:repeating-linear-gradient(45deg,var(--c4) 0 3px,var(--red) 3px 6px)"></i>Teaching during their lifeguard shift</span><span><i style="background:#8a6fc0"></i>Duty manager</span></div>
+  <p class="note">${rows.length} ${rows.length===1?'person':'people'} on ${DAYS_LONG[d]}${nIn?` · ${nIn} teach${nIn===1?'es':''} during a lifeguard shift, so ${nIn===1?'is':'are'} off poolside then`:''}.</p>${list}`}
+function peopleWeekHTML(){const W=peopleWeek();if(!W.length)return '<p class="note">Add initials to shifts and teaching to see hours by person.</p>';
+  const tot=k=>W.reduce((a,o)=>a+o[k],0);
+  return tbl([['Initials'],['Days','n'],['Poolside h','n'],['Teaching h','n'],['…of which in a lifeguard shift','n'],['Duty manager h','n'],['Total h','n']],W.map(o=>`<tr><td data-l="Initials"><b>${esc(o.who)}</b></td><td class="n" data-l="Days">${o.days.size}</td><td class="n" data-l="Poolside">${o.lg?hrs(o.lg):'–'}</td><td class="n" data-l="Teaching">${o.tc?hrs(o.tc):'–'}</td><td class="n" data-l="In a shift">${o.tcIn?hrs(o.tcIn):'–'}</td><td class="n" data-l="Duty manager">${o.dm?hrs(o.dm):'–'}</td><td class="n" data-l="Total"><b>${hrs(o.lg+o.tc+o.dm)}</b></td></tr>`),
+   `<tr><td>${W.length} people</td><td></td><td class="n">${hrs(tot('lg'))}</td><td class="n">${hrs(tot('tc'))}</td><td class="n">${hrs(tot('tcIn'))}</td><td class="n">${hrs(tot('dm'))}</td><td class="n">${hrs(tot('lg')+tot('tc')+tot('dm'))}</td></tr>`,'stack')+
+   '<p class="note">Poolside hours are lifeguard shifts after unpaid breaks, minus any teaching during the shift. Teaching counts every lesson and school session, inside a shift or not. Total = poolside + teaching + duty manager.</p>'}
 function drawRota(){const s=$('#rotafig svg');if(!s)return;const fig=s.parentNode;
   const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const RC=rotaCalc(UI.rprog);const x=RC.days[UI.rday];const dc=C.wk[UI.rprog].days[UI.rday];
     const i0=dc.i0,i1=dc.i1;const mx=Math.max(2,...x.need.slice(i0,i1),...x.cov.slice(i0,i1))+1;const L=34,R=8,T=8,B=24;
